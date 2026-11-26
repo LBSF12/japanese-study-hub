@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Export to Anki{% endblock %}
+{% block page_label %}Export to Anki{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Export to Anki</h1><p>Download a UTF-8 TSV file you can import into Anki. This is a one-way export, not synchronization.</p></div></div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="get" class="panel">
+      <input type="hidden" name="download" value="1">
+      <h2 class="panel-title">Which words?</h2>
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label" for="{{ form.q.id_for_label }}">Search (optional)</label>
+          {{ form.q.as_widget }}
+        </div>
+        <div class="col-sm-4"><label class="form-label" for="{{ form.level.id_for_label }}">Level</label>{{ form.level.as_widget }}</div>
+        <div class="col-sm-4"><label class="form-label" for="{{ form.tag.id_for_label }}">Tag</label>{{ form.tag.as_widget }}</div>
+        <div class="col-sm-4"><label class="form-label" for="{{ form.status.id_for_label }}">Status</label>{{ form.status.as_widget }}</div>
+        <div class="col-sm-6"><label class="form-label" for="{{ form.mark.id_for_label }}">Your mark (Words &amp; Kanji grid)</label>{{ form.mark.as_widget }}</div>
+        <div class="col-12">
+          <div class="form-check">{{ form.saved.as_widget }} <label class="form-check-label" for="{{ form.saved.id_for_label }}">Saved words only</label></div>
+          <div class="form-check">{{ form.spreadsheet_safe.as_widget }} <label class="form-check-label" for="{{ form.spreadsheet_safe.id_for_label }}">{{ form.spreadsheet_safe.label }}</label>
+            <div class="form-text">{{ form.spreadsheet_safe.help_text }}</div></div>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" type="submit" {% if not total %}disabled{% endif %}><svg class="icon"><use href="#i-download"/></svg> Download TSV</button>
+      {% if not total %}<p class="small text-muted mt-2 mb-0">Import vocabulary first — there is nothing to export yet.</p>{% endif %}
+      <p class="small text-muted mt-2 mb-0">Tip: choose <em>Marked “Don't know”</em> to send only the words you still need to learn. The <a href="{% url 'vocab:list' %}">Words &amp; Kanji</a> page has the same export for what it is showing.</p>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <section class="panel">
+      <h2 class="panel-title">Importing into Anki</h2>
+      <ol class="small mb-2">
+        <li>In Anki, create a note type (e.g. “JSH Vocabulary”) with fields: <code>ID, Word, Reading, Meaning, ExampleJa, ExampleEn, SourceURL, Level</code>. Keep <code>ID</code> first.</li>
+        <li><em>File → Import</em> and choose the TSV. Anki reads the header lines (tab separator, HTML, column names, tags column).</li>
+        <li>Map columns to the fields with the same names; the last column is <em>Tags</em>.</li>
+        <li>Set <em>Existing notes</em> to <strong>Update</strong> so a re-import updates notes with the same ID instead of duplicating them.</li>
+      </ol>
+      <p class="small text-muted mb-0">Reviews you do in Anki are not sent back here. See README → “Anki export”.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Map columns{% endblock %}
+{% block page_label %}Import · map columns{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Map columns</h1><p><strong>{{ batch.original_filename }}</strong> · {{ row_count }} data row{{ row_count|pluralize }} · delimiter {{ batch.delimiter_label }}{% if batch.default_level %} · default level {{ batch.default_level }}{% endif %}</p></div></div>
+<ol class="steps" aria-label="Import steps">
+  <li class="done">1 · Upload</li><li aria-current="step">2 · Map columns</li><li>3 · Preview &amp; apply</li>
+</ol>
+
+<section class="panel mb-3" aria-labelledby="sample-title">
+  <h2 class="panel-title" id="sample-title">First rows of your file</h2>
+  <div class="table-wrap">
+    <table class="table table-sm mb-0">
+      <thead><tr>{% for h in headers %}<th scope="col">{{ forloop.counter }}. {{ h|default:"(blank)" }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for line, cells in samples %}<tr>{% for c in cells %}<td lang="ja" class="ja">{{ c|truncatechars:40 }}</td>{% endfor %}</tr>{% empty %}<tr><td>No data rows found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <h2 class="panel-title">Which column holds each field?</h2>
+  <p class="small text-muted">Guesses are based on header names. Fields marked * are required.</p>
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="row g-3">
+    {% for field in form %}
+      <div class="col-sm-6 col-lg-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field.as_widget }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="d-flex gap-2 mt-4">
+    <a class="btn btn-outline-secondary" href="{% url 'vocab:import_upload' %}">Back</a>
+    <button class="btn btn-primary" type="submit">Preview import</button>
+  </div>
+</form>
+{% endblock %}

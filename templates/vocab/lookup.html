@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dictionary lookup{% endblock %}
+{% block page_label %}Dictionary lookup{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Dictionary lookup</h1><p>Searches your local vocabulary. Jisho opens in a new tab.</p></div></div>
+<form method="get" class="panel mb-3" role="search">
+  <label class="form-label" for="lookup-page-q">Word or text</label>
+  <div class="d-flex gap-2"><input class="form-control" id="lookup-page-q" name="q" value="{{ q }}" maxlength="40" lang="ja"><button class="btn btn-primary" type="submit">Search</button></div>
+</form>
+<div class="panel">{% include "vocab/_lookup_results.html" %}</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% load jtext %}<div class="peek">
+  <div class="peek-word" lang="ja">{{ vocab.word }}</div>
+  <div class="peek-answer">
+    {% if vocab.reading and vocab.reading != vocab.word %}<div class="peek-reading" lang="ja">{{ vocab.reading }}</div>{% endif %}
+    <div class="peek-meaning">{{ vocab.meaning_en }}</div>
+
+    {% if vocab.example_ja %}
+      <div class="example peek-example">
+        <p class="ja mb-1" lang="ja">{{ vocab.example_ja|jmarkup }}</p>
+        {% if vocab.example_en %}<p class="text-muted mb-0">{{ vocab.example_en|linebreaksbr }}</p>{% endif %}
+      </div>
+    {% elif found %}
+      {% for s in found %}
+      <div class="example peek-example">
+        <p class="ja mb-1" lang="ja">{{ s.ja|jmarkup }}</p>
+        {% if s.en %}<p class="text-muted mb-1">{{ s.en|linebreaksbr }}</p>{% endif %}
+        <p class="small text-muted mb-0">From the app's {{ s.source }}</p>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="small text-muted peek-none">No example sentence yet.</p>
+    {% endif %}
+
+    {% if vocab.kanji_note %}<p class="small mb-2"><span class="badge badge-tag">Kanji</span> {{ vocab.kanji_note }}</p>{% endif %}
+    {% if vocab.notes %}<p class="small mb-2"><span class="badge badge-tag">Note</span> {{ vocab.notes|linebreaksbr }}</p>{% endif %}
+
+    <div class="peek-meta small text-muted">
+      {% if vocab.tags.all %}<div class="d-flex flex-wrap gap-1 mb-1">{% for t in vocab.tags.all %}<span class="badge badge-tag">{{ t.name }}</span>{% endfor %}</div>{% endif %}
+      {% if vocab.source_note %}<div>{{ vocab.source_note }}</div>{% endif %}
+      <div class="mt-1">
+        <a href="{{ jisho_search_url }}" target="_blank" rel="noopener noreferrer">Jisho <svg class="icon"><use href="#i-external"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+        · <a href="{{ vocab.get_absolute_url }}">Full page (progress, save, edit)</a>
+        {% if mark %}· <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-clear-mark>Clear my mark</button>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>

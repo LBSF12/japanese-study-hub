@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Reading: {{ passage.title }}{% endblock %}
+{% block page_label %}{{ session.title }}{% endblock %}
+{% block content %}
+<div class="study-wrap study-wide">
+  {% include "study/_session_header.html" %}
+  <div class="reading-layout">
+    <article class="panel passage" aria-labelledby="p-title">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h1 class="h5 mb-0 ja" id="p-title" lang="ja">{{ passage.title }}</h1>
+        <div class="form-check form-switch small mb-0">
+          <input class="form-check-input" type="checkbox" role="switch" id="furigana-toggle" {% if not results %}{% endif %}>
+          <label class="form-check-label" for="furigana-toggle">Furigana</label>
+        </div>
+      </div>
+      <div class="passage-text ja" lang="ja" id="passage-text">{% if results %}{{ passage.text_ja|jparagraphs:evidence }}{% else %}{{ passage.text_ja|jparagraphs }}{% endif %}</div>
+      {% if results or pending.hint %}
+        <details class="mt-2 small" {% if pending.hint and not results %}open{% endif %}><summary>English translation</summary><p class="mt-2 mb-0">{{ passage.translation_en }}</p></details>
+      {% endif %}
+      <p class="small text-muted mt-2 mb-0">{{ passage.get_provenance_display }}{% if results %} · highlighted text = the evidence for the answers{% endif %}</p>
+    </article>
+
+    <section class="panel" aria-labelledby="qs-title">
+      <h2 class="h6" id="qs-title">{% if results %}Answers and reasoning{% else %}Questions — answer from the text{% endif %}</h2>
+      {% if not results %}
+        <p class="small text-muted">Try without a dictionary. Furigana is off by default; the translation counts as a hint.</p>
+        <form method="post">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
+          {% for q in questions %}
+            <fieldset class="reading-q">
+              <legend class="ja" lang="ja"><span class="qnum">{{ forloop.counter }}</span> {{ q.prompt|jmarkup }}</legend>
+              <div class="choices">
+                {% for c in q.choices.all %}
+                  <div class="choice">
+                    <input class="choice-input" type="radio" name="q{{ q.pk }}" value="{{ c.pk }}" id="c{{ c.pk }}">
+                    <label for="c{{ c.pk }}"><span class="choice-label">{{ c.label }}</span> <span class="ja" lang="ja">{{ c.text|jmarkup }}</span></label>
+                  </div>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endfor %}
+          <div class="question-actions">
+            <button class="btn btn-primary" type="submit" name="action" value="submit_reading">Submit answers</button>
+            {% if learning and not pending.hint %}<button class="btn btn-outline-secondary" type="submit" name="action" value="hint">Show translation (counts as a hint)</button>{% endif %}
+          </div>
+        </form>
+      {% else %}
+        {% for r in results %}
+          <div class="reading-result {% if r.chosen == r.correct.pk %}is-correct{% else %}is-wrong{% endif %}">
+            <p class="ja mb-1" lang="ja"><span class="qnum">{{ forloop.counter }}</span> {{ r.q.prompt|jmarkup }}</p>
+            <p class="small mb-1">{% if r.chosen == r.correct.pk %}<span class="badge badge-status badge-ok">Correct</span>{% elif r.chosen %}<span class="badge badge-status badge-due">Incorrect</span>{% else %}<span class="badge badge-status badge-due">Not answered</span>{% endif %}
+              Answer: <strong>{{ r.correct.label }}</strong> <span class="ja" lang="ja">{{ r.correct.text|jmarkup }}</span></p>
+            <p class="small mb-1"><strong>Evidence:</strong> <span class="ja" lang="ja">{% for line in r.q.evidence.splitlines %}「{{ line|jmarkup }}」{% endfor %}</span></p>
+            <p class="small mb-1"><strong>Reasoning:</strong> {{ r.q.clue }}</p>
+            <details class="small mb-1"><summary>Why the other choices fail</summary>
+              <ul class="mb-0">{% for c in r.q.choices.all %}{% if not c.is_correct %}<li><span class="ja" lang="ja">{{ c.label }}. {{ c.text|jmarkup }}</span> — {{ c.why }}</li>{% endif %}{% endfor %}</ul>
+            </details>
+            {% if r.q.strategy %}<p class="small mb-0"><span class="badge badge-tag">Strategy</span> {{ r.q.strategy }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <div class="save-words mt-3">
+          <h3 class="h6">Save unfamiliar words</h3>
+          <form method="get" action="{% url 'vocab:lookup' %}" target="_blank" class="d-flex gap-2" role="search">
+            <input type="hidden" name="level" value="N3"><input type="hidden" name="source" value="Saved while reading: {{ passage.title }}">
+            <label class="visually-hidden" for="save-q">Word</label>
+            <input class="form-control form-control-sm" id="save-q" name="q" lang="ja" placeholder="Type or paste a word from the passage" maxlength="40">
+            <button class="btn btn-sm btn-outline-primary" type="submit">Look up / save</button>
+          </form>
+          <p class="small text-muted mt-1 mb-0">Saved words become new words in a later Today session.</p>
+          {% if related_points %}<p class="small mt-2 mb-0">Grammar in this passage: {% for p in related_points %}<a href="{{ p.get_absolute_url }}" target="_blank" rel="noopener">{{ p.pattern }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </div>
+        <form method="post" class="question-actions">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
+          <button class="btn btn-primary" type="submit" name="action" value="next" autofocus>Next</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/study.js' %}?v=1"></script>{% endblock %}

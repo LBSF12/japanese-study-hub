@@ -1,0 +1,17 @@
+{% load jtext %}
+<div class="grammar-body">
+  <p class="g-meaning">{{ p.meaning_en }}</p>
+  <h3 class="h6 mt-3">Formation</h3>
+  <p class="g-formation">{{ p.formation|linebreaksbr }}</p>
+  {% if p.nuance %}<h3 class="h6 mt-3">Nuance and limits</h3><p>{{ p.nuance }}</p>{% endif %}
+  <h3 class="h6 mt-3">Examples</h3>
+  <ol class="g-examples">
+    {% for ex in p.examples.all %}
+      <li><p class="ja mb-0" lang="ja">{{ ex.ja|jmarkup }}</p><p class="small text-muted mb-0">{{ ex.en }}</p></li>
+    {% endfor %}
+  </ol>
+  {% if p.contrast_note %}<div class="contrast"><h3 class="h6">Don't confuse it with…</h3><p class="mb-0">{{ p.contrast_note }}</p></div>{% endif %}
+  {% if p.memory_cue %}<p class="memory-cue small mt-3"><span class="badge badge-tag">Learning aid</span> {{ p.memory_cue }}</p>{% endif %}
+  <p class="small text-muted mt-3 mb-0">Explanation and examples: original (written for this app).
+    {% with n=p.source_entries.count %}{% if n %}Listed in {{ n }} supplied source row{{ n|pluralize }}.{% else %}Not in the supplied lists.{% endif %}{% endwith %}</p>
+</div>

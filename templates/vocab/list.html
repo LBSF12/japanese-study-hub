@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if saved_only %}Saved words{% else %}Words &amp; Kanji{% endif %}{% endblock %}
+{% block page_label %}{% if saved_only %}Saved words{% else %}Words &amp; Kanji{% endif %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{% if saved_only %}Saved words{% else %}Words &amp; Kanji{% endif %}</h1>
+    <p>{{ count }} word{{ count|pluralize }} match these filters · {{ total }} in your library. Tap a word to see its reading, meaning and an example.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" type="button" id="quiz-start" title="Quiz on the words shown, in random order" {% if not count %}disabled{% endif %}><svg class="icon"><use href="#i-cards"/></svg> Quiz me</button>
+    <form method="post" action="{% url 'study:words_practice' %}">{% csrf_token %}<button class="btn btn-outline-primary" type="submit" title="Spaced review of the words you are learning">Spaced review</button></form>
+    <a class="btn btn-outline-secondary" href="{% url 'vocab:phone_page' %}?{{ querystring }}" title="Download these words as one page that works offline on your phone"><svg class="icon"><use href="#i-download"/></svg> Phone version</a>
+    <a class="btn btn-outline-secondary" href="{% url 'vocab:import_upload' %}"><svg class="icon"><use href="#i-upload"/></svg> Import</a>
+  </div>
+</div>
+
+<form method="get" class="panel mb-3" role="search" aria-label="Filter words">
+  <div class="filter-bar">
+    <div class="filter-q">
+      <label class="form-label" for="{{ form.q.id_for_label }}">Search</label>
+      <input class="form-control" type="search" name="q" id="{{ form.q.id_for_label }}" value="{{ form.q.value|default:'' }}" placeholder="Word, reading or English meaning" lang="ja">
+    </div>
+    <div>
+      <label class="form-label" for="{{ form.level.id_for_label }}">Level</label>
+      <select class="form-select" name="level" id="{{ form.level.id_for_label }}">
+        {% for value, label in form.level.field.choices %}<option value="{{ value }}" {% if form.level.value == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="{{ form.tag.id_for_label }}">Tag</label>
+      {{ form.tag.as_widget }}
+    </div>
+    <div>
+      <label class="form-label" for="{{ form.status.id_for_label }}">Review status</label>
+      {{ form.status.as_widget }}
+    </div>
+    {% if not saved_only %}
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" name="saved" id="f-saved" {% if form.saved.value %}checked{% endif %}>
+      <label class="form-check-label" for="f-saved">Saved only</label>
+    </div>
+    {% endif %}
+    <div><button class="btn btn-primary w-100" type="submit"><svg class="icon"><use href="#i-search"/></svg> Filter</button></div>
+  </div>
+  {% if search_text %}
+    <p class="small mt-3 mb-0">
+      Not in your library? Search Jisho (external dictionary) for <span lang="ja">“{{ search_text }}”</span>:
+      <a href="{{ jisho_search_url }}" target="_blank" rel="noopener noreferrer">open jisho.org <svg class="icon"><use href="#i-external"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+  {% endif %}
+</form>
+
+{% if words %}
+<div class="words-toolbar" id="words-toolbar">
+  <div class="mark-filter" role="group" aria-label="Show words by your mark">
+    <button type="button" class="chip" data-filter="todo">To learn <span data-count="todo">{{ marks.unknown|add:marks.unmarked }}</span></button>
+    <button type="button" class="chip chip-unknown" data-filter="unknown">Don't know <span data-count="unknown">{{ marks.unknown }}</span></button>
+    <button type="button" class="chip" data-filter="unmarked">Not checked <span data-count="unmarked">{{ marks.unmarked }}</span></button>
+    <button type="button" class="chip chip-known" data-filter="known">Know it <span data-count="known">{{ marks.known }}</span></button>
+    <button type="button" class="chip" data-filter="">All <span data-count="all">{{ count }}</span></button>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <div class="known-progress" aria-live="polite">
+      <div class="progress" role="progressbar" aria-label="Words you know" aria-valuemin="0" aria-valuemax="{{ count }}" aria-valuenow="{{ marks.known }}">
+        <div class="progress-bar" id="known-bar" style="width: 0%"></div>
+      </div>
+      <span class="small text-muted"><span data-count="known">{{ marks.known }}</span> / {{ count }} known</span>
+    </div>
+    <a class="btn btn-sm btn-outline-secondary" id="export-shown" data-base="{% url 'vocab:export' %}?download=1&spreadsheet_safe=on&{{ querystring }}" href="{% url 'vocab:export' %}?download=1&spreadsheet_safe=on&{{ querystring }}"><svg class="icon"><use href="#i-download"/></svg> Export shown to Anki</a>
+    <form method="post" action="{% url 'vocab:reset_marks' %}" id="reset-form" data-count="{{ count }}">
+      {% csrf_token %}
+      <input type="hidden" name="querystring" value="{{ querystring }}">
+      <button class="btn btn-sm btn-outline-danger" type="submit">Reset marks</button>
+    </form>
+  </div>
+</div>
+
+<div class="word-grid" id="word-grid">
+  {% for w, mark in words %}<a class="word-tile" href="{% url 'vocab:detail' w.pk %}" data-id="{{ w.pk }}" data-mark="{{ mark }}" lang="ja">{{ w.word }}</a>{% endfor %}
+</div>
+<div class="empty-state d-none" id="filter-empty"><strong>Nothing here</strong>No word in this list has that mark. Pick another group above.</div>
+
+<div class="modal fade" id="word-modal" tabindex="-1" aria-labelledby="word-modal-title" aria-hidden="true" data-peek="{% url 'vocab:peek' 0 %}" data-mark="{% url 'vocab:mark' 0 %}">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+    <div class="modal-content word-modal">
+      <div class="modal-header">
+        <h2 class="modal-title h6 text-muted" id="word-modal-title"><span id="word-pos"></span></h2>
+        <div class="form-check form-switch ms-auto me-3 mb-0">
+          <input class="form-check-input" type="checkbox" role="switch" id="test-mode">
+          <label class="form-check-label small" for="test-mode">Hide answer first</label>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="word-body" aria-live="polite"></div>
+      <div class="modal-footer word-actions">
+        <button type="button" class="btn btn-outline-secondary nav-btn" id="word-prev" aria-label="Previous word" title="Previous (←)">‹</button>
+        <button type="button" class="btn btn-primary reveal-btn" id="word-reveal">Show answer <kbd>Space</kbd></button>
+        <button type="button" class="btn mark-btn mark-unknown" data-state="unknown" title="Keyboard: J or 1">Don't know <kbd>J</kbd></button>
+        <button type="button" class="btn mark-btn mark-known" data-state="known" title="Keyboard: K or 2">Know it <kbd>K</kbd></button>
+        <button type="button" class="btn btn-outline-secondary nav-btn" id="word-next" aria-label="Next word" title="Next (→)">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+  <div class="empty-state">
+    {% if total %}
+      <strong>No words match these filters</strong>Try a different level, tag or search term.
+    {% elif saved_only %}
+      <strong>No saved words</strong>Open a word and choose “Save word”.
+    {% else %}
+      <strong>Your library is empty</strong>
+      <a href="{% url 'vocab:import_upload' %}">Import a CSV/TSV list</a> — for a quick start use <code>demo_content/demo_vocabulary_n3.csv</code>.
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/words.js' %}?v=2"></script>{% endblock %}

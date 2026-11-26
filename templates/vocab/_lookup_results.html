@@ -1,0 +1,44 @@
+<div class="lookup-results" aria-live="polite">
+  {% if q %}
+    <p class="small text-muted mb-2">Results for <strong lang="ja">“{{ q }}”</strong> in your library. Selected text may not be a single word — edit the search if needed.</p>
+    {% if results %}
+      <ul class="list-unstyled mb-2">
+        {% for v in results %}
+          <li class="lookup-item">
+            <div><a href="{{ v.get_absolute_url }}" target="_blank" rel="noopener" class="ja fw-semibold" lang="ja">{{ v.word }}</a>
+              {% if v.reading and v.reading != v.word %}<span class="ja text-muted" lang="ja">{{ v.reading }}</span>{% endif %}
+              <span class="badge badge-level">{{ v.level }}</span></div>
+            <div class="small">{{ v.meaning_en|truncatechars:80 }}</div>
+            {% if v.saved %}
+              <span class="small text-muted">★ Saved</span>
+            {% else %}
+              <form method="post" action="{% url 'vocab:toggle_saved' v.pk %}">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+                <button class="btn btn-sm btn-outline-primary mt-1" type="submit">Save word<span class="visually-hidden"> {{ v.word }}</span></button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="small mb-2">Not in your library.</p>
+    {% endif %}
+    <p class="small mb-2"><a href="{{ jisho_search_url }}" target="_blank" rel="noopener noreferrer">Search Jisho for “{{ q }}” <svg class="icon"><use href="#i-external"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    <details class="small">
+      <summary>Add to my vocabulary</summary>
+      <form method="post" action="{% url 'vocab:quick_add' %}" class="mt-2">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+        {{ add_form.source_note }}
+        <div class="mb-2"><label class="form-label" for="qa-word">Word</label><input class="form-control form-control-sm" id="qa-word" name="word" value="{{ add_form.word.value|default:'' }}" maxlength="100" required lang="ja"></div>
+        <div class="mb-2"><label class="form-label" for="qa-reading">Reading (optional)</label><input class="form-control form-control-sm" id="qa-reading" name="reading" maxlength="100" lang="ja"></div>
+        <div class="mb-2"><label class="form-label" for="qa-meaning">Meaning (English)</label><input class="form-control form-control-sm" id="qa-meaning" name="meaning_en" maxlength="500" required></div>
+        <div class="mb-2"><label class="form-label" for="qa-level">Level</label>
+          <select class="form-select form-select-sm" id="qa-level" name="level">{% for v, l in add_form.level.field.choices %}<option value="{{ v }}" {% if add_form.level.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <button class="btn btn-sm btn-primary" type="submit">Add and save</button>
+        <p class="text-muted mt-1 mb-0">You enter the reading and meaning; nothing is filled in automatically.</p>
+      </form>
+    </details>
+  {% else %}
+    <p class="small text-muted mb-0">Select text in the passage or type a word, then search.</p>
+  {% endif %}
+</div>

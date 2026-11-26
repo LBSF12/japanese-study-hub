@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block page_label %}Settings{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Settings</h1><p>Daily limits. Due reviews always come before new items.</p></div></div>
+<form method="post" class="panel" style="max-width: 40rem">{% csrf_token %}
+  {% for field in form %}
+    <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{{ field.errors }}</div>
+  {% endfor %}
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+{% endblock %}

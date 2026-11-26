@@ -1,0 +1,45 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.coverage
+htmlcov/
+
+# Private data: database, uploads, secret key, backups, collected static
+private_data/
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+
+# Supplied study material (never commit — copyrighted / private)
+exams/
+vocabulary/
+reference_ui/
+source_materials/
+*.pdf
+*.mp3
+*.m4a
+*.wav
+*.xls
+*.xlsx
+
+# User vocabulary lists and exports (the original demo list is allowed)
+*.csv
+*.tsv
+!demo_content/*.csv
+exports/
+
+# Screenshots
+screenshots/
+*.png
+*.jpg
+*.jpeg
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+.claude/settings.local.json

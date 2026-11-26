@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Reading{% endblock %}
+{% block page_label %}Reading{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Reading</h1><p>Short passages, easiest first. After you answer, the supporting sentence is highlighted and each choice is explained.</p></div></div>
+{% if passages %}
+<div class="section-grid">
+  {% for p in passages %}
+    {% with d=done|get_item:p.pk %}
+    <form method="post" action="{% url 'study:reading_practice' p.pk %}" class="section-card">{% csrf_token %}
+      <span class="section-kind">{{ p.get_kind_display }} · level {{ p.difficulty }}</span>
+      <span class="section-title ja" lang="ja">{{ p.title }}</span>
+      <span class="small text-muted">{{ p.n }} question{{ p.n|pluralize }} · {% if d %}{{ d.0 }}/{{ d.1 }} answered correctly so far{% else %}not read yet{% endif %}</span>
+      <span class="small text-muted">{{ p.get_provenance_display }}</span>
+      <button class="btn btn-sm btn-outline-primary mt-2 align-self-start" type="submit">Read and answer</button>
+    </form>
+    {% endwith %}
+  {% endfor %}
+</div>
+<p class="small text-muted mt-3">Only {{ passages|length }} passages so far — enough for a few days. The past-exam passages are scanned images, so they can't be used automatically.</p>
+{% else %}<div class="empty-state"><strong>No passages</strong>Run load_n3_content.</div>{% endif %}
+{% endblock %}

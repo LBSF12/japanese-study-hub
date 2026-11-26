@@ -1,0 +1,19 @@
+<div class="session-head">
+  <div>
+    <span class="small text-muted">{{ session.title }} · item {{ position }} of {{ total }}</span>
+    {% if item.retry %}<span class="badge badge-status badge-due ms-1">Retry of an earlier mistake</span>{% endif %}
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    {% if session.is_timed %}
+      <span class="timer timer-sm" id="timer" data-remaining="{{ remaining }}" data-finish-form="end-form" role="timer" aria-label="Time remaining">
+        <svg class="icon"><use href="#i-timer"/></svg> <span id="timer-text">{{ remaining }}s</span>
+      </span>
+    {% endif %}
+    <form method="post" id="end-form">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
+      <button class="btn btn-sm btn-outline-secondary" type="submit" name="action" value="end" {% if session.is_timed %}data-confirm="Finish the drill now?"{% endif %}>{% if session.is_timed %}Finish drill{% else %}Stop for now{% endif %}</button>
+    </form>
+  </div>
+</div>
+<div class="progress session-progress" role="progressbar" aria-label="Session progress" aria-valuenow="{{ position }}" aria-valuemin="1" aria-valuemax="{{ total }}">
+  <div class="progress-bar" style="width: {% widthratio position total 100 %}%"></div>
+</div>

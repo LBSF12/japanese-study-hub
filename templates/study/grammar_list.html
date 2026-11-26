@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Grammar{% endblock %}
+{% block page_label %}Grammar{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Grammar</h1>
+    <p>Syllabus from your two N3 lists: {{ coverage.grammar_listed }} points · {{ coverage.grammar_prepared }} prepared · {{ coverage.grammar_practised }} practised · {{ coverage.grammar_not_prepared }} not prepared yet.</p></div>
+</div>
+<nav class="btn-group mb-3" aria-label="Filter">
+  <a class="btn btn-sm btn-outline-secondary {% if show == 'prepared' %}active{% endif %}" href="?show=prepared" {% if show == 'prepared' %}aria-current="true"{% endif %}>Prepared</a>
+  <a class="btn btn-sm btn-outline-secondary {% if show == 'not_prepared' %}active{% endif %}" href="?show=not_prepared" {% if show == 'not_prepared' %}aria-current="true"{% endif %}>Not prepared yet</a>
+  <a class="btn btn-sm btn-outline-secondary {% if show == 'all' %}active{% endif %}" href="?show=all" {% if show == 'all' %}aria-current="true"{% endif %}>All</a>
+</nav>
+{% if rows %}
+<div class="table-wrap">
+  <table class="table align-middle">
+    <thead><tr><th scope="col">Pattern</th><th scope="col">Meaning</th><th scope="col">Questions</th><th scope="col">Status</th><th scope="col">Source rows</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="ja fs-6" lang="ja"><a href="{{ r.p.get_absolute_url }}">{{ r.p.pattern }}</a></td>
+        <td class="small">{% if r.prepared %}{{ r.p.meaning_en }}{% else %}<span class="text-muted">{% for e in r.p.source_entries.all %}{% if forloop.first %}{{ e.raw_meaning|default:"see source" }}{% endif %}{% endfor %} (list gloss)</span>{% endif %}</td>
+        <td>{{ r.p.n_ex }}</td>
+        <td>{% if not r.prepared %}<span class="badge badge-tag">Not prepared</span>{% elif r.label == "Stable" %}<span class="badge badge-status badge-ok">Stable</span>{% elif r.label == "Review due" %}<span class="badge badge-status badge-due">Review due</span>{% elif r.label == "Learning" %}<span class="badge badge-status badge-level">Learning</span>{% else %}<span class="badge badge-status badge-new">New</span>{% endif %}</td>
+        <td class="small text-muted">{{ r.p.n_sources }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<div class="empty-state"><strong>Nothing here</strong>Run import_grammar_lists and load_n3_content (see README).</div>{% endif %}
+{% endblock %}

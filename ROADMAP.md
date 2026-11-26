@@ -1,0 +1,33 @@
+# Roadmap
+
+## Current: N3 revision sprint (started 2026-11-06, exam in about a month)
+
+Done:
+- Five destinations (Today, Grammar, Words & Kanji, Reading, Mistakes) plus a small *More* menu
+- Shared spaced-review queue for grammar, words and questions; daily budget, backlog limit, in-session retry, later-day mistake closing, New / Learning / Review due / Stable labels
+- Syllabus from the two supplied grammar lists (182 xlsx rows + 89 PDF rows → 220 points), with source locations
+- First checked content batch (original): 12 grammar points with 26 questions; 29 exam words (from the 2024-12 answer explanations) with 23 questions; 4 reading passages with 10 questions
+- Batch 2 (2026-11-06): 8 grammar points as pairs — ために/ように, おかげで/せいで, はずがない/わけがない, がち/気味 — with 17 questions; 2 passages (a course notice for information lookup, an opinion essay with concession and conclusion) with 6 questions. Totals: 20 prepared points, 6 passages, 82 checked questions.
+- Timed drill with a stored deadline
+- Anki TSV exports: words, grammar recall, grammar cloze, mistakes
+- Earlier word progress carried over (11 cards, 19 reviews)
+- Exam + Tango word list (2026-11-24): kanji words read from all 29 N3 sessions 2010-07 to 2025-12 (vocabulary, grammar, reading and listening-script pages), merged with the Tango list and deduplicated → 1,575 words (1,538 new), each with reading, English meaning and the papers it appears in. Tags `exam-n3`, `exam-3plus`, `tango`; taught most frequent first. Example sentences and kanji notes not written yet.
+- Phone version (2026-11-24): one offline HTML file of the filtered words with tiles, details, marks and quiz; phone marks stay on the phone
+- Example sentences for every word in the library (2026-11-24): all 1,475 exam words (404 seen in 3+ papers, 387 in two, 666 in one; 18 already had one) and the 99 Tango-only words: one original sentence each, with furigana on every kanji and the word underlined, plus an English translation. Checked automatically (target spelling and reading, furigana on all kanji); not reviewed by a teacher.
+- Word grid (2026-11-24): all words on one page as large tiles, details in a panel without leaving the page, Know it / Don't know marks with reset, quiz mode, export by mark; Today skips known words and teaches Don't-know words first.
+
+Next small batches (in order):
+1. 6–9 more grammar points per batch, chosen as confusable pairs from the "not prepared" list (next: ことはない/ないことはない, によって senses, ばかり senses, としたら/とすれば, っぽい, ないうちに, くせに)
+2. 2–3 more reading passages per batch (information lookup, opinion with contrast, longer essay)
+3. Kanji notes for the `exam-3plus` words
+4. Words met in passages and in your mistakes
+
+## Paused (kept, not developed this sprint)
+
+- Listening: your MP3s are untouched; listening screens were removed. Model tables remain.
+- Exam PDF import: almost all supplied PDFs are scanned images. Answer-key and explanation text that was extracted earlier is cached in `private_data\cache\exam_text.json`. OCR would need a new local install (Tesseract) — not installed; your decision.
+- Earlier practice engine (section attempts, timed mock sections) — replaced by Today, Reading and the drill.
+
+## Earlier phases (history)
+
+Phases 1–4 (2026-11-05) built the vocabulary importer, flashcards, Anki word export, a section-based question engine, listening with timestamp editing, and a PDF inventory/draft importer. The N3 sprint kept the importer, export, styling and data, and removed the rest of the UI to keep the app small. The source tree before the change is saved at the Git ref `refs/checkpoints/before-n3-refocus`.

@@ -1,0 +1,90 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Japanese Study Hub{% endblock %} · Japanese Study Hub</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("jsh-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-bs-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2453d'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E学%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+{% include "includes/icons.html" %}
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="app-shell">
+  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebar-title">
+    <div class="sidebar-inner">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="{% url 'study:today' %}" class="brand" id="sidebar-title">
+          <span class="brand-mark" aria-hidden="true">学</span>
+          <span class="brand-text">N3 revision<br><strong>Study Hub</strong></span>
+        </a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+      </div>
+      <nav aria-label="Main">
+        <ul class="nav-list nav-main">
+          {% with u=current_url_name %}
+          <li><a href="{% url 'study:today' %}" {% if u == 'study:today' or u == 'study:session' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-home"/></svg>Today</a></li>
+          <li><a href="{% url 'study:grammar' %}" {% if 'study:grammar' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-book"/></svg>Grammar</a></li>
+          <li><a href="{% url 'vocab:list' %}" {% if u == 'vocab:list' or u == 'vocab:detail' or u == 'vocab:saved' or u == 'vocab:lookup' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-cards"/></svg>Words &amp; Kanji</a></li>
+          <li><a href="{% url 'study:reading' %}" {% if 'study:reading' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-doc"/></svg>Reading</a></li>
+          <li><a href="{% url 'study:mistakes' %}" {% if 'study:mistakes' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-alert"/></svg>Mistakes</a></li>
+          {% endwith %}
+        </ul>
+        <details class="nav-more">
+          <summary class="nav-heading">More</summary>
+          <ul class="nav-list nav-list-muted">
+            <li><a href="{% url 'study:export' %}"><svg class="icon"><use href="#i-download"/></svg>Export to Anki</a></li>
+            <li><a href="{% url 'vocab:import_upload' %}"><svg class="icon"><use href="#i-upload"/></svg>Import words</a></li>
+            <li><a href="{% url 'study:settings' %}"><svg class="icon"><use href="#i-sliders"/></svg>Settings</a></li>
+            <li><a href="{% url 'study:resources' %}"><svg class="icon"><use href="#i-external"/></svg>Online practice</a></li>
+            <li><a href="{% url 'admin:index' %}"><svg class="icon"><use href="#i-sliders"/></svg>Edit content (admin)</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <div class="topbar-title">{% block page_label %}{% endblock %}</div>
+      <button type="button" class="btn btn-icon" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg><svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1" class="content">
+      {% if messages %}
+        <div class="messages" role="status" aria-live="polite">
+          {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer">
+      Japanese Study Hub · personal, local study tool · works offline · not affiliated with JLPT, Bunpro, Jisho or Anki
+    </footer>
+  </div>
+</div>
+<script src="{% static 'vendor/bootstrap-5.3.8/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}?v=9"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Today{% endblock %}
+{% block page_label %}Today{% endblock %}
+{% block content %}
+<section class="panel hero today-hero" aria-labelledby="today-title">
+  <h1 id="today-title" class="h3">今日の勉強 — today</h1>
+  <p class="mb-3">About {{ plan.estimate }} of your {{ settings.daily_minutes }} minutes: {{ plan.n_due }} due review{{ plan.n_due|pluralize }}, {{ plan.new_grammar }} new grammar point{{ plan.new_grammar|pluralize }}, {{ plan.new_vocab }} new word{{ plan.new_vocab|pluralize }}{% if plan.reading %} and one reading ({{ plan.reading.title }}){% endif %}.</p>
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    {% if open_session %}
+      <a class="btn btn-light-on-dark btn-lg" href="{{ open_session.get_absolute_url }}">Continue today ({{ open_session.position }}/{{ open_session.queue|length }})</a>
+      <form method="post" action="{% url 'study:start_today' %}">{% csrf_token %}<button class="btn btn-ghost-light" type="submit">Start a new plan</button></form>
+    {% else %}
+      <form method="post" action="{% url 'study:start_today' %}">{% csrf_token %}
+        <button class="btn btn-light-on-dark btn-lg start-btn" type="submit" autofocus>Start today</button>
+      </form>
+    {% endif %}
+    <form method="post" action="{% url 'study:drill' %}">{% csrf_token %}
+      <button class="btn btn-ghost-light" type="submit"><svg class="icon"><use href="#i-timer"/></svg> {{ settings.drill_minutes }}-minute timed drill</button>
+    </form>
+  </div>
+</section>
+
+<div class="stat-grid my-3">
+  <div class="stat stat-accent"><div class="stat-label">Reviews due now</div><div class="stat-value">{{ plan.n_due }}</div><div class="stat-note">Due items come first, open mistakes at the front.</div></div>
+  <div class="stat"><div class="stat-label">Open mistakes</div><div class="stat-value"><a class="text-reset" href="{% url 'study:mistakes' %}">{{ mistakes }}</a></div><div class="stat-note">Close once you get them right on a later day.</div></div>
+  <div class="stat"><div class="stat-label">Answers today</div><div class="stat-value">{{ done_today }}</div><div class="stat-note">Daily budget {{ settings.daily_minutes }} min · <a href="{% url 'study:settings' %}">change</a></div></div>
+</div>
+
+<section class="panel" aria-labelledby="plan-title">
+  <h2 class="panel-title" id="plan-title">How today was planned</h2>
+  <ul class="small mb-0">{% for n in plan.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+</section>
+
+<section class="panel" aria-labelledby="coverage-title">
+  <h2 class="panel-title" id="coverage-title">Coverage <small>what's actually in the app</small></h2>
+  {% with c=coverage %}
+  <div class="coverage-grid">
+    <div>
+      <h3 class="h6">Grammar</h3>
+      <p class="mb-1"><strong>{{ c.grammar_listed }}</strong> points listed in your two N3 grammar files ({{ c.source_rows }} rows after merging duplicates).</p>
+      <p class="mb-1"><strong>{{ c.grammar_prepared }}</strong> prepared with explanations and questions · <strong>{{ c.grammar_practised }}</strong> practised · <strong>{{ c.grammar_not_prepared }}</strong> not prepared yet.</p>
+      <div class="progress" role="progressbar" aria-label="Grammar points prepared" aria-valuenow="{{ c.grammar_prepared_listed }}" aria-valuemin="0" aria-valuemax="{{ c.grammar_listed }}"><div class="progress-bar" style="width: {% widthratio c.grammar_prepared_listed c.grammar_listed 100 %}%"></div></div>
+    </div>
+    <div>
+      <h3 class="h6">Words &amp; kanji</h3>
+      <p class="mb-1"><strong>{{ c.words }}</strong> N3 words · <strong>{{ c.words_seen }}</strong> studied.</p>
+      <p class="small text-muted mb-0">No vocabulary or kanji list file was found in the project; the words come from the 2024-12 exam answer explanations, earlier demo entries and anything you import.</p>
+    </div>
+    <div>
+      <h3 class="h6">Reading &amp; questions</h3>
+      <p class="mb-1"><strong>{{ c.passages }}</strong> passages · <strong>{{ c.exercises }}</strong> checked questions{% if c.drafts %} · {{ c.drafts }} draft{{ c.drafts|pluralize }} hidden{% endif %}.</p>
+      <p class="small text-muted mb-0">All passages and questions are original practice content, not past exam items.</p>
+    </div>
+  </div>
+  {% endwith %}
+</section>
+{% endblock %}

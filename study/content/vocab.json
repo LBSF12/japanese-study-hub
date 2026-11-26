@@ -1,0 +1,1034 @@
+{
+ "note": "Words and readings come from the 2024-12 JLPT N3 vocabulary section answer explanations (supplied file 2024年12月N3答案解析.pdf). Meanings, example sentences, kanji notes and all questions are original. The exam's own sentences and distractors are not reproduced.",
+ "source_file": "2024年12月N3答案解析.pdf",
+ "words": [
+  {
+   "q": 1,
+   "page": 1,
+   "word": "配る",
+   "reading": "くばる",
+   "meaning_en": "to hand out; to distribute",
+   "example_ja": "{駅前|えきまえ}で{新聞|しんぶん}を{配|くば}っている{人|ひと}がいた。",
+   "example_en": "Someone was handing out newspapers in front of the station.",
+   "kanji_note": "配 = distribute; also in 心配 (しんぱい, worry) and 配達 (はいたつ, delivery)."
+  },
+  {
+   "q": 2,
+   "page": 1,
+   "word": "石油",
+   "reading": "せきゆ",
+   "meaning_en": "oil; petroleum",
+   "example_ja": "{石油|せきゆ}の{値段|ねだん}が{上|あ}がると、ガソリンも{高|たか}くなる。",
+   "example_en": "When the price of oil goes up, petrol becomes expensive too.",
+   "kanji_note": "石 stone + 油 oil (油 alone is あぶら)."
+  },
+  {
+   "q": 3,
+   "page": 1,
+   "word": "父母",
+   "reading": "ふぼ",
+   "meaning_en": "(one's) father and mother; parents (formal)",
+   "example_ja": "{卒業式|そつぎょうしき}には{多|おお}くの{父母|ふぼ}が{来|き}ていた。",
+   "example_en": "Many parents came to the graduation ceremony.",
+   "kanji_note": "A formal on-reading compound: ふぼ. In everyday speech people say 両親 (りょうしん)."
+  },
+  {
+   "q": 4,
+   "page": 1,
+   "word": "主要",
+   "reading": "しゅよう",
+   "meaning_en": "main; principal; major",
+   "example_ja": "この{町|まち}の{主要|しゅよう}な{産業|さんぎょう}は{観光|かんこう}だ。",
+   "example_en": "This town's main industry is tourism.",
+   "kanji_note": "主 main + 要 essential. Don't confuse with 重要 (じゅうよう, important)."
+  },
+  {
+   "q": 5,
+   "page": 1,
+   "word": "加熱",
+   "reading": "かねつ",
+   "meaning_en": "heating (e.g. food)",
+   "example_ja": "この{肉|にく}はよく{加熱|かねつ}してから{食|た}べてください。",
+   "example_en": "Please cook this meat thoroughly before eating it.",
+   "kanji_note": "加 add + 熱 heat. 熱 alone is ねつ (fever, heat)."
+  },
+  {
+   "q": 6,
+   "page": 1,
+   "word": "深い",
+   "reading": "ふかい",
+   "meaning_en": "deep",
+   "example_ja": "この{川|かわ}は{思|おも}ったより{深|ふか}いので、{入|はい}らないでください。",
+   "example_en": "This river is deeper than you'd think, so please don't go in.",
+   "kanji_note": "深 has the water radical 氵. Opposite: 浅い (あさい, shallow)."
+  },
+  {
+   "q": 7,
+   "page": 1,
+   "word": "感情的",
+   "reading": "かんじょうてき",
+   "meaning_en": "emotional (reacting with feelings)",
+   "example_ja": "{話|はな}し{合|あ}いでは{感情的|かんじょうてき}にならずに、{冷静|れいせい}に{話|はな}そう。",
+   "example_en": "In the discussion, let's stay calm and not get emotional.",
+   "kanji_note": "感 feel + 情 feeling + 的 (-al). じょう is voiced."
+  },
+  {
+   "q": 8,
+   "page": 1,
+   "word": "残す",
+   "reading": "のこす",
+   "meaning_en": "to leave (behind); to leave uneaten",
+   "example_ja": "{料理|りょうり}を{残|のこ}さないで、{全部|ぜんぶ}{食|た}べた。",
+   "example_en": "I ate everything without leaving any food.",
+   "kanji_note": "残す (transitive: leave something) vs 残る (intransitive: remain)."
+  },
+  {
+   "q": 9,
+   "page": 2,
+   "word": "順番",
+   "reading": "じゅんばん",
+   "meaning_en": "order; (one's) turn",
+   "example_ja": "{名前|なまえ}を{呼|よ}ばれるまで、{順番|じゅんばん}にお{待|ま}ちください。",
+   "example_en": "Please wait your turn until your name is called.",
+   "kanji_note": "順 order + 番 number / turn (as in 一番)."
+  },
+  {
+   "q": 10,
+   "page": 2,
+   "word": "勤める",
+   "reading": "つとめる",
+   "meaning_en": "to work for; to be employed at",
+   "example_ja": "{父|ちち}は{市役所|しやくしょ}に{勤|つと}めています。",
+   "example_en": "My father works at the city office.",
+   "kanji_note": "Three つとめる: 勤める (be employed), 務める (serve in a role, e.g. 司会を務める), 努める (make an effort)."
+  },
+  {
+   "q": 11,
+   "page": 2,
+   "word": "左右",
+   "reading": "さゆう",
+   "meaning_en": "left and right; both sides",
+   "example_ja": "{道|みち}を{渡|わた}る{前|まえ}に、{左右|さゆう}をよく{見|み}てください。",
+   "example_en": "Look carefully left and right before crossing the road.",
+   "kanji_note": "The compound is 左右 (left then right), read with on-readings: さゆう."
+  },
+  {
+   "q": 12,
+   "page": 2,
+   "word": "負ける",
+   "reading": "まける",
+   "meaning_en": "to lose (a game, a fight)",
+   "example_ja": "{昨日|きのう}の{試合|しあい}は{一点差|いってんさ}で{負|ま}けた。",
+   "example_en": "We lost yesterday's match by one point.",
+   "kanji_note": "負 also means 'bear, owe'. Opposite: 勝つ (かつ, to win)."
+  },
+  {
+   "q": 13,
+   "page": 2,
+   "word": "過去",
+   "reading": "かこ",
+   "meaning_en": "the past",
+   "example_ja": "{過去|かこ}の{失敗|しっぱい}から{学|まな}ぶことは{大切|たいせつ}だ。",
+   "example_en": "It's important to learn from past mistakes.",
+   "kanji_note": "過 (pass) looks like 週 (week) and 遇 (meet): look at the part inside 辶."
+  },
+  {
+   "q": 14,
+   "page": 2,
+   "word": "逆",
+   "reading": "ぎゃく",
+   "meaning_en": "reverse; opposite; the other way round",
+   "example_ja": "{地図|ちず}を{逆|ぎゃく}に{見|み}ていたので、{道|みち}に{迷|まよ}ってしまった。",
+   "example_en": "I was holding the map the wrong way round, so I got lost.",
+   "kanji_note": "逆 has 辶; compare 送 (send) and 迎 (welcome), which look similar."
+  },
+  {
+   "q": 15,
+   "page": 2,
+   "word": "運休",
+   "reading": "うんきゅう",
+   "meaning_en": "suspension of (train / bus) service",
+   "example_ja": "{台風|たいふう}のため、{午後|ごご}の{電車|でんしゃ}は{運休|うんきゅう}になった。",
+   "example_en": "Because of the typhoon, the afternoon trains were cancelled.",
+   "kanji_note": "運 (transport, as in 運転) + 休 (rest)."
+  },
+  {
+   "q": 16,
+   "page": 3,
+   "word": "汗",
+   "reading": "あせ",
+   "meaning_en": "sweat",
+   "example_ja": "{走|はし}ったので、{汗|あせ}をたくさんかいた。",
+   "example_en": "I ran, so I sweated a lot.",
+   "kanji_note": "汗 = 氵 (water) + 干 (dry). Collocation: 汗をかく."
+  },
+  {
+   "q": 18,
+   "page": 3,
+   "word": "目が覚める",
+   "reading": "めがさめる",
+   "meaning_en": "to wake up",
+   "example_ja": "{鳥|とり}の{声|こえ}で{目|め}が{覚|さ}めた。",
+   "example_en": "I woke up to the sound of birds.",
+   "kanji_note": "覚 is also read おぼ in 覚える (to remember)."
+  },
+  {
+   "q": 19,
+   "page": 3,
+   "word": "怪しい",
+   "reading": "あやしい",
+   "meaning_en": "suspicious; doubtful",
+   "example_ja": "{夜中|よなか}に{家|いえ}の{前|まえ}を{怪|あや}しい{人|ひと}が{歩|ある}いていた。",
+   "example_en": "A suspicious person was walking in front of the house in the middle of the night.",
+   "kanji_note": "Often written in kana: あやしい. 怪 = mysterious (怪我 けが is a different word)."
+  },
+  {
+   "q": 20,
+   "page": 3,
+   "word": "通知",
+   "reading": "つうち",
+   "meaning_en": "notification; notice",
+   "example_ja": "{合格|ごうかく}の{通知|つうち}がメールで{届|とど}いた。",
+   "example_en": "The notice that I'd passed arrived by email.",
+   "kanji_note": "通 (pass through) + 知 (know): letting people know."
+  },
+  {
+   "q": 21,
+   "page": 3,
+   "word": "派手",
+   "reading": "はで",
+   "meaning_en": "flashy; showy; loud (colours)",
+   "example_ja": "{面接|めんせつ}に{派手|はで}な{服|ふく}で{行|い}くのはやめたほうがいい。",
+   "example_en": "You'd better not wear flashy clothes to an interview.",
+   "kanji_note": "Opposite: 地味 (じみ, plain). はで is a kun-on mixed reading worth memorising as a unit."
+  },
+  {
+   "q": 22,
+   "page": 3,
+   "word": "禁止",
+   "reading": "きんし",
+   "meaning_en": "prohibition; being forbidden",
+   "example_ja": "ここでの{写真撮影|しゃしんさつえい}は{禁止|きんし}されています。",
+   "example_en": "Taking photos is prohibited here.",
+   "kanji_note": "禁 forbid + 止 stop. Common on signs: 駐車禁止 (no parking)."
+  },
+  {
+   "q": 23,
+   "page": 3,
+   "word": "もったいない",
+   "reading": "もったいない",
+   "meaning_en": "wasteful; a shame to waste",
+   "example_ja": "まだ{使|つか}えるのに{捨|す}てるのは、もったいない。",
+   "example_en": "It's a waste to throw it away when it can still be used.",
+   "kanji_note": "Usually written in kana."
+  },
+  {
+   "q": 24,
+   "page": 4,
+   "word": "隠す",
+   "reading": "かくす",
+   "meaning_en": "to hide (something)",
+   "example_ja": "{弟|おとうと}はテストの{点数|てんすう}を{親|おや}に{隠|かく}していた。",
+   "example_en": "My younger brother was hiding his test score from our parents.",
+   "kanji_note": "隠す (hide something) vs 隠れる (かくれる, hide oneself)."
+  },
+  {
+   "q": 25,
+   "page": 4,
+   "word": "一応",
+   "reading": "いちおう",
+   "meaning_en": "just in case; for now; more or less",
+   "example_ja": "{雨|あめ}は{降|ふ}らないと{思|おも}うけど、{一応|いちおう}{傘|かさ}を{持|も}っていこう。",
+   "example_en": "I don't think it'll rain, but I'll take an umbrella just in case.",
+   "kanji_note": "応 is read おう here, as in 対応 (たいおう, response)."
+  },
+  {
+   "q": 31,
+   "page": 5,
+   "word": "内容",
+   "reading": "ないよう",
+   "meaning_en": "content(s) (of information, a talk, a document)",
+   "example_ja": "メールの{内容|ないよう}をもう{一度|いちど}{確認|かくにん}してください。",
+   "example_en": "Please check the content of the email once more.",
+   "kanji_note": "For information only. Physical contents of a bag or box are 中身 (なかみ)."
+  },
+  {
+   "q": 32,
+   "page": 5,
+   "word": "活動",
+   "reading": "かつどう",
+   "meaning_en": "activity; to be active (people, groups)",
+   "example_ja": "{週末|しゅうまつ}はボランティア{活動|かつどう}に{参加|さんか}している。",
+   "example_en": "I take part in volunteer activities at weekends.",
+   "kanji_note": "Used for people and organisations, not machines (動く) or shops (営業する)."
+  },
+  {
+   "q": 33,
+   "page": 5,
+   "word": "落ち着く",
+   "reading": "おちつく",
+   "meaning_en": "to calm down; to settle (down)",
+   "example_ja": "{深呼吸|しんこきゅう}をしたら、{気持|きも}ちが{落|お}ち{着|つ}いた。",
+   "example_en": "After a deep breath, I calmed down.",
+   "kanji_note": "落 fall + 着 arrive: 'to land and settle'. Not for snow piling up (積もる) or birds landing (止まる)."
+  },
+  {
+   "q": 34,
+   "page": 5,
+   "word": "ぐっすり",
+   "reading": "ぐっすり",
+   "meaning_en": "(sleep) soundly; deeply",
+   "example_ja": "{昨夜|ゆうべ}はぐっすり{眠|ねむ}れた。",
+   "example_en": "I slept soundly last night.",
+   "kanji_note": "Only for sleep. For eating a lot use たくさん; for long chats たっぷり."
+  },
+  {
+   "q": 35,
+   "page": 6,
+   "word": "性格",
+   "reading": "せいかく",
+   "meaning_en": "personality; character (of a person)",
+   "example_ja": "{姉|あね}は{明|あか}るい{性格|せいかく}で、{友達|ともだち}が{多|おお}い。",
+   "example_en": "My older sister has a cheerful personality and lots of friends.",
+   "kanji_note": "For people. A machine's performance is 性能 (せいのう)."
+  }
+ ],
+ "exercises": [
+  {
+   "slug": "v-kubaru-reading",
+   "kind": "vocab_reading",
+   "word": "配る",
+   "instruction": "Choose the reading of the underlined word.",
+   "prompt": "{会議|かいぎ}の{前|まえ}に、{資料|しりょう}を[[配って]]ください。",
+   "hint": "Please hand out the documents before the meeting.",
+   "clue": "配る means 'hand out'; 配って is its て-form: くばって.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "くばって",
+     "correct": true,
+     "why": "配る = くばる. Correct."
+    },
+    {
+     "label": "2",
+     "text": "はいって",
+     "why": "はいって is 入って (enter)."
+    },
+    {
+     "label": "3",
+     "text": "くまって",
+     "why": "Not a word."
+    },
+    {
+     "label": "4",
+     "text": "こばって",
+     "why": "Not a word; the first sound is く."
+    }
+   ]
+  },
+  {
+   "slug": "v-shuyou-reading",
+   "kind": "vocab_reading",
+   "word": "主要",
+   "instruction": "Choose the reading of the underlined word.",
+   "prompt": "[[主要]]な{道路|どうろ}が{雪|ゆき}で{通|とお}れなくなった。",
+   "hint": "The main roads became impassable because of snow.",
+   "clue": "主 is read しゅ (unvoiced) and 要 is よう: しゅよう.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "じゅうよう",
+     "why": "This is 重要 (important) — a different word."
+    },
+    {
+     "label": "2",
+     "text": "しゅよう",
+     "correct": true,
+     "why": "主要 = main. Correct."
+    },
+    {
+     "label": "3",
+     "text": "しゅうよう",
+     "why": "しゅうよう is 収容 (accommodate); 主 has a short しゅ."
+    },
+    {
+     "label": "4",
+     "text": "じゅよう",
+     "why": "じゅよう is 需要 (demand); 主 isn't voiced."
+    }
+   ]
+  },
+  {
+   "slug": "v-kanetsu-reading",
+   "kind": "vocab_reading",
+   "word": "加熱",
+   "instruction": "Choose the reading of the underlined word.",
+   "prompt": "{電子|でんし}レンジで{二分|にふん}[[加熱]]してください。",
+   "hint": "Heat it in the microwave for two minutes.",
+   "clue": "加 = か, 熱 = ねつ: かねつ.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "かねつ",
+     "correct": true,
+     "why": "加熱 = heating. Correct."
+    },
+    {
+     "label": "2",
+     "text": "かあつ",
+     "why": "かあつ is 加圧 (pressurising)."
+    },
+    {
+     "label": "3",
+     "text": "がねつ",
+     "why": "加 isn't voiced here."
+    },
+    {
+     "label": "4",
+     "text": "かねち",
+     "why": "熱 is ねつ, not ねち."
+    }
+   ]
+  },
+  {
+   "slug": "v-junban-reading",
+   "kind": "vocab_reading",
+   "word": "順番",
+   "instruction": "Choose the reading of the underlined word.",
+   "prompt": "[[順番]]に{名前|なまえ}を{呼|よ}びますので、お{待|ま}ちください。",
+   "hint": "We'll call names in order, so please wait.",
+   "clue": "順 = じゅん, 番 = ばん: じゅんばん (no small っ, no ぱ).",
+   "choices": [
+    {
+     "label": "1",
+     "text": "じゅんぱん",
+     "why": "番 stays ばん here."
+    },
+    {
+     "label": "2",
+     "text": "しゅんばん",
+     "why": "順 is voiced: じゅん."
+    },
+    {
+     "label": "3",
+     "text": "じゅんばん",
+     "correct": true,
+     "why": "順番 = order, turn. Correct."
+    },
+    {
+     "label": "4",
+     "text": "じゅんばい",
+     "why": "番 is ばん."
+    }
+   ]
+  },
+  {
+   "slug": "v-kanjouteki-reading",
+   "kind": "vocab_reading",
+   "word": "感情的",
+   "instruction": "Choose the reading of the underlined word.",
+   "prompt": "{彼|かれ}は{注意|ちゅうい}されると、すぐ[[感情的]]になる。",
+   "hint": "When he's told off, he immediately gets emotional.",
+   "clue": "情 is じょう (voiced) in 感情: かんじょうてき.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "かんしょうてき",
+     "why": "かんしょうてき is 感傷的 (sentimental), with a different second kanji."
+    },
+    {
+     "label": "2",
+     "text": "がんじょうてき",
+     "why": "がんじょう is 頑丈 (sturdy)."
+    },
+    {
+     "label": "3",
+     "text": "かんじょうまと",
+     "why": "的 is てき in this suffix."
+    },
+    {
+     "label": "4",
+     "text": "かんじょうてき",
+     "correct": true,
+     "why": "感情的 = emotional. Correct."
+    }
+   ]
+  },
+  {
+   "slug": "v-fubo-reading",
+   "kind": "vocab_reading",
+   "word": "父母",
+   "instruction": "Choose the reading of the underlined word.",
+   "prompt": "{学校|がっこう}から[[父母]]あての{手紙|てがみ}が{届|とど}いた。",
+   "hint": "A letter for parents arrived from the school.",
+   "clue": "父母 in formal contexts like school letters is read with on-readings: ふぼ.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "ふも",
+     "why": "母 is ぼ in this compound."
+    },
+    {
+     "label": "2",
+     "text": "ぶぼ",
+     "why": "父 isn't voiced: ふ."
+    },
+    {
+     "label": "3",
+     "text": "ふぼう",
+     "why": "No long vowel: ぼ, not ぼう."
+    },
+    {
+     "label": "4",
+     "text": "ふぼ",
+     "correct": true,
+     "why": "父母 = parents (formal). Correct."
+    }
+   ]
+  },
+  {
+   "slug": "v-tsutomeru-kanji",
+   "kind": "vocab_kanji",
+   "word": "勤める",
+   "instruction": "Choose the correct kanji for the underlined word.",
+   "prompt": "{兄|あに}は{銀行|ぎんこう}に[[つとめて]]いる。",
+   "hint": "My older brother works at a bank.",
+   "clue": "Being employed at a workplace is 勤める.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "務めて",
+     "why": "務める is for serving in a role (司会を務める), not working at a company."
+    },
+    {
+     "label": "2",
+     "text": "勤めて",
+     "correct": true,
+     "why": "勤める = be employed at. Correct."
+    },
+    {
+     "label": "3",
+     "text": "努めて",
+     "why": "努める means to make an effort."
+    },
+    {
+     "label": "4",
+     "text": "働めて",
+     "why": "Not a word; 働 is used in 働く (はたらく)."
+    }
+   ]
+  },
+  {
+   "slug": "v-makeru-kanji",
+   "kind": "vocab_kanji",
+   "word": "負ける",
+   "instruction": "Choose the correct kanji for the underlined word.",
+   "prompt": "{決勝|けっしょう}で[[まけて]]しまった。",
+   "hint": "We lost in the final.",
+   "clue": "'To lose' is 負ける.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "欠けて",
+     "why": "欠ける (かける) = to be missing / chipped."
+    },
+    {
+     "label": "2",
+     "text": "退けて",
+     "why": "退ける (しりぞける) = to drive back; not まける."
+    },
+    {
+     "label": "3",
+     "text": "負けて",
+     "correct": true,
+     "why": "負ける = to lose. Correct."
+    },
+    {
+     "label": "4",
+     "text": "失けて",
+     "why": "Not a word; 失 is used in 失う (うしなう)."
+    }
+   ]
+  },
+  {
+   "slug": "v-kako-kanji",
+   "kind": "vocab_kanji",
+   "word": "過去",
+   "instruction": "Choose the correct kanji for the underlined word.",
+   "prompt": "[[かこ]]の{記録|きろく}を{調|しら}べてみましょう。",
+   "hint": "Let's look at past records.",
+   "clue": "かこ (the past) = 過 (pass) + 去 (leave). Check the part inside 辶.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "週去",
+     "why": "週 is 'week' (しゅう); it only looks similar to 過."
+    },
+    {
+     "label": "2",
+     "text": "過去",
+     "correct": true,
+     "why": "過去 = the past. Correct."
+    },
+    {
+     "label": "3",
+     "text": "遇去",
+     "why": "遇 (ぐう, meet) looks similar but isn't か."
+    },
+    {
+     "label": "4",
+     "text": "過居",
+     "why": "居 (い, be) isn't こ in this word."
+    }
+   ]
+  },
+  {
+   "slug": "v-gyaku-kanji",
+   "kind": "vocab_kanji",
+   "word": "逆",
+   "instruction": "Choose the correct kanji for the underlined word.",
+   "prompt": "ページの{順番|じゅんばん}が[[ぎゃく]]になっていますよ。",
+   "hint": "The pages are in reverse order.",
+   "clue": "ぎゃく (reverse) is 逆. The others share 辶 but are different characters.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "送",
+     "why": "送 is おくる (send)."
+    },
+    {
+     "label": "2",
+     "text": "迎",
+     "why": "迎 is むかえる (welcome)."
+    },
+    {
+     "label": "3",
+     "text": "逆",
+     "correct": true,
+     "why": "逆 = reverse. Correct."
+    },
+    {
+     "label": "4",
+     "text": "達",
+     "why": "達 is たつ (reach), as in 友達."
+    }
+   ]
+  },
+  {
+   "slug": "v-unkyuu-gap",
+   "kind": "vocab_gap",
+   "word": "運休",
+   "instruction": "Choose the best word for （　）.",
+   "prompt": "{大雪|おおゆき}のため、{今日|きょう}は{一日中|いちにちじゅう}バスが（　）になった。",
+   "hint": "Because of heavy snow, the buses were not running all day today.",
+   "clue": "A bus or train not running is 運休.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "延期",
+     "why": "延期 (postponement) is for events or meetings, not a bus service."
+    },
+    {
+     "label": "2",
+     "text": "休憩",
+     "why": "休憩 (break) is for people resting."
+    },
+    {
+     "label": "3",
+     "text": "欠席",
+     "why": "欠席 (absence) is for people missing a class or meeting."
+    },
+    {
+     "label": "4",
+     "text": "運休",
+     "correct": true,
+     "why": "運休 = service suspended. Correct."
+    }
+   ]
+  },
+  {
+   "slug": "v-tsuuchi-gap",
+   "kind": "vocab_gap",
+   "word": "通知",
+   "instruction": "Choose the best word for （　）.",
+   "prompt": "{試験|しけん}の{結果|けっか}は、{来週|らいしゅう}メールで（　）します。",
+   "hint": "We'll notify you of the exam results by email next week.",
+   "clue": "Officially letting someone know a result is 通知する.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "通知",
+     "correct": true,
+     "why": "通知する = to notify. Correct."
+    },
+    {
+     "label": "2",
+     "text": "合図",
+     "why": "合図 is a signal such as a gesture or a whistle."
+    },
+    {
+     "label": "3",
+     "text": "広告",
+     "why": "広告 is an advertisement."
+    },
+    {
+     "label": "4",
+     "text": "相談",
+     "why": "相談 is consulting someone, not giving results."
+    }
+   ]
+  },
+  {
+   "slug": "v-kakusu-gap",
+   "kind": "vocab_gap",
+   "word": "隠す",
+   "instruction": "Choose the best word for （　）.",
+   "prompt": "{母|はは}に{見|み}つからないように、{誕生日|たんじょうび}のプレゼントを{机|つくえ}の{引|ひ}き{出|だ}しに（　）。",
+   "hint": "I hid the birthday present in my desk drawer so my mother wouldn't find it.",
+   "clue": "見つからないように (so that it isn't found) points to hiding.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "落とした",
+     "why": "落とす is to drop; it doesn't fit 'so it isn't found'."
+    },
+    {
+     "label": "2",
+     "text": "隠した",
+     "correct": true,
+     "why": "隠す = to hide. Correct."
+    },
+    {
+     "label": "3",
+     "text": "探した",
+     "why": "探す is to look for — the opposite of hiding."
+    },
+    {
+     "label": "4",
+     "text": "拾った",
+     "why": "拾う is to pick up from the ground."
+    }
+   ]
+  },
+  {
+   "slug": "v-ichiou-gap",
+   "kind": "vocab_gap",
+   "word": "一応",
+   "instruction": "Choose the best word for （　）.",
+   "prompt": "{大丈夫|だいじょうぶ}だと{思|おも}うが、（　）{予約|よやく}を{確認|かくにん}しておこう。",
+   "hint": "I think it's fine, but I'll check the booking just in case.",
+   "clue": "大丈夫だと思うが (I think it's fine, but …) + a precaution = 一応 (just in case).",
+   "choices": [
+    {
+     "label": "1",
+     "text": "結局",
+     "why": "結局 (in the end) describes an outcome, not a precaution."
+    },
+    {
+     "label": "2",
+     "text": "ついに",
+     "why": "ついに (at last) is for something long awaited."
+    },
+    {
+     "label": "3",
+     "text": "一応",
+     "correct": true,
+     "why": "一応 = just in case. Correct."
+    },
+    {
+     "label": "4",
+     "text": "さっぱり",
+     "why": "さっぱり with a positive verb means 'refreshed' / with ない 'not at all'; neither fits."
+    }
+   ]
+  },
+  {
+   "slug": "v-mottainai-gap",
+   "kind": "vocab_gap",
+   "word": "もったいない",
+   "instruction": "Choose the best word for （　）.",
+   "prompt": "まだ{食|た}べられるのに{捨|す}てるなんて、（　）。",
+   "hint": "Throwing it away when it can still be eaten — what a waste.",
+   "clue": "Throwing away something still usable = もったいない.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "しかたない",
+     "why": "しかたない (it can't be helped) accepts the situation; なんて here criticises it."
+    },
+    {
+     "label": "2",
+     "text": "なつかしい",
+     "why": "なつかしい is 'nostalgic'."
+    },
+    {
+     "label": "3",
+     "text": "まぶしい",
+     "why": "まぶしい is 'dazzling, too bright'."
+    },
+    {
+     "label": "4",
+     "text": "もったいない",
+     "correct": true,
+     "why": "もったいない = wasteful. Correct."
+    }
+   ]
+  },
+  {
+   "slug": "v-ase-gap",
+   "kind": "vocab_gap",
+   "word": "汗",
+   "instruction": "Choose the best word for （　）.",
+   "prompt": "{急|きゅう}な{坂|さか}を{上|のぼ}ったら、{顔|かお}から（　）が{出|で}てきた。",
+   "hint": "When I climbed the steep hill, sweat came out on my face.",
+   "clue": "Physical effort (climbing a steep hill) + coming out of the face = sweat.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "息",
+     "why": "息 (breath) comes from the mouth; 息が切れる would be 'out of breath'."
+    },
+    {
+     "label": "2",
+     "text": "汗",
+     "correct": true,
+     "why": "汗 = sweat. Correct."
+    },
+    {
+     "label": "3",
+     "text": "声",
+     "why": "声 (voice) doesn't 'come out of the face'."
+    },
+    {
+     "label": "4",
+     "text": "煙",
+     "why": "煙 is smoke."
+    }
+   ]
+  },
+  {
+   "slug": "v-hade-paraphrase",
+   "kind": "paraphrase",
+   "word": "派手",
+   "instruction": "Choose the closest meaning to the underlined word.",
+   "prompt": "{妹|いもうと}は[[派手な]]{服|ふく}が{好|す}きだ。",
+   "hint": "My younger sister likes flashy clothes.",
+   "clue": "派手 = eye-catching colours or design.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "{値段|ねだん}が{高|たか}い",
+     "why": "Expensive isn't the same as flashy."
+    },
+    {
+     "label": "2",
+     "text": "{色|いろ}や{形|かたち}が{目立|めだ}つ",
+     "correct": true,
+     "why": "Colours and shapes that stand out = flashy. Correct."
+    },
+    {
+     "label": "3",
+     "text": "{動|うご}きやすい",
+     "why": "Easy to move in is about comfort."
+    },
+    {
+     "label": "4",
+     "text": "{古|ふる}くて{有名|ゆうめい}な",
+     "why": "Nothing to do with age or fame."
+    }
+   ]
+  },
+  {
+   "slug": "v-ayashii-paraphrase",
+   "kind": "paraphrase",
+   "word": "怪しい",
+   "instruction": "Choose the closest meaning to the underlined word.",
+   "prompt": "その{話|はなし}は[[怪しい]]と{思|おも}う。",
+   "hint": "I think that story is doubtful.",
+   "clue": "A 怪しい story is one you can't trust to be true.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "とても{怖|こわ}い",
+     "why": "Scary would be 怖い or おそろしい."
+    },
+    {
+     "label": "2",
+     "text": "つまらない",
+     "why": "Boring isn't the same as doubtful."
+    },
+    {
+     "label": "3",
+     "text": "{本当|ほんとう}かどうか{分|わ}からない",
+     "correct": true,
+     "why": "Not sure whether it's true = doubtful. Correct."
+    },
+    {
+     "label": "4",
+     "text": "よく{知|し}られている",
+     "why": "Well known is unrelated."
+    }
+   ]
+  },
+  {
+   "slug": "v-naiyou-usage",
+   "kind": "usage",
+   "word": "内容",
+   "instruction": "Choose the sentence that uses the word correctly.",
+   "prompt": "{内容|ないよう}",
+   "hint": "",
+   "clue": "内容 is the content of information: a letter, talk, document or class.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "かばんの{内容|ないよう}を{全部|ぜんぶ}{机|つくえ}の{上|うえ}に{出|だ}した。",
+     "why": "Physical contents of a bag are 中身 (なかみ)."
+    },
+    {
+     "label": "2",
+     "text": "{手紙|てがみ}の{内容|ないよう}を{教|おし}えてください。",
+     "correct": true,
+     "why": "Content of a letter. Correct."
+    },
+    {
+     "label": "3",
+     "text": "{料理|りょうり}の{内容|ないよう}を{鍋|なべ}に{入|い}れる。",
+     "why": "Food going into a pot is 材料 (ingredients)."
+    },
+    {
+     "label": "4",
+     "text": "この{部屋|へや}は{内容|ないよう}が{広|ひろ}い。",
+     "why": "Room size is 広さ, or simply この部屋は広い."
+    }
+   ]
+  },
+  {
+   "slug": "v-gussuri-usage",
+   "kind": "usage",
+   "word": "ぐっすり",
+   "instruction": "Choose the sentence that uses the word correctly.",
+   "prompt": "ぐっすり",
+   "hint": "",
+   "clue": "ぐっすり describes deep sleep only.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "{試験|しけん}の{前|まえ}に、ぐっすり{勉強|べんきょう}した。",
+     "why": "Studying hard is 一生懸命 or しっかり."
+    },
+    {
+     "label": "2",
+     "text": "{久|ひさ}しぶりに{友達|ともだち}とぐっすり{話|はな}した。",
+     "why": "A long chat is たっぷり or ゆっくり."
+    },
+    {
+     "label": "3",
+     "text": "{疲|つか}れていたので、{朝|あさ}までぐっすり{眠|ねむ}った。",
+     "correct": true,
+     "why": "Sleeping soundly. Correct."
+    },
+    {
+     "label": "4",
+     "text": "{一晩中|ひとばんじゅう}、{雨|あめ}がぐっすり{降|ふ}った。",
+     "why": "Heavy rain is ざあざあ or 激しく."
+    }
+   ]
+  },
+  {
+   "slug": "v-ochitsuku-usage",
+   "kind": "usage",
+   "word": "落ち着く",
+   "instruction": "Choose the sentence that uses the word correctly.",
+   "prompt": "{落|お}ち{着|つ}く",
+   "hint": "",
+   "clue": "落ち着く is for feelings, people or situations calming down or settling.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "{雪|ゆき}が{屋根|やね}の{上|うえ}に{落|お}ち{着|つ}いた。",
+     "why": "Snow piling up is 積もる."
+    },
+    {
+     "label": "2",
+     "text": "{電車|でんしゃ}が{時間|じかん}どおりに{駅|えき}に{落|お}ち{着|つ}いた。",
+     "why": "A train arriving is 着く or 到着する."
+    },
+    {
+     "label": "3",
+     "text": "{本|ほん}が{棚|たな}から{床|ゆか}に{落|お}ち{着|つ}いた。",
+     "why": "Falling to the floor is 落ちる."
+    },
+    {
+     "label": "4",
+     "text": "{好|す}きな{音楽|おんがく}を{聞|き}いて、{気持|きも}ちが{落|お}ち{着|つ}いた。",
+     "correct": true,
+     "why": "Feelings calming down. Correct."
+    }
+   ]
+  },
+  {
+   "slug": "v-seikaku-usage",
+   "kind": "usage",
+   "word": "性格",
+   "instruction": "Choose the sentence that uses the word correctly.",
+   "prompt": "{性格|せいかく}",
+   "hint": "",
+   "clue": "性格 is a person's character.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "{弟|おとうと}は{優|やさ}しい{性格|せいかく}で、みんなに{好|す}かれている。",
+     "correct": true,
+     "why": "A person's character. Correct."
+    },
+    {
+     "label": "2",
+     "text": "この{車|くるま}は{性格|せいかく}がよくて、{燃料|ねんりょう}も{少|すく}なくて{済|す}む。",
+     "why": "A car's performance is 性能."
+    },
+    {
+     "label": "3",
+     "text": "{留学|りゅうがく}して、{日本|にほん}の{性格|せいかく}を{学|まな}びたい。",
+     "why": "A country's culture is 文化."
+    },
+    {
+     "label": "4",
+     "text": "{午後|ごご}から{天気|てんき}の{性格|せいかく}が{変|か}わった。",
+     "why": "Weather changing is 天気が変わる / 様子."
+    }
+   ]
+  },
+  {
+   "slug": "v-katsudou-usage",
+   "kind": "usage",
+   "word": "活動",
+   "instruction": "Choose the sentence that uses the word correctly.",
+   "prompt": "{活動|かつどう}",
+   "hint": "",
+   "clue": "活動 is for people or groups doing activities.",
+   "choices": [
+    {
+     "label": "1",
+     "text": "{冷蔵庫|れいぞうこ}が{急|きゅう}に{活動|かつどう}しなくなった。",
+     "why": "A machine not working: 動かなくなった."
+    },
+    {
+     "label": "2",
+     "text": "その{店|みせ}は{夜|よる}十時まで{活動|かつどう}している。",
+     "why": "A shop open for business: 営業している."
+    },
+    {
+     "label": "3",
+     "text": "{兄|あに}は{大学|だいがく}で{演劇|えんげき}の{活動|かつどう}をしている。",
+     "correct": true,
+     "why": "A person taking part in drama club activities. Correct."
+    },
+    {
+     "label": "4",
+     "text": "{時計|とけい}が{活動|かつどう}を{止|と}めた。",
+     "why": "A clock stopping: 止まった."
+    }
+   ]
+  }
+ ]
+}

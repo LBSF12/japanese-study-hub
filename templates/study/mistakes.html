@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Mistakes{% endblock %}
+{% block page_label %}Mistakes{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Mistakes</h1><p>Items you got wrong. Each one closes after you get it right on a <em>later day</em>, not just a few minutes later.</p></div>
+  {% if cards %}<form method="post" action="{% url 'study:mistakes_practice' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">Retry mistakes ({{ cards|length }})</button></form>{% endif %}
+</div>
+{% if cards %}
+<div class="table-wrap mb-3">
+  <table class="table align-middle">
+    <thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Missed</th><th scope="col">Next review</th></tr></thead>
+    <tbody>
+    {% for c in cards %}
+      <tr>
+        <td class="ja" lang="ja">{% if c.exercise %}{{ c.exercise.prompt|plain|truncatechars:60 }}{% elif c.grammar_point %}<a href="{{ c.grammar_point.get_absolute_url }}">{{ c.grammar_point.pattern }}</a>{% else %}<a href="{{ c.vocabulary.get_absolute_url }}">{{ c.vocabulary.word }}</a> <span class="text-muted">{{ c.vocabulary.reading }}</span>{% endif %}</td>
+        <td class="small">{% if c.exercise %}{{ c.exercise.get_kind_display }}{% else %}{{ c.get_kind_display }}{% endif %}</td>
+        <td class="small">{{ c.lapses }}× · {{ c.last_lapse_at|date:"M j" }}</td>
+        <td class="small">{{ c.due_at|date:"M j, H:i" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<div class="empty-state mb-3"><strong>No open mistakes</strong>Wrong answers appear here automatically.</div>{% endif %}
+
+<section class="panel">
+  <h2 class="panel-title">Accuracy by topic and question type</h2>
+  {% if stats %}
+  <div class="table-wrap">
+    <table class="table table-sm">
+      <thead><tr><th scope="col">Topic</th><th scope="col">Question type</th><th scope="col">Mode</th><th scope="col">Right</th><th scope="col">%</th></tr></thead>
+      <tbody>{% for s in stats %}<tr><td>{{ s.topic }}</td><td>{{ s.label }}</td><td>{% if s.timed %}timed{% elif s.hinted %}with hint{% else %}unaided{% endif %}</td><td>{{ s.right }}/{{ s.n }}</td><td>{{ s.pct }}%</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <p class="small text-muted mb-0">Self-rated recall cards are not counted here. Percentages from a handful of answers are not meaningful yet.</p>
+  {% else %}<p class="small text-muted mb-0">No answered questions yet.</p>{% endif %}
+</section>
+{% endblock %}

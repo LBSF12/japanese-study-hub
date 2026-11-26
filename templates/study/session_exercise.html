@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Question{% endblock %}
+{% block page_label %}{{ session.title }}{% endblock %}
+{% block content %}
+<div class="study-wrap">
+  {% include "study/_session_header.html" %}
+  <article class="panel question-panel" aria-labelledby="q-instr">
+    <p class="small text-muted mb-1" id="q-instr">
+      <span class="badge badge-tag">{{ ex.get_kind_display }}</span>
+      {% if ex.grammar_point and not pending.choice %}{% endif %}
+      {{ ex.instruction }}
+    </p>
+    {% if ex.kind == "usage" %}
+      <p class="question-stem ja" lang="ja"><span class="target-word">{{ ex.prompt|jmarkup }}</span></p>
+    {% else %}
+      <p class="question-stem ja" lang="ja">{{ ex.prompt|jmarkup }}</p>
+    {% endif %}
+
+    {% if pending.hint and ex.hint and not pending.choice %}
+      <p class="hint-box small" role="status"><span class="badge badge-tag">Hint</span> {{ ex.hint }} <span class="text-muted">(this answer will count as aided)</span></p>
+    {% endif %}
+
+    {% if not pending.choice %}
+      <form method="post" id="answer-form">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
+        <fieldset><legend class="visually-hidden">Choices</legend>
+          <div class="choices">
+            {% for c in choices %}
+              <div class="choice">
+                <input class="choice-input" type="radio" name="choice" value="{{ c.pk }}" id="c{{ c.pk }}" data-key="{{ forloop.counter }}" required>
+                <label for="c{{ c.pk }}"><span class="choice-label">{{ c.label }}</span> <span class="ja" lang="ja">{{ c.text|jmarkup }}</span></label>
+              </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="question-actions">
+          <button class="btn btn-primary" type="submit" name="action" value="answer">Check answer <kbd>Enter</kbd></button>
+          {% if learning and ex.hint and not pending.hint %}<button class="btn btn-outline-secondary" type="submit" name="action" value="hint" formnovalidate>Show hint</button>{% endif %}
+          <span class="small text-muted">Keys 1–4 choose an option.</span>
+        </div>
+      </form>
+    {% else %}
+      <div class="choices">
+        {% for c in choices %}
+          <div class="choice {% if c.is_correct %}is-correct{% elif c.pk == chosen.pk %}is-wrong{% endif %}">
+            <div class="choice-result">
+              <span class="choice-label">{{ c.label }}</span> <span class="ja" lang="ja">{{ c.text|jmarkup }}</span>
+              {% if c.is_correct %}<span class="badge badge-status badge-ok ms-1">correct</span>{% elif c.pk == chosen.pk %}<span class="badge badge-status badge-due ms-1">your answer</span>{% endif %}
+              <p class="small mb-0 mt-1">{{ c.why }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="feedback {% if pending.correct %}feedback-ok{% else %}feedback-bad{% endif %}" role="status">
+        {% if pending.correct %}Correct{% if pending.hint %} (with a hint){% endif %}.{% else %}Not this time — it will come back after a few questions and again tomorrow.{% endif %}
+      </div>
+      <div class="explanation">
+        <h2 class="h6">Why</h2>
+        <p class="mb-1">{{ ex.clue }}</p>
+        {% if ex.full_sentence %}<p class="ja mb-1" lang="ja">Full sentence: {{ ex.full_sentence }}</p>{% endif %}
+        {% if ex.alt_context_note %}<p class="small mb-1"><strong>Watch out:</strong> {{ ex.alt_context_note }}</p>{% endif %}
+        {% if ex.hint %}<p class="small text-muted mb-1">{{ ex.hint }}</p>{% endif %}
+        <p class="small text-muted mb-0">{{ ex.get_provenance_display }}{% if ex.source_ref %} · {{ ex.source_ref }}{% endif %}
+          {% if ex.grammar_point %} · <a href="{{ ex.grammar_point.get_absolute_url }}" target="_blank" rel="noopener">{{ ex.grammar_point.pattern }}</a>{% endif %}
+          {% if ex.vocabulary %} · <a href="{{ ex.vocabulary.get_absolute_url }}" target="_blank" rel="noopener">{{ ex.vocabulary.word }}</a>{% endif %}</p>
+      </div>
+      <form method="post" class="question-actions">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
+        {% if pending.recorded %}
+          <button class="btn btn-primary" type="submit" name="action" value="next" autofocus>Next <kbd>Enter</kbd></button>
+        {% else %}
+          <input type="hidden" name="action" value="rate">
+          <span class="small me-2">How sure were you?</span>
+          <button class="btn rate-btn rate-hard" name="rating" value="hard" data-key="2">Hard <kbd>2</kbd></button>
+          <button class="btn rate-btn rate-good" name="rating" value="good" data-key="3" autofocus>Good <kbd>3</kbd></button>
+          <button class="btn rate-btn rate-easy" name="rating" value="easy" data-key="4">Easy <kbd>4</kbd></button>
+        {% endif %}
+      </form>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/study.js' %}?v=1"></script>{% endblock %}

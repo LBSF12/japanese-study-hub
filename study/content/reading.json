@@ -1,0 +1,744 @@
+{
+ "note": "Original passages, questions and explanations written for Japanese Study Hub. Evidence lines are exact text from each passage.",
+ "passages": [
+  {
+   "slug": "r-library-notice",
+   "title": "図書館からのお知らせ",
+   "kind": "notice",
+   "difficulty": 1,
+   "order": 1,
+   "text_ja": "{市立|しりつ}{図書館|としょかん}からのお{知|し}らせ\n\n{館内|かんない}の{工事|こうじ}のため、{三月|さんがつ}{十日|とおか}（{月|げつ}）から{十六日|じゅうろくにち}（{日|にち}）まで{休館|きゅうかん}します。\n\nこの{間|あいだ}、{本|ほん}の{返却|へんきゃく}は{入口|いりぐち}の{横|よこ}にある{返却|へんきゃく}ポストをご{利用|りよう}ください。ただし、CDとDVDはポストに{入|い}れないでください。{開館|かいかん}してから{窓口|まどぐち}にお{持|も}ちください。\n\n{予約|よやく}した{本|ほん}の{受|う}け{取|と}りは、{三月|さんがつ}{十七日|じゅうしちにち}（{月|げつ}）から{始|はじ}めます。{受|う}け{取|と}り{期限|きげん}は、{連絡|れんらく}が{届|とど}いてから{一週間|いっしゅうかん}です。",
+   "translation_en": "Notice from the City Library. Because of construction work inside the building, the library will be closed from Monday 10 March to Sunday 16 March. During this period, please return books using the return box beside the entrance. However, please do not put CDs or DVDs in the box; bring them to the counter after the library reopens. Collection of reserved books will start on Monday 17 March. You can collect a reserved book within one week of receiving our message.",
+   "questions": [
+    {
+     "slug": "r-library-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "{三月|さんがつ}{十二日|じゅうににち}に、{借|か}りていたDVDを{返|かえ}したい。どうすればいいか。",
+     "evidence": "{三月|さんがつ}{十日|とおか}（{月|げつ}）から{十六日|じゅうろくにち}（{日|にち}）まで{休館|きゅうかん}します。\nCDとDVDはポストに{入|い}れないでください。{開館|かいかん}してから{窓口|まどぐち}にお{持|も}ちください。",
+     "clue": "12 March falls inside the closure (10–16 March). The return box is allowed for books, but ただし makes an exception: DVDs must go to the counter after the library reopens, i.e. from 17 March.",
+     "strategy": "Conditions and exceptions: ただし often changes the answer for one case. Check the date in the question against the dates in the notice.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{十二日|じゅうににち}に{返却|へんきゃく}ポストに{入|い}れる。",
+       "why": "The return box is for books; DVDs are the exception (ただし…入れないでください)."
+      },
+      {
+       "label": "2",
+       "text": "{十二日|じゅうににち}に{窓口|まどぐち}に{持|も}っていく。",
+       "why": "The library is closed on the 12th, so the counter isn't open."
+      },
+      {
+       "label": "3",
+       "text": "{十七日|じゅうしちにち}{以降|いこう}に{窓口|まどぐち}に{持|も}っていく。",
+       "correct": true,
+       "why": "Bring DVDs to the counter after reopening, which is from the 17th. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{十六日|じゅうろくにち}までに{返却|へんきゃく}ポストに{入|い}れる。",
+       "why": "Same problem as 1: DVDs may not go in the box at any time."
+      }
+     ]
+    },
+    {
+     "slug": "r-library-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "{予約|よやく}した{本|ほん}は、いつまでに{受|う}け{取|と}らなければならないか。",
+     "evidence": "{受|う}け{取|と}り{期限|きげん}は、{連絡|れんらく}が{届|とど}いてから{一週間|いっしゅうかん}です。",
+     "clue": "The deadline is counted from when the message arrives (連絡が届いてから), not from a fixed date. 17 March is only when collection starts.",
+     "strategy": "Time expressions: から marks the starting point of a period. Don't confuse 'when something starts' with 'the deadline'.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{三月|さんがつ}{十七日|じゅうしちにち}まで",
+       "why": "17 March is the day collection starts (から始めます), not the deadline."
+      },
+      {
+       "label": "2",
+       "text": "{図書館|としょかん}から{連絡|れんらく}が{来|き}て{一週間|いっしゅうかん}{以内|いない}",
+       "correct": true,
+       "why": "期限 = one week from the message arriving. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{休館|きゅうかん}している{間|あいだ}",
+       "why": "Collection can't happen while the library is closed."
+      },
+      {
+       "label": "4",
+       "text": "{三月|さんがつ}{十六日|じゅうろくにち}まで",
+       "why": "That's the last day of the closure, unrelated to collection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-walking-to-work",
+   "title": "歩いて会社へ",
+   "kind": "essay",
+   "difficulty": 1,
+   "order": 2,
+   "text_ja": "{私|わたし}は{去年|きょねん}まで、{会社|かいしゃ}まで{毎日|まいにち}バスで{通|かよ}っていた。しかし、{朝|あさ}のバスはいつも{混|こ}んでいて、{座|すわ}れることはほとんどなかった。\n\nある{日|ひ}、バスが{事故|じこ}で{遅|おく}れたので、{仕方|しかた}なく{会社|かいしゃ}まで{歩|ある}いた。{三十分|さんじゅっぷん}かかったが、{思|おも}ったより{疲|つか}れなかった。それどころか、{会社|かいしゃ}に{着|つ}いたとき、{頭|あたま}がすっきりしていた。\n\nそれ{以来|いらい}、{雨|あめ}の{日|ひ}{以外|いがい}は{歩|ある}いて{通|かよ}っている。{最初|さいしょ}は{運動|うんどう}のためだと{思|おも}っていたが、{今|いま}は{違|ちが}う。{一人|ひとり}で{歩|ある}く{時間|じかん}に、その{日|ひ}の{仕事|しごと}の{順番|じゅんばん}を{考|かんが}えられることが、{一番|いちばん}{大|おお}きいのだ。",
+   "translation_en": "Until last year I commuted to work by bus every day. But the morning bus was always crowded and I could hardly ever sit down. One day the bus was late because of an accident, so I had no choice but to walk to work. It took thirty minutes, but I was less tired than I expected. In fact, when I arrived at work my head felt clear. Since then I've walked to work except on rainy days. At first I thought it was for exercise, but now that's not it. The biggest thing is that while I walk alone I can think about the order of the day's work.",
+   "questions": [
+    {
+     "slug": "r-walking-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}が{初|はじ}めて{会社|かいしゃ}まで{歩|ある}いたのはなぜか。",
+     "evidence": "バスが{事故|じこ}で{遅|おく}れたので、{仕方|しかた}なく{会社|かいしゃ}まで{歩|ある}いた。",
+     "clue": "ので marks the reason: the bus was late. 仕方なく ('having no choice') shows walking wasn't the writer's plan, which rules out every 'wanted to' answer.",
+     "strategy": "Stated reason: look for ので / から / ため right before the action in the question. Words like 仕方なく tell you whether the action was chosen.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{運動|うんどう}をしたかったから",
+       "why": "Exercise comes up later as a reason the writer once believed, not the reason for the first walk."
+      },
+      {
+       "label": "2",
+       "text": "バスが{遅|おく}れたから",
+       "correct": true,
+       "why": "Directly stated with ので. Correct."
+      },
+      {
+       "label": "3",
+       "text": "バスで{座|すわ}れなかったから",
+       "why": "True of the bus in general, but the first walk happened because of the delay."
+      },
+      {
+       "label": "4",
+       "text": "{頭|あたま}をすっきりさせたかったから",
+       "why": "The clear head was a result discovered after walking, not a reason."
+      }
+     ]
+    },
+    {
+     "slug": "r-walking-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "「それ{以来|いらい}」の「それ」は、{何|なに}を{指|さ}しているか。",
+     "evidence": "ある{日|ひ}、バスが{事故|じこ}で{遅|おく}れたので、{仕方|しかた}なく{会社|かいしゃ}まで{歩|ある}いた。",
+     "clue": "それ以来 ('since then') starts a new paragraph and looks back to the event just described: the day the writer walked to work because the bus was late.",
+     "strategy": "Reference words (これ, それ, その): they normally point to the closest earlier idea that makes sense when you put it in their place.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "バスがいつも{混|こ}んでいたこと",
+       "why": "That's a general situation from the first paragraph; 'since the buses were crowded, I walk' skips the event that changed things."
+      },
+      {
+       "label": "2",
+       "text": "{雨|あめ}の{日|ひ}に{歩|ある}いたこと",
+       "why": "The writer doesn't walk on rainy days."
+      },
+      {
+       "label": "3",
+       "text": "バスが{遅|おく}れて{会社|かいしゃ}まで{歩|ある}いた{日|ひ}のこと",
+       "correct": true,
+       "why": "The closest event before それ以来. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{頭|あたま}が{痛|いた}かったこと",
+       "why": "The passage says the head felt clear (すっきり), not painful."
+      }
+     ]
+    },
+    {
+     "slug": "r-walking-q3",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}が{今|いま}、{歩|ある}いて{通|かよ}う{一番|いちばん}の{理由|りゆう}は{何|なに}か。",
+     "evidence": "{最初|さいしょ}は{運動|うんどう}のためだと{思|おも}っていたが、{今|いま}は{違|ちが}う。\n{一人|ひとり}で{歩|ある}く{時間|じかん}に、その{日|ひ}の{仕事|しごと}の{順番|じゅんばん}を{考|かんが}えられることが、{一番|いちばん}{大|おお}きいのだ。",
+     "clue": "が … 今は違う rejects the earlier reason (exercise). The next sentence gives the real one, marked by 一番大きい: thinking about the order of the day's work.",
+     "strategy": "Contrast and conclusion: when a reason is denied (が、今は違う), the answer is what comes after. Don't choose an option just because its words (運動) appear in the passage.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{運動|うんどう}になるから",
+       "why": "The writer says this was the first idea and 'now it's different'."
+      },
+      {
+       "label": "2",
+       "text": "バスより{早|はや}く{着|つ}くから",
+       "why": "Walking takes 30 minutes; nothing says it's faster than the bus."
+      },
+      {
+       "label": "3",
+       "text": "{仕事|しごと}の{順番|じゅんばん}を{考|かんが}える{時間|じかん}になるから",
+       "correct": true,
+       "why": "Stated with 一番大きい after the contrast. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{雨|あめ}の{日|ひ}も{歩|ある}けるから",
+       "why": "The writer doesn't walk on rainy days (雨の日以外)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-class-email",
+   "title": "来週の授業について（メール）",
+   "kind": "email",
+   "difficulty": 2,
+   "order": 3,
+   "text_ja": "{件名|けんめい}：{来週|らいしゅう}の{授業|じゅぎょう}について\n\n{日本語|にほんご}クラスの{皆|みな}さん\n\n{来週|らいしゅう}{水曜日|すいようび}の{授業|じゅぎょう}は、{教室|きょうしつ}の{工事|こうじ}のため、{三階|さんがい}の{会議室|かいぎしつ}で{行|おこな}います。{時間|じかん}はいつもと{同|おな}じです。\n\nまた、{金曜日|きんようび}の{小|しょう}テストは{来週|らいしゅう}ではなく、{再来週|さらいしゅう}に{変更|へんこう}します。テストの{範囲|はんい}は{教科書|きょうかしょ}の{第五課|だいごか}までです。\n\nテストの{日|ひ}に{休|やす}む{人|ひと}は、{前|まえ}の{日|ひ}までに{必|かなら}ずメールで{知|し}らせてください。{連絡|れんらく}がない{場合|ばあい}は、テストを{受|う}けられません。\n\n{山本|やまもと}",
+   "translation_en": "Subject: About next week's classes. To everyone in the Japanese class: Next Wednesday's class will be held in the third-floor meeting room because of construction work in the classroom. The time is the same as usual. Also, Friday's quiz is moved from next week to the week after. The quiz covers the textbook up to Lesson 5. If you will be absent on the day of the quiz, you must let me know by email by the day before. If you don't contact me, you won't be able to take the quiz. Yamamoto",
+   "questions": [
+    {
+     "slug": "r-email-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "{来週|らいしゅう}の{水曜日|すいようび}、{学生|がくせい}はどうしなければならないか。",
+     "evidence": "{三階|さんがい}の{会議室|かいぎしつ}で{行|おこな}います。{時間|じかん}はいつもと{同|おな}じです。",
+     "clue": "Only the place changes (the meeting room); the time stays the same (いつもと同じ).",
+     "strategy": "Information lookup: find the sentence about the day in the question, then check each detail (place, time) separately.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "いつもより{早|はや}く{教室|きょうしつ}に{行|い}く。",
+       "why": "The time doesn't change, and the class isn't in the usual classroom."
+      },
+      {
+       "label": "2",
+       "text": "いつもの{時間|じかん}に{会議室|かいぎしつ}へ{行|い}く。",
+       "correct": true,
+       "why": "Same time, different room. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{工事|こうじ}が{終|お}わるまで{待|ま}つ。",
+       "why": "The class still happens; it just moves."
+      },
+      {
+       "label": "4",
+       "text": "{先生|せんせい}にメールで{連絡|れんらく}する。",
+       "why": "Emailing is only for students absent on the quiz day."
+      }
+     ]
+    },
+    {
+     "slug": "r-email-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "{小|しょう}テストの{日|ひ}に{休|やす}む{予定|よてい}の{学生|がくせい}について、{正|ただ}しいものはどれか。",
+     "evidence": "{前|まえ}の{日|ひ}までに{必|かなら}ずメールで{知|し}らせてください。\n{連絡|れんらく}がない{場合|ばあい}は、テストを{受|う}けられません。",
+     "clue": "までに = 'by' (a deadline): the email must arrive by the day before. Without it, the student can't take the quiz.",
+     "strategy": "Conditions and time words: まで (until) and までに (by) mean different things. 〜場合は introduces what happens if a condition isn't met.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "テストの{日|ひ}にメールすればいい。",
+       "why": "Too late: the deadline is the day before (前の日までに)."
+      },
+      {
+       "label": "2",
+       "text": "テストの{前|まえ}の{日|ひ}までにメールしなければならない。",
+       "correct": true,
+       "why": "Matches 前の日までに必ず. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{連絡|れんらく}しなくても、{後|あと}でテストを{受|う}けられる。",
+       "why": "The opposite: without contact you can't take it."
+      },
+      {
+       "label": "4",
+       "text": "{来週|らいしゅう}の{金曜日|きんようび}に{知|し}らせる。",
+       "why": "The quiz is no longer next week; and the rule is 'by the day before the quiz'."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-word-notebook",
+   "title": "ことばのノート",
+   "kind": "essay",
+   "difficulty": 2,
+   "order": 4,
+   "text_ja": "{私|わたし}は{毎朝|まいあさ}、{電車|でんしゃ}で{会社|かいしゃ}に{通|かよ}っています。{以前|いぜん}は{電車|でんしゃ}の{中|なか}でスマートフォンばかり{見|み}ていましたが、{半年前|はんとしまえ}から{小|ちい}さいノートを{持|も}ち{歩|ある}くようにしました。\n\n{本|ほん}や{広告|こうこく}で{知|し}らない{言葉|ことば}を{見|み}つけたら、すぐノートに{書|か}きます。{家|いえ}に{帰|かえ}ってから{辞書|じしょ}で{意味|いみ}を{調|しら}べて、{例文|れいぶん}も{一|ひと}つ{書|か}いておきます。{最初|さいしょ}は{面倒|めんどう}だと{思|おも}いましたが、{自分|じぶん}で{書|か}いた{例文|れいぶん}は{不思議|ふしぎ}とよく{覚|おぼ}えています。\n\nノートはもう{三冊目|さんさつめ}になりました。{言葉|ことば}が{増|ふ}えると、ニュースを{聞|き}いても{分|わ}かることが{多|おお}くなり、{通勤|つうきん}の{時間|じかん}が{前|まえ}より{楽|たの}しくなりました。",
+   "translation_en": "Every morning I commute to work by train. I used to spend the whole ride looking at my smartphone, but half a year ago I started carrying a small notebook. When I find a word I don't know in a book or an advertisement, I write it down straight away. After I get home I look up the meaning in a dictionary and write one example sentence. At first I thought it was a hassle, but strangely I remember the example sentences I wrote myself very well. I'm already on my third notebook. As my vocabulary grows, I understand more when I listen to the news, and my commute has become more enjoyable than before.",
+   "questions": [
+    {
+     "slug": "r-notebook-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}は、{知|し}らない{言葉|ことば}を{見|み}つけたとき、まず{何|なに}をしますか。",
+     "evidence": "{本|ほん}や{広告|こうこく}で{知|し}らない{言葉|ことば}を{見|み}つけたら、すぐノートに{書|か}きます。",
+     "clue": "すぐ ('straight away') marks the first action: writing it in the notebook. The dictionary comes later, after getting home (帰ってから).",
+     "strategy": "Sequence: look for order words — すぐ, まず, 〜てから, 最初は — and match the step the question asks about.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "すぐ{辞書|じしょ}で{調|しら}べる",
+       "why": "The dictionary is used after getting home (家に帰ってから)."
+      },
+      {
+       "label": "2",
+       "text": "ノートに{書|か}く",
+       "correct": true,
+       "why": "すぐノートに書きます. Correct."
+      },
+      {
+       "label": "3",
+       "text": "スマートフォンで{調|しら}べる",
+       "why": "The smartphone is what the writer used to look at before starting the notebook."
+      },
+      {
+       "label": "4",
+       "text": "{例文|れいぶん}を{考|かんが}える",
+       "why": "The example sentence is written at home, after looking the word up."
+      }
+     ]
+    },
+    {
+     "slug": "r-notebook-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "「{不思議|ふしぎ}とよく{覚|おぼ}えています」とあるが、{何|なに}をよく{覚|おぼ}えているのか。",
+     "evidence": "{自分|じぶん}で{書|か}いた{例文|れいぶん}は{不思議|ふしぎ}とよく{覚|おぼ}えています。",
+     "clue": "The topic of the sentence, marked by は, is 自分で書いた例文 (the example sentences the writer wrote).",
+     "strategy": "Track who or what the sentence is about: the は-topic is the thing being remembered.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{広告|こうこく}の{言葉|ことば}",
+       "why": "Ads are one place words are found, not what's remembered."
+      },
+      {
+       "label": "2",
+       "text": "{辞書|じしょ}に{書|か}いてある{意味|いみ}",
+       "why": "The sentence is about examples the writer wrote, not dictionary meanings."
+      },
+      {
+       "label": "3",
+       "text": "{自分|じぶん}で{書|か}いた{例文|れいぶん}",
+       "correct": true,
+       "why": "The は-topic of the sentence. Correct."
+      },
+      {
+       "label": "4",
+       "text": "ニュースの{内容|ないよう}",
+       "why": "News is mentioned later as something easier to understand, not as what is remembered."
+      }
+     ]
+    },
+    {
+     "slug": "r-notebook-q3",
+     "instruction": "Choose the best answer.",
+     "prompt": "この{文章|ぶんしょう}の{内容|ないよう}に{合|あ}うものはどれか。",
+     "evidence": "{通勤|つうきん}の{時間|じかん}が{前|まえ}より{楽|たの}しくなりました。\n{最初|さいしょ}は{面倒|めんどう}だと{思|おも}いましたが",
+     "clue": "Only option 3 is stated in the passage. Each of the others is contradicted by a specific sentence.",
+     "strategy": "Compare each choice against the evidence, one detail at a time; a choice is wrong if any part contradicts the text.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{筆者|ひっしゃ}は{今|いま}も{電車|でんしゃ}の{中|なか}でスマートフォンばかり{見|み}ている。",
+       "why": "以前は ('before') — the writer stopped doing this."
+      },
+      {
+       "label": "2",
+       "text": "{筆者|ひっしゃ}はノートを{書|か}くことが{最初|さいしょ}から{楽|たの}しかった。",
+       "why": "最初は面倒だと思いました — at first it felt like a hassle."
+      },
+      {
+       "label": "3",
+       "text": "{言葉|ことば}が{増|ふ}えて、{通勤|つうきん}の{時間|じかん}が{前|まえ}より{楽|たの}しくなった。",
+       "correct": true,
+       "why": "Stated in the last paragraph. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{筆者|ひっしゃ}はまだノートを{一冊|いっさつ}しか{使|つか}っていない。",
+       "why": "もう三冊目 — the writer is on the third notebook."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-cooking-class",
+   "title": "料理教室のご案内",
+   "kind": "notice",
+   "difficulty": 2,
+   "order": 5,
+   "text_ja": "{市民|しみん}センター　{料理|りょうり}{教室|きょうしつ}のご{案内|あんない}\n\nAコース（{初心者|しょしんしゃ}{向|む}け）：{毎週|まいしゅう}{火曜日|かようび}　{午前|ごぜん}{十時|じゅうじ}～{十二時|じゅうにじ}　{材料費|ざいりょうひ}{千円|せんえん}\nBコース（{和食|わしょく}）：{毎週|まいしゅう}{木曜日|もくようび}　{午後|ごご}{六時|ろくじ}～{八時|はちじ}　{材料費|ざいりょうひ}{千五百円|せんごひゃくえん}\nCコース（パン）：{第一|だいいち}・{第三|だいさん}{土曜日|どようび}　{午後|ごご}{二時|にじ}～{五時|ごじ}　{材料費|ざいりょうひ}{二千円|にせんえん}\n\n{申|もう}し{込|こ}みは、{参加|さんか}したい{日|ひ}の{三日前|みっかまえ}までに、{電話|でんわ}か{受付|うけつけ}でお{願|ねが}いします。{材料費|ざいりょうひ}は{当日|とうじつ}、{受付|うけつけ}でお{払|はら}いください。\n\nエプロンとタオルは{各自|かくじ}でお{持|も}ちください。ただし、Cコースではエプロンをお{貸|か}しします。",
+   "translation_en": "Community Centre — cooking classes. Course A (for beginners): every Tuesday, 10:00–12:00, ingredients ¥1,000. Course B (Japanese food): every Thursday, 18:00–20:00, ingredients ¥1,500. Course C (bread): first and third Saturdays, 14:00–17:00, ingredients ¥2,000. Please apply by phone or at reception at least three days before the day you want to attend. Pay for ingredients at reception on the day. Please bring your own apron and towel; however, aprons are lent for Course C.",
+   "questions": [
+    {
+     "slug": "r-cooking-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "リンさんは{平日|へいじつ}、{夜|よる}{七時|しちじ}まで{仕事|しごと}があり、{土曜日|どようび}と{日曜日|にちようび}は{休|やす}みだ。リンさんが{参加|さんか}できるコースと{材料費|ざいりょうひ}はどれか。",
+     "evidence": "Cコース（パン）：{第一|だいいち}・{第三|だいさん}{土曜日|どようび}　{午後|ごご}{二時|にじ}～{五時|ごじ}　{材料費|ざいりょうひ}{二千円|にせんえん}\nBコース（{和食|わしょく}）：{毎週|まいしゅう}{木曜日|もくようび}　{午後|ごご}{六時|ろくじ}～{八時|はちじ}",
+     "clue": "A (Tuesday morning) and B (Thursday from 18:00) are both on weekdays while Lin is still at work. Only C is on a Saturday, and its fee is ¥2,000.",
+     "strategy": "Information lookup: turn the person's conditions into a checklist (weekday evenings until 7 = busy; weekends free) and test every option against it, including the price.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "Aコース・{千円|せんえん}",
+       "why": "Tuesday 10:00 is during Lin's working day."
+      },
+      {
+       "label": "2",
+       "text": "Bコース・{千五百円|せんごひゃくえん}",
+       "why": "Thursday starts at 18:00, but Lin works until 19:00."
+      },
+      {
+       "label": "3",
+       "text": "Cコース・{二千円|にせんえん}",
+       "correct": true,
+       "why": "Saturday afternoon, when Lin is free; ¥2,000. Correct."
+      },
+      {
+       "label": "4",
+       "text": "Cコース・{千五百円|せんごひゃくえん}",
+       "why": "Right course, wrong fee: ¥1,500 is Course B's."
+      }
+     ]
+    },
+    {
+     "slug": "r-cooking-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "Cコースに{参加|さんか}する{人|ひと}が、{自分|じぶん}で{持|も}っていかなければならないものはどれか。",
+     "evidence": "エプロンとタオルは{各自|かくじ}でお{持|も}ちください。ただし、Cコースではエプロンをお{貸|か}しします。",
+     "clue": "Everyone brings an apron and a towel, but ただし makes an exception for Course C: aprons are lent. So only the towel is needed.",
+     "strategy": "Exceptions: after ただし, check which group the exception applies to and what changes for them.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "エプロンとタオル",
+       "why": "That's the general rule; Course C is the exception for aprons."
+      },
+      {
+       "label": "2",
+       "text": "タオルだけ",
+       "correct": true,
+       "why": "Aprons are lent for Course C; towels aren't. Correct."
+      },
+      {
+       "label": "3",
+       "text": "エプロンだけ",
+       "why": "The reverse: the apron is the item that's lent."
+      },
+      {
+       "label": "4",
+       "text": "{何|なに}も{要|い}らない",
+       "why": "Nothing says towels are provided."
+      }
+     ]
+    },
+    {
+     "slug": "r-cooking-q3",
+     "instruction": "Choose the best answer.",
+     "prompt": "{二十日|はつか}（{土|ど}）のCコースに{参加|さんか}したい。いつまでに{申|もう}し{込|こ}めばいいか。",
+     "evidence": "{申|もう}し{込|こ}みは、{参加|さんか}したい{日|ひ}の{三日前|みっかまえ}までに、{電話|でんわ}か{受付|うけつけ}でお{願|ねが}いします。",
+     "clue": "三日前までに = by three days before the class day. Three days before the 20th is the 17th.",
+     "strategy": "Time expressions: までに means 'by (a deadline)'. Count the days carefully instead of picking the first number that looks close.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{十七日|じゅうしちにち}まで",
+       "correct": true,
+       "why": "20 − 3 = 17. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{十八日|じゅうはちにち}まで",
+       "why": "That's only two days before."
+      },
+      {
+       "label": "3",
+       "text": "{十九日|じゅうくにち}まで",
+       "why": "That's the day before."
+      },
+      {
+       "label": "4",
+       "text": "{当日|とうじつ}まで",
+       "why": "当日 is when you pay for ingredients, not the application deadline."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-translation-apps",
+   "title": "翻訳アプリと外国語の勉強",
+   "kind": "essay",
+   "difficulty": 3,
+   "order": 6,
+   "text_ja": "{最近|さいきん}は、スマートフォンの{翻訳|ほんやく}アプリがとても{便利|べんり}になった。{知|し}らない{国|くに}へ{行|い}っても、アプリを{使|つか}えば{道|みち}を{聞|き}いたり{料理|りょうり}を{注文|ちゅうもん}したりできる。そのため、「もう{外国語|がいこくご}を{勉強|べんきょう}する{必要|ひつよう}はない」と{言|い}う{人|ひと}もいる。\n\n{確|たし}かに、{旅行|りょこう}で{困|こま}らないためだけなら、アプリで{十分|じゅうぶん}かもしれない。しかし、{私|わたし}はそうは{思|おも}わない。{言葉|ことば}を{学|まな}ぶことは、{相手|あいて}の{考|かんが}え{方|かた}を{知|し}ることでもあるからだ。{例|たと}えば、{日本語|にほんご}の「いただきます」は、{英語|えいご}にそのまま{訳|やく}せない。この{言葉|ことば}の{意味|いみ}を{考|かんが}えると、{食事|しょくじ}に{対|たい}する{日本人|にほんじん}の{気持|きも}ちが{見|み}えてくる。\n\nアプリは{言葉|ことば}を{置|お}き{換|か}えてくれるが、その{背景|はいけい}までは{教|おし}えてくれない。だから、{便利|べんり}な{道具|どうぐ}が{増|ふ}えても、{外国語|がいこくご}を{学|まな}ぶ{意味|いみ}はなくならないと{思|おも}う。",
+   "translation_en": "Smartphone translation apps have become very convenient. Even in an unfamiliar country, with an app you can ask for directions or order food. So some people say, 'There's no longer any need to study foreign languages.' Certainly, if it's only about not getting stuck while travelling, an app may be enough. But I don't think so. Learning a language is also learning how the other person thinks. For example, the Japanese いただきます can't be translated directly into English. When you think about what it means, you can see how Japanese people feel about meals. Apps replace words for you, but they don't teach you the background. So even as convenient tools increase, I think learning foreign languages won't lose its meaning.",
+   "questions": [
+    {
+     "slug": "r-apps-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "「そうは{思|おも}わない」とあるが、{筆者|ひっしゃ}はどのようなことを{思|おも}わないのか。",
+     "evidence": "「もう{外国語|がいこくご}を{勉強|べんきょう}する{必要|ひつよう}はない」と{言|い}う{人|ひと}もいる。\nしかし、{私|わたし}はそうは{思|おも}わない。",
+     "clue": "確かに … しかし is a concession: the writer first grants a point, then disagrees. そう points back to the opinion quoted before it: there's no longer any need to study foreign languages.",
+     "strategy": "Concession and reference: after 確かに … しかし, the writer's real view follows しかし. For そう / それ, put each choice in its place and see which one the writer is rejecting.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{翻訳|ほんやく}アプリはとても{便利|べんり}だということ",
+       "why": "The writer agrees apps are convenient (and concedes it with 確かに)."
+      },
+      {
+       "label": "2",
+       "text": "もう{外国語|がいこくご}を{勉強|べんきょう}する{必要|ひつよう}はないということ",
+       "correct": true,
+       "why": "The quoted opinion that そう refers to. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{旅行|りょこう}ではアプリで{十分|じゅうぶん}かもしれないということ",
+       "why": "That's the point the writer concedes, not rejects."
+      },
+      {
+       "label": "4",
+       "text": "「いただきます」は{英語|えいご}に{訳|やく}せないということ",
+       "why": "That comes later as the writer's own example."
+      }
+     ]
+    },
+    {
+     "slug": "r-apps-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}が「いただきます」の{例|れい}を{出|だ}したのは、{何|なに}を{説明|せつめい}するためか。",
+     "evidence": "{言葉|ことば}を{学|まな}ぶことは、{相手|あいて}の{考|かんが}え{方|かた}を{知|し}ることでもあるからだ。",
+     "clue": "例えば introduces an example of the sentence just before it: learning a language is also learning how others think. いただきます shows a way of thinking about meals that a word-for-word translation misses.",
+     "strategy": "Examples: 例えば supports the claim immediately before it. Find that claim instead of summarising the example itself.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{日本語|にほんご}は{英語|えいご}より{難|むずか}しいということ",
+       "why": "Difficulty isn't compared anywhere."
+      },
+      {
+       "label": "2",
+       "text": "アプリの{翻訳|ほんやく}はいつも{間違|まちが}っているということ",
+       "why": "Overstated: the writer says apps don't teach the background, not that they're always wrong."
+      },
+      {
+       "label": "3",
+       "text": "{言葉|ことば}を{学|まな}ぶと{相手|あいて}の{考|かんが}え{方|かた}が{分|わ}かるということ",
+       "correct": true,
+       "why": "The claim the example supports. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{日本人|にほんじん}は{食事|しょくじ}を{大切|たいせつ}にしないということ",
+       "why": "The example suggests the opposite."
+      }
+     ]
+    },
+    {
+     "slug": "r-apps-q3",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}の{考|かんが}えに{最|もっと}も{近|ちか}いものはどれか。",
+     "evidence": "だから、{便利|べんり}な{道具|どうぐ}が{増|ふ}えても、{外国語|がいこくご}を{学|まな}ぶ{意味|いみ}はなくならないと{思|おも}う。",
+     "clue": "だから … と思う in the last sentence states the conclusion: apps are useful, but learning languages still has meaning.",
+     "strategy": "Conclusions: look for だから / つまり / このように near the end. Then reject choices that overstate it (必ず, いつも, 使わないほうがいい).",
+     "choices": [
+      {
+       "label": "1",
+       "text": "アプリがあれば、{外国語|がいこくご}の{勉強|べんきょう}はいらない。",
+       "why": "That's the opinion the writer disagrees with."
+      },
+      {
+       "label": "2",
+       "text": "アプリは{便利|べんり}だが、{外国語|がいこくご}を{学|まな}ぶ{意味|いみ}はなくならない。",
+       "correct": true,
+       "why": "Matches the conclusion. Correct."
+      },
+      {
+       "label": "3",
+       "text": "アプリは{不便|ふべん}なので、{使|つか}わないほうがいい。",
+       "why": "The writer calls apps convenient."
+      },
+      {
+       "label": "4",
+       "text": "{旅行|りょこう}の{前|まえ}には、{必|かなら}ず{外国語|がいこくご}を{勉強|べんきょう}するべきだ。",
+       "why": "Too strong: the writer even concedes an app may be enough for travel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-water-notice",
+   "title": "断水のお知らせ（メール）",
+   "kind": "email",
+   "difficulty": 2,
+   "order": 7,
+   "text_ja": "{件名|けんめい}：{断水|だんすい}のお{知|し}らせ\n\n{入居者|にゅうきょしゃ}の{皆様|みなさま}\n\n{水道管|すいどうかん}の{点検|てんけん}のため、{下記|かき}の{時間|じかん}に{断水|だんすい}します。\n{日時|にちじ}：{十一月|じゅういちがつ}{十五日|じゅうごにち}（{土|ど}）{午前|ごぜん}{九時|くじ}～{午後|ごご}{一時|いちじ}\n\nこの{間|あいだ}は、{台所|だいどころ}、お{風呂|ふろ}、トイレの{水|みず}が{使|つか}えません。{必要|ひつよう}な{水|みず}は、{前|まえ}の{日|ひ}までにご{用意|ようい}ください。\n\nなお、{点検|てんけん}の{際|さい}に{作業員|さぎょういん}が{部屋|へや}に{入|はい}ることはありません。ただし、{一階|いっかい}の{方|かた}は、{作業員|さぎょういん}が{玄関|げんかん}の{前|まえ}で{作業|さぎょう}をしますので、{玄関|げんかん}の{前|まえ}に{物|もの}を{置|お}かないでください。\n\n{管理人|かんりにん}　{佐藤|さとう}",
+   "translation_en": "Subject: Notice of water shutoff. To all residents: Because of a water-pipe inspection, the water will be shut off at the time below. Date and time: Saturday 15 November, 9:00–13:00. During this time you can't use water in the kitchen, bath or toilet. Please prepare any water you need by the day before. Note that workers will not enter the apartments during the inspection. However, residents on the ground floor: workers will be working in front of your entrance, so please don't leave anything in front of the door. Sato, building manager",
+   "questions": [
+    {
+     "slug": "r-water-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "{断水|だんすい}について、{正|ただ}しいものはどれか。",
+     "evidence": "{日時|にちじ}：{十一月|じゅういちがつ}{十五日|じゅうごにち}（{土|ど}）{午前|ごぜん}{九時|くじ}～{午後|ごご}{一時|いちじ}\n{台所|だいどころ}、お{風呂|ふろ}、トイレの{水|みず}が{使|つか}えません。",
+     "clue": "All three — kitchen, bath and toilet — are listed as unusable, only between 9:00 and 13:00 on the 15th. The day before is when to prepare water, not a shutoff.",
+     "strategy": "Check each detail of a choice (which taps, which times, which day) against the text; one wrong detail makes the whole choice wrong.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{台所|だいどころ}の{水|みず}だけは{使|つか}える。",
+       "why": "The kitchen is listed among the places with no water."
+      },
+      {
+       "label": "2",
+       "text": "トイレの{水|みず}は{使|つか}える。",
+       "why": "The toilet is also listed as unusable."
+      },
+      {
+       "label": "3",
+       "text": "{十五日|じゅうごにち}の{九時|くじ}から{一時|いちじ}まで、{水|みず}が{使|つか}えない。",
+       "correct": true,
+       "why": "Matches the date and time. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{前|まえ}の{日|ひ}も{水|みず}が{使|つか}えない。",
+       "why": "The day before is when you prepare water; the shutoff is only on the 15th."
+      }
+     ]
+    },
+    {
+     "slug": "r-water-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "{一階|いっかい}に{住|す}んでいる{人|ひと}がしなければならないことは{何|なに}か。",
+     "evidence": "ただし、{一階|いっかい}の{方|かた}は、{作業員|さぎょういん}が{玄関|げんかん}の{前|まえ}で{作業|さぎょう}をしますので、{玄関|げんかん}の{前|まえ}に{物|もの}を{置|お}かないでください。",
+     "clue": "ただし starts the extra rule for ground-floor residents: don't leave things in front of the entrance. The workers don't come inside (部屋に入ることはありません).",
+     "strategy": "Who does what: なお and ただし add conditions for specific people. Find the sentence that names the group in the question (一階の方).",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{作業員|さぎょういん}を{部屋|へや}に{入|い}れる。",
+       "why": "Workers won't enter the apartments."
+      },
+      {
+       "label": "2",
+       "text": "{玄関|げんかん}の{前|まえ}に{物|もの}を{置|お}かないようにする。",
+       "correct": true,
+       "why": "The specific request to ground-floor residents. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{管理人|かんりにん}に{連絡|れんらく}する。",
+       "why": "Nothing asks residents to contact the manager."
+      },
+      {
+       "label": "4",
+       "text": "{九時|くじ}までに{家|いえ}を{出|で}る。",
+       "why": "Nobody has to leave home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "r-learning-from-failure",
+   "title": "失敗のノート",
+   "kind": "essay",
+   "difficulty": 3,
+   "order": 8,
+   "text_ja": "{子|こ}どものころ、{私|わたし}は{失敗|しっぱい}するのがとても{怖|こわ}かった。テストで{間違|まちが}えると、{恥|は}ずかしくて{誰|だれ}にも{言|い}えなかった。\n\n{考|かんが}えが{変|か}わったのは、{高校|こうこう}で{料理部|りょうりぶ}に{入|はい}ってからだ。{先生|せんせい}は、{料理|りょうり}がうまくいかないと、「どこで{失敗|しっぱい}したか、ノートに{書|か}いてごらん」と{言|い}った。{書|か}いてみると、{火|ひ}が{強|つよ}すぎたとか、{塩|しお}を{入|い}れる{順番|じゅんばん}が{違|ちが}ったとか、{原因|げんいん}がはっきり{分|わ}かった。これを{続|つづ}けるうちに、{同|おな}じ{失敗|しっぱい}をすることが{少|すく}なくなった。\n\n{今|いま}でも{失敗|しっぱい}は{好|す}きではない。しかし、{失敗|しっぱい}は{次|つぎ}にどうすればいいかを{教|おし}えてくれるものだと{思|おも}えるようになった。{大切|たいせつ}なのは、{失敗|しっぱい}しないことではなく、{失敗|しっぱい}から{何|なに}を{学|まな}ぶかなのだ。",
+   "translation_en": "As a child I was very afraid of failing. When I made a mistake on a test, I was too embarrassed to tell anyone. My thinking changed after I joined the cooking club in high school. When a dish didn't turn out well, the teacher would say, 'Try writing down where it went wrong.' When I did, the cause became clear: the heat was too high, or I added the salt at the wrong point. As I kept doing this, I made the same mistake less and less. I still don't like failing. But I've come to see failure as something that teaches you what to do next. What matters is not avoiding failure, but what you learn from it.",
+   "questions": [
+    {
+     "slug": "r-failure-q1",
+     "instruction": "Choose the best answer.",
+     "prompt": "「これを{続|つづ}けるうちに」の「これ」は、{何|なに}を{指|さ}しているか。",
+     "evidence": "「どこで{失敗|しっぱい}したか、ノートに{書|か}いてごらん」\n{書|か}いてみると、{火|ひ}が{強|つよ}すぎたとか、{塩|しお}を{入|い}れる{順番|じゅんばん}が{違|ちが}ったとか、{原因|げんいん}がはっきり{分|わ}かった。",
+     "clue": "Something you can 'keep doing' (続ける) is an action. The action just described is writing down where a dish went wrong — which is what revealed the causes.",
+     "strategy": "Reference words: これ points to the closest earlier idea that fits the sentence. Here it must be an action you can continue.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{料理部|りょうりぶ}に{入|はい}ること",
+       "why": "Joining is a one-off event; you don't 'keep joining'."
+      },
+      {
+       "label": "2",
+       "text": "{失敗|しっぱい}の{原因|げんいん}をノートに{書|か}くこと",
+       "correct": true,
+       "why": "The repeated action just described. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{火|ひ}を{強|つよ}くすること",
+       "why": "Strong heat was one of the mistakes, not something the writer kept doing."
+      },
+      {
+       "label": "4",
+       "text": "テストで{間違|まちが}えること",
+       "why": "That's from the childhood paragraph, far from これ."
+      }
+     ]
+    },
+    {
+     "slug": "r-failure-q2",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}の{考|かんが}えが{変|か}わったきっかけは{何|なに}か。",
+     "evidence": "{考|かんが}えが{変|か}わったのは、{高校|こうこう}で{料理部|りょうりぶ}に{入|はい}ってからだ。\n「どこで{失敗|しっぱい}したか、ノートに{書|か}いてごらん」",
+     "clue": "〜のは…からだ marks when the change happened: after joining the cooking club, where the teacher told the writer to note down failures.",
+     "strategy": "Look for 〜のは…だ sentences: they point to exactly what the question asks (here, the turning point).",
+     "choices": [
+      {
+       "label": "1",
+       "text": "テストで{間違|まちが}えたこと",
+       "why": "That's what the writer was afraid of before the change."
+      },
+      {
+       "label": "2",
+       "text": "{先生|せんせい}に{失敗|しっぱい}をノートに{書|か}くように{言|い}われたこと",
+       "correct": true,
+       "why": "The cooking-club teacher's advice led to the change. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{失敗|しっぱい}が{好|す}きになったこと",
+       "why": "今でも失敗は好きではない — the writer still doesn't like failing."
+      },
+      {
+       "label": "4",
+       "text": "{料理|りょうり}がとても{上手|じょうず}になったこと",
+       "why": "The text says the same mistakes became fewer, not that the writer became very good; and that was a result, not the trigger."
+      }
+     ]
+    },
+    {
+     "slug": "r-failure-q3",
+     "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}が{一番|いちばん}{言|い}いたいことは{何|なに}か。",
+     "evidence": "{大切|たいせつ}なのは、{失敗|しっぱい}しないことではなく、{失敗|しっぱい}から{何|なに}を{学|まな}ぶかなのだ。",
+     "clue": "The last sentence uses A ではなく B: what matters is not A (not failing) but B (what you learn from failing). B is the main point.",
+     "strategy": "Main point: in 〜ではなく〜, the part after ではなく is what the writer stresses. Final sentences with 大切なのは / 〜のだ often carry the conclusion.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{失敗|しっぱい}しないように{気|き}をつけるべきだ。",
+       "why": "That's the A in 'not A but B' — the idea the writer rejects."
+      },
+      {
+       "label": "2",
+       "text": "{失敗|しっぱい}は{恥|は}ずかしいことだ。",
+       "why": "That's how the writer felt as a child, before changing their mind."
+      },
+      {
+       "label": "3",
+       "text": "{失敗|しっぱい}から{学|まな}ぶことが{大切|たいせつ}だ。",
+       "correct": true,
+       "why": "The B part of the final sentence. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{料理|りょうり}は{失敗|しっぱい}が{多|おお}い。",
+       "why": "Cooking is only the setting of the example."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

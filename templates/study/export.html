@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Export to Anki{% endblock %}
+{% block page_label %}Export to Anki{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Export to Anki</h1><p>UTF-8 TSV files for Anki's File → Import. One-way: reviews in Anki and in this app stay separate.</p></div></div>
+<div class="section-grid mb-3">
+  <div class="section-card"><span class="section-kind">Words &amp; kanji · Basic</span><span class="section-title">{{ counts.words }} words</span><a class="btn btn-sm btn-primary mt-2 align-self-start" href="{% url 'vocab:export' %}?download=1&amp;level=N3&amp;spreadsheet_safe=on">Download</a><a class="small mt-1" href="{% url 'vocab:export' %}">Filter first…</a></div>
+  <div class="section-card"><span class="section-kind">Grammar recall · Basic</span><span class="section-title">{{ counts.grammar }} prepared points</span><a class="btn btn-sm btn-primary mt-2 align-self-start" href="{% url 'study:export_download' 'grammar' %}">Download</a></div>
+  <div class="section-card"><span class="section-kind">Grammar sentence gaps · Cloze</span><span class="section-title">{{ counts.cloze }} cloze notes</span><a class="btn btn-sm btn-primary mt-2 align-self-start" href="{% url 'study:export_download' 'cloze' %}">Download</a></div>
+  <div class="section-card"><span class="section-kind">Mistakes only · Basic</span><span class="section-title">{{ counts.mistakes }} open mistakes</span><a class="btn btn-sm btn-primary mt-2 align-self-start" href="{% url 'study:export_download' 'mistakes' %}">Download</a></div>
+</div>
+<section class="panel">
+  <h2 class="panel-title">Importing</h2>
+  <ol class="small">
+    <li><strong>Basic files</strong> (words, grammar, mistakes): File → Import, choose the file, note type <em>Basic</em> (or your own). Map the Word / Pattern / Front column to Front and the explanation columns to Back (or to extra fields of your own note type). The last column is Tags.</li>
+    <li><strong>Cloze file</strong>: import it separately and choose note type <em>Cloze</em> (the file declares <code>#notetype:Cloze</code>). Map <em>Text</em> → Text and <em>Back Extra</em> → Back Extra. Each note hides one grammar target as <code>c1</code> cloze syntax.</li>
+    <li><strong>Duplicates</strong>: column 1 of every file is a stable ID, declared with <code>#guid column:1</code>. Re-importing updates those notes instead of adding new ones (set <em>Existing notes</em> to <em>Update</em>).</li>
+  </ol>
+  <p class="small text-muted mb-0">Text is HTML-escaped, line breaks become &lt;br&gt;, tabs become spaces. Furigana is written as 漢字（かんじ）. No AnkiConnect or .apkg — this is a plain export.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ p.pattern }}{% endblock %}
+{% block page_label %}Grammar · {{ p.pattern }}{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-2"><a href="{% url 'study:grammar' %}">← Grammar</a></nav>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <article class="panel">
+      <h1 class="g-pattern ja" lang="ja">{{ p.pattern }}{% if p.pattern_reading %} <span class="g-reading">{{ p.pattern_reading }}</span>{% endif %}</h1>
+      {% if p.is_prepared %}
+        {% include "study/_grammar_body.html" %}
+        <form method="post" action="{% url 'study:grammar_practice' p.pk %}" class="mt-3">{% csrf_token %}
+          <button class="btn btn-primary" type="submit">Practise this point ({{ exercises }} question{{ exercises|pluralize }})</button>
+        </form>
+      {% else %}
+        <div class="empty-state text-start"><strong>Not prepared yet</strong>Only the source list entry is available. No explanation or questions have been written for this point.</div>
+      {% endif %}
+    </article>
+  </div>
+  <div class="col-lg-4">
+    <section class="panel">
+      <h2 class="panel-title">Your progress</h2>
+      <p class="mb-1">{{ label }}</p>
+      {% if card and card.last_reviewed_at %}<p class="small text-muted mb-0">Next review {{ card.due_at|date:"M j, H:i" }} · recalled on {{ card.success_days|length }} different day{{ card.success_days|length|pluralize }}. Stable needs 3 days and a 2-week interval.</p>{% endif %}
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">Where it is listed</h2>
+      <ul class="small mb-0">{% for e in p.source_entries.all %}<li><span class="ja" lang="ja">{{ e.raw_pattern }}</span>{% if e.raw_meaning %} — “{{ e.raw_meaning }}”{% endif %}<br><span class="text-muted">{{ e.location }}</span></li>{% empty %}<li>Not in the supplied lists.</li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

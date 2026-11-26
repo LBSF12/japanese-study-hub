@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Preview import{% endblock %}
+{% block page_label %}Import · preview{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>{% if batch.status == 'applied' %}Import applied{% else %}Preview import{% endif %}</h1><p><strong>{{ batch.original_filename }}</strong>{% if batch.source_note %} · {{ batch.source_note }}{% endif %}</p></div></div>
+<ol class="steps" aria-label="Import steps">
+  <li class="done">1 · Upload</li><li class="done">2 · Map columns</li><li {% if batch.status == 'applied' %}class="done"{% else %}aria-current="step"{% endif %}>3 · Preview &amp; apply</li>
+</ol>
+
+{% if batch.status == 'applied' %}
+  <section class="panel">
+    <p class="mb-2">Applied {{ batch.applied_at|date:"Y-m-d H:i" }}.</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-label">Created</div><div class="stat-value">{{ batch.created_count }}</div></div>
+      <div class="stat"><div class="stat-label">Updated</div><div class="stat-value">{{ batch.updated_count }}</div></div>
+      <div class="stat"><div class="stat-label">Skipped</div><div class="stat-value">{{ batch.skipped_count }}</div><div class="stat-note">unchanged, duplicates or updates not applied</div></div>
+      <div class="stat"><div class="stat-label">Rows with errors</div><div class="stat-value">{{ batch.error_count }}</div><div class="stat-note">not imported</div></div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <a class="btn btn-primary" href="{% url 'vocab:list' %}">View vocabulary</a>
+      <a class="btn btn-outline-secondary" href="{% url 'vocab:import_upload' %}">Import another file</a>
+    </div>
+  </section>
+{% else %}
+  {% with c=preview.counts %}
+  <div class="stat-grid mb-3">
+    <div class="stat"><div class="stat-label">New</div><div class="stat-value">{{ c.new }}</div></div>
+    <div class="stat stat-indigo"><div class="stat-label">Updates</div><div class="stat-value">{{ c.update }}</div><div class="stat-note">existing words with changes</div></div>
+    <div class="stat"><div class="stat-label">Unchanged</div><div class="stat-value">{{ c.unchanged }}</div></div>
+    <div class="stat"><div class="stat-label">Duplicates in file</div><div class="stat-value">{{ c.duplicate }}</div><div class="stat-note">will be skipped</div></div>
+    <div class="stat stat-accent"><div class="stat-label">Errors</div><div class="stat-value">{{ c.error }}</div><div class="stat-note">will not be imported</div></div>
+  </div>
+
+  <form method="post" class="panel mb-3">
+    {% csrf_token %}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        {% if c.update %}
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="include_updates" id="include_updates" checked>
+            <label class="form-check-label" for="include_updates">Apply the {{ c.update }} update{{ c.update|pluralize }} shown below</label>
+          </div>
+        {% endif %}
+        <p class="small text-muted mb-0">Your review progress and saved words are never changed by an import.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'vocab:import_mapping' batch.pk %}">Change mapping</a>
+        <button class="btn btn-primary" type="submit" {% if not c.new and not c.update %}disabled{% endif %}>Apply import</button>
+      </div>
+    </div>
+    {% if c.error %}<p class="small mt-2 mb-0">Rows with errors are skipped. To include them, fix the file and upload it again.</p>{% endif %}
+  </form>
+  {% endwith %}
+
+  <section class="panel" aria-labelledby="rows-title">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <h2 class="panel-title mb-0" id="rows-title">{% if show_filter == 'all' %}All rows{% else %}Rows that need attention{% endif %}</h2>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Rows to show">
+        <a class="btn btn-outline-secondary {% if show_filter != 'all' %}active{% endif %}" href="?show=attention" {% if show_filter != 'all' %}aria-current="true"{% endif %}>Needs attention</a>
+        <a class="btn btn-outline-secondary {% if show_filter == 'all' %}active{% endif %}" href="?show=all" {% if show_filter == 'all' %}aria-current="true"{% endif %}>All rows</a>
+      </div>
+    </div>
+    {% if rows %}
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead><tr><th scope="col">Line</th><th scope="col">Status</th><th scope="col">Level</th><th scope="col">Word</th><th scope="col">Reading</th><th scope="col">Meaning</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr class="{% if r.status == 'error' %}row-error{% endif %}">
+            <td>{{ r.line }}</td>
+            <td>
+              {% if r.status == 'new' %}<span class="badge badge-status badge-ok">New</span>
+              {% elif r.status == 'update' %}<span class="badge badge-status badge-level">Update</span>
+              {% elif r.status == 'unchanged' %}<span class="badge badge-status badge-tag">Unchanged</span>
+              {% elif r.status == 'duplicate' %}<span class="badge badge-status badge-new">Duplicate</span>
+              {% else %}<span class="badge badge-status badge-due">Error</span>{% endif %}
+            </td>
+            <td>{{ r.data.level }}</td>
+            <td class="ja" lang="ja">{{ r.data.word }}</td>
+            <td class="ja" lang="ja">{{ r.data.reading }}</td>
+            <td>{{ r.data.meaning_en|truncatechars:60 }}</td>
+            <td class="small">
+              {% for e in r.errors %}<div class="text-danger-emphasis fw-semibold">{{ e }}</div>{% endfor %}
+              {% for w in r.warnings %}<div>⚠ {{ w }}</div>{% endfor %}
+              {% for name, change in r.changes.items %}
+                <div><strong>{{ name }}</strong>: <span class="diff-old">{{ change.0|default:"(empty)"|truncatechars:50 }}</span> → <span class="diff-new">{{ change.1|truncatechars:50 }}</span></div>
+              {% endfor %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if truncated %}<p class="small text-muted mt-2">Showing the first 500 rows.</p>{% endif %}
+    {% else %}
+      <div class="empty-state"><strong>Nothing needs attention</strong>All rows are valid with no duplicates or updates. Choose “All rows” to see them.</div>
+    {% endif %}
+  </section>
+{% endif %}
+{% endblock %}

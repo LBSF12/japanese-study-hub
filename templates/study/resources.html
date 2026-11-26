@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Online practice{% endblock %}
+{% block page_label %}Online practice{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Online practice</h1><p>External sites for extra practice. The app doesn't copy their questions, use your accounts, or need them to work.</p></div></div>
+<ul class="list-unstyled">
+  {% for name, url, note in resources %}
+    <li class="panel mb-2"><a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="fw-semibold">{{ name }} <svg class="icon"><use href="#i-external"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><p class="small text-muted mb-0">{{ note }}</p></li>
+  {% endfor %}
+</ul>
+<p class="small text-muted">Links checked on 2026-11-06 (HTTP 200 except where noted).</p>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Learn {{ point.pattern }}{% endblock %}
+{% block page_label %}{{ session.title }}{% endblock %}
+{% block content %}
+<div class="study-wrap">
+  {% include "study/_session_header.html" %}
+  <article class="panel" aria-labelledby="gp-title">
+    <p class="small text-muted mb-1"><span class="badge badge-status badge-new">New grammar</span> Read it once, then you'll be asked to recall and use it.</p>
+    <h1 class="g-pattern ja" id="gp-title" lang="ja">{{ point.pattern }}{% if point.pattern_reading %} <span class="g-reading">{{ point.pattern_reading }}</span>{% endif %}</h1>
+    {% include "study/_grammar_body.html" with p=point %}
+    <form method="post" class="mt-4">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
+      <button class="btn btn-primary btn-lg" type="submit" name="action" value="continue" data-key="Enter" autofocus>Got it — continue</button>
+    </form>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/study.js' %}?v=1"></script>{% endblock %}

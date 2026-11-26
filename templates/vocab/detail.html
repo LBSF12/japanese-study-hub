@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}{{ vocab.word }}{% endblock %}
+{% block page_label %}Vocabulary · {{ vocab.word }}{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-2"><a href="{% url 'vocab:list' %}">← Vocabulary</a></nav>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <article class="panel">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+        <span class="badge badge-level">{{ vocab.level }}</span>
+        {% for t in vocab.tags.all %}<a class="badge badge-tag text-decoration-none" href="{% url 'vocab:list' %}?level=&tag={{ t.name|urlencode }}">{{ t.name }}</a>{% endfor %}
+      </div>
+      <h1 class="detail-word" lang="ja">
+        {% if vocab.show_ruby %}<ruby>{{ vocab.word }}<rt>{{ vocab.reading }}</rt></ruby>{% else %}{{ vocab.word }}{% endif %}
+      </h1>
+      {% if vocab.reading and not vocab.show_ruby %}<p class="ja fs-5 text-muted mb-1" lang="ja">{{ vocab.reading }}</p>{% endif %}
+      <p class="fs-5 fw-semibold">{{ vocab.meaning_en }}</p>
+
+      {% if vocab.example_ja or vocab.example_en %}
+        <h2 class="h6 mt-4">Example</h2>
+        <div class="example">
+          {% if vocab.example_ja %}<p class="ja mb-1" lang="ja">{{ vocab.example_ja|jmarkup }}</p>{% endif %}
+          {% if vocab.example_en %}<p class="text-muted mb-0">{{ vocab.example_en|linebreaksbr }}</p>{% endif %}
+        </div>
+      {% endif %}
+
+      {% if vocab.kanji_note %}<p class="small"><span class="badge badge-tag">Kanji</span> {{ vocab.kanji_note }}</p>{% endif %}
+      {% if vocab.notes %}
+        <h2 class="h6 mt-4">Your notes <span class="badge badge-tag">original content</span></h2>
+        <p>{{ vocab.notes|linebreaksbr }}</p>
+      {% endif %}
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <form method="post" action="{% url 'vocab:toggle_saved' vocab.pk %}">
+          {% csrf_token %}
+          <button class="btn {% if is_saved %}btn-outline-primary{% else %}btn-primary{% endif %}" type="submit" aria-pressed="{{ is_saved|yesno:'true,false' }}">
+            <svg class="icon" {% if is_saved %}style="fill: currentColor"{% endif %}><use href="#i-star"/></svg>
+            {% if is_saved %}Saved — remove{% else %}Save word{% endif %}
+          </button>
+        </form>
+        <a class="btn btn-outline-secondary" href="{% url 'admin:vocab_vocabulary_change' vocab.pk %}">Edit in admin</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="panel" aria-labelledby="progress-title">
+      <h2 class="panel-title" id="progress-title">Your progress</h2>
+      <p class="mb-1">{{ label }}</p>
+      {% if card and card.last_reviewed_at %}
+        <dl class="kv">
+          <dt>Next review</dt><dd>{{ card.due_at|date:"M j, H:i" }}</dd>
+          <dt>Interval</dt><dd>{{ card.interval_days }} day{{ card.interval_days|pluralize }}</dd>
+          <dt>Recalled on</dt><dd>{{ card.success_days|length }} different day{{ card.success_days|length|pluralize }}</dd>
+          <dt>Times forgotten</dt><dd>{{ card.lapses }}</dd>
+        </dl>
+        {% if card.mistake_open %}<p class="small mt-3 mb-0"><span class="badge badge-status badge-due">In Mistakes</span></p>{% endif %}
+      {% else %}
+        <div class="empty-state"><strong>Not studied yet</strong>It will come up as a new word in Today.</div>
+      {% endif %}
+      {% if exercises %}<p class="small mt-2 mb-0">{{ exercises|length }} practice question{{ exercises|length|pluralize }} use this word.</p>{% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="links-title">
+      <h2 class="panel-title" id="links-title">Look it up</h2>
+      {% include "vocab/_links.html" %}
+      <p class="small text-muted mt-2 mb-0">External sites open in a new tab. Nothing is synchronized with any account.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="meta-title">
+      <h2 class="panel-title" id="meta-title">Source</h2>
+      <dl class="kv small">
+        <dt>Stable ID</dt><dd><code>{{ vocab.stable_id }}</code></dd>
+        <dt>Source</dt><dd>{{ vocab.source_note|default:"—" }}</dd>
+        <dt>Updated</dt><dd>{{ vocab.updated_at|date:"Y-m-d" }}</dd>
+      </dl>
+    </section>
+
+    {% if events %}
+    <section class="panel" aria-labelledby="log-title">
+      <h2 class="panel-title" id="log-title">Recent reviews</h2>
+      <ul class="list-unstyled small mb-0">
+        {% for e in events %}<li>{{ e.at|date:"Y-m-d H:i" }} — {{ e.rating|title }}{% if e.correct is False %} (wrong){% endif %}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

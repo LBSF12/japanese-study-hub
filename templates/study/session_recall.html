@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Recall{% endblock %}
+{% block page_label %}{{ session.title }}{% endblock %}
+{% block content %}
+<div class="study-wrap">
+  {% include "study/_session_header.html" %}
+  <article class="flashcard" id="flashcard" aria-labelledby="card-front">
+    <div class="flashcard-front">
+      {% if card.kind == "grammar" %}
+        <p class="small text-muted mb-2">Recall: what does it mean, and how is it formed?</p>
+        <h1 class="flashcard-word" id="card-front" lang="ja">{{ card.grammar_point.pattern }}</h1>
+      {% else %}
+        <p class="small text-muted mb-2">Recall the reading and meaning.</p>
+        <h1 class="flashcard-word" id="card-front" lang="ja">{{ card.vocabulary.word }}</h1>
+      {% endif %}
+      <p class="small text-muted mb-0">{{ card.label }}</p>
+    </div>
+    <details>
+      <summary class="btn btn-primary btn-lg reveal-btn">Show answer <kbd class="ms-1">Space</kbd></summary>
+      <div class="flashcard-back">
+        {% if card.kind == "grammar" %}
+          {% with p=card.grammar_point %}
+            <p class="flashcard-meaning">{{ p.meaning_en }}</p>
+            <p class="small text-center">{{ p.formation|linebreaksbr }}</p>
+            {% with ex=p.examples.first %}{% if ex %}<div class="example"><p class="ja mb-1" lang="ja">{{ ex.ja|jmarkup }}</p><p class="small text-muted mb-0">{{ ex.en }}</p></div>{% endif %}{% endwith %}
+            <p class="small"><a href="{{ p.get_absolute_url }}" target="_blank" rel="noopener">Full explanation</a></p>
+          {% endwith %}
+        {% else %}
+          {% with v=card.vocabulary %}
+            <p class="flashcard-reading" lang="ja">{{ v.reading }}</p>
+            <p class="flashcard-meaning">{{ v.meaning_en }}</p>
+            {% if v.example_ja %}<div class="example"><p class="ja mb-1" lang="ja">{{ v.example_ja|jmarkup }}</p><p class="small text-muted mb-0">{{ v.example_en }}</p></div>{% endif %}
+            {% if v.kanji_note %}<p class="small"><span class="badge badge-tag">Kanji</span> {{ v.kanji_note }}</p>{% endif %}
+          {% endwith %}
+        {% endif %}
+        <form method="post" class="rating-form">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}"><input type="hidden" name="action" value="rate">
+          <fieldset><legend class="visually-hidden">How well did you recall it?</legend>
+          <div class="rating-grid">
+            <button class="btn rate-btn rate-again" name="rating" value="again" data-key="1">Again <small>forgot</small> <kbd>1</kbd></button>
+            <button class="btn rate-btn rate-hard" name="rating" value="hard" data-key="2">Hard <small>with effort</small> <kbd>2</kbd></button>
+            <button class="btn rate-btn rate-good" name="rating" value="good" data-key="3">Good <small>recalled</small> <kbd>3</kbd></button>
+            <button class="btn rate-btn rate-easy" name="rating" value="easy" data-key="4">Easy <small>instantly</small> <kbd>4</kbd></button>
+          </div></fieldset>
+        </form>
+      </div>
+    </details>
+  </article>
+  <p class="kbd-hint">Be honest: “Again” brings it back in a few questions and again tomorrow.</p>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/study.js' %}?v=1"></script>{% endblock %}

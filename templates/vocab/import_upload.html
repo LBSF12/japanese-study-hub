@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Import vocabulary{% endblock %}
+{% block page_label %}Import vocabulary{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Import vocabulary</h1><p>Upload a UTF-8 CSV or TSV. You'll map columns and preview every change before anything is saved.</p></div></div>
+<ol class="steps" aria-label="Import steps">
+  <li aria-current="step">1 · Upload</li><li>2 · Map columns</li><li>3 · Preview &amp; apply</li>
+</ol>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="post" enctype="multipart/form-data" class="panel" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.file.id_for_label }}">File</label>
+        <input class="form-control {% if form.file.errors %}is-invalid{% endif %}" type="file" name="file" id="{{ form.file.id_for_label }}" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" required aria-describedby="file-help">
+        <div class="form-text" id="file-help">.csv, .tsv or .txt · UTF-8 · up to {{ max_mb }} MB. The file is read into the database as text; it is not stored on disk.</div>
+        {{ form.file.errors }}
+      </div>
+      <div class="form-check mb-3">
+        {{ form.has_header.as_widget }}
+        <label class="form-check-label" for="{{ form.has_header.id_for_label }}">{{ form.has_header.label }}</label>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.default_level.id_for_label }}">{{ form.default_level.label }}</label>
+        {{ form.default_level.as_widget }}
+        <div class="form-text">{{ form.default_level.help_text }}</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.source_note.id_for_label }}">{{ form.source_note.label }}</label>
+        {{ form.source_note.as_widget }}
+        <div class="form-text">{{ form.source_note.help_text }}</div>
+      </div>
+      <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-upload"/></svg> Upload and continue</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <section class="panel">
+      <h2 class="panel-title">Expected columns</h2>
+      <p class="small">Suggested header row (any order; other names are matched where possible):</p>
+      <pre class="small bg-body-tertiary p-2 rounded"><code>level,word,reading,meaning_en,example_ja,example_en,tags,bunpro_url</code></pre>
+      <ul class="small mb-2">
+        <li><strong>Required:</strong> word, meaning_en, and a level (column or default).</li>
+        <li>Existing entries are matched by level + word + reading. Blank cells never erase saved data.</li>
+        <li>Tags: separate with commas or spaces.</li>
+        <li>bunpro_url must be an https://bunpro.jp/ link.</li>
+      </ul>
+      <p class="small mb-0">Full details: <code>docs/content-format.md</code>. Demo file: <code>demo_content/demo_vocabulary_n3.csv</code>.</p>
+    </section>
+    {% if batches %}
+    <section class="panel">
+      <h2 class="panel-title">Recent imports</h2>
+      <ul class="list-unstyled small mb-0">
+        {% for b in batches %}
+          <li class="mb-1"><a href="{% url 'vocab:import_preview' b.pk %}">{{ b.original_filename }}</a> — {{ b.get_status_display }}{% if b.status == 'applied' %} ({{ b.created_count }} new, {{ b.updated_count }} updated){% endif %} <span class="text-muted">{{ b.created_at|date:"Y-m-d H:i" }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

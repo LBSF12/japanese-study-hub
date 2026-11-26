@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load jtext %}
+{% block title %}Session summary{% endblock %}
+{% block page_label %}{{ session.title }}{% endblock %}
+{% block content %}
+<div class="study-wrap">
+  <section class="panel">
+    <h1 class="h4">{% if remaining %}Stopped — progress saved{% else %}Done — お疲れさまでした{% endif %}</h1>
+    <p class="text-muted">{{ events|length }} answer{{ events|length|pluralize }} recorded{% if remaining %}; {{ remaining }} item{{ remaining|pluralize }} not reached (they stay due){% endif %}.</p>
+    <div class="stat-grid my-3">
+      <div class="stat stat-accent"><div class="stat-label">Questions right (unaided)</div><div class="stat-value">{{ unaided_correct }}/{{ unaided|length }}</div><div class="stat-note">Answers given after a hint are counted separately.</div></div>
+      <div class="stat"><div class="stat-label">Missed</div><div class="stat-value">{{ missed|length }}</div><div class="stat-note">Now in Mistakes; they return tomorrow.</div></div>
+      {% for topic, v in by_topic.items %}<div class="stat"><div class="stat-label">{{ topic|title }}</div><div class="stat-value">{{ v.0 }}/{{ v.1 }}</div></div>{% endfor %}
+    </div>
+    {% if session.kind == "drill" %}<p class="small">Raw drill accuracy only — not a JLPT score or a pass prediction.</p>{% endif %}
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="{% url 'study:today' %}">Back to Today</a>
+      <a class="btn btn-outline-primary" href="{% url 'study:mistakes' %}">See mistakes</a>
+    </div>
+  </section>
+
+  {% if drill_review %}
+  <section class="panel">
+    <h2 class="panel-title">Drill review</h2>
+    {% for r in drill_review %}
+      <div class="reading-result {% if r.event.correct %}is-correct{% else %}is-wrong{% endif %}">
+        <p class="ja mb-1" lang="ja">{{ r.ex.prompt|jmarkup }}</p>
+        <p class="small mb-1">{% if not r.event %}<span class="badge badge-status badge-due">Not answered in time</span>{% elif r.event.correct %}<span class="badge badge-status badge-ok">Correct</span>{% else %}<span class="badge badge-status badge-due">Incorrect</span> you chose {{ r.event.choice.label }}{% endif %}
+          · answer <strong>{{ r.correct.label }}</strong> <span class="ja" lang="ja">{{ r.correct.text|jmarkup }}</span></p>
+        <p class="small mb-1">{{ r.ex.clue }}</p>
+        <details class="small"><summary>Why the other choices fail</summary><ul class="mb-0">{% for c in r.choices %}{% if not c.is_correct %}<li>{{ c.label }}. <span lang="ja">{{ c.text|jmarkup }}</span> — {{ c.why }}</li>{% endif %}{% endfor %}</ul></details>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if missed and session.kind != "drill" %}
+  <section class="panel">
+    <h2 class="panel-title">Missed this session</h2>
+    <ul class="small mb-0">{% for e in missed %}<li class="ja" lang="ja">{% if e.card.exercise %}{{ e.card.exercise.prompt|plain|truncatechars:60 }}{% else %}{{ e.card.target }}{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

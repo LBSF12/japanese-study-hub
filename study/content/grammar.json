@@ -1,0 +1,2623 @@
+{
+ "note": "Original practice content written for Japanese Study Hub (explanations, examples, questions). Patterns are taken from the supplied N3 lists; nothing here is copied from them.",
+ "points": [
+  {
+   "key": "に違いない",
+   "pattern": "〜に違いない",
+   "pattern_reading": "にちがいない",
+   "order": 10,
+   "meaning_en": "must be; I'm sure that … (a confident guess)",
+   "formation": "Plain form (verb / い-adj) + に違いない\nな-adj stem / noun + に違いない (no だ)",
+   "nuance": "A strong conclusion the speaker draws from evidence or intuition. It is a guess about something not directly known, not a statement of known fact. Sounds a little written; in conversation people often say きっと〜と思う.",
+   "contrast_note": "〜はずだ is a conclusion from logic or known facts (the train left at 9, so it should arrive by 10). 〜に違いない is a strong personal conviction (the light is on, so he must be home). Both can follow clear evidence; に違いない sounds more certain and personal.",
+   "memory_cue": "違い (difference) + ない: 'there's no difference from what I think' → it must be so.",
+   "examples": [
+    {
+     "ja": "{部屋|へや}の{電気|でんき}がついているから、{田中|たなか}さんはもう{帰|かえ}ってきた[[に違いない]]。",
+     "en": "The light in the room is on, so Tanaka must be home already."
+    },
+    {
+     "ja": "こんなに{人|ひと}が{並|なら}んでいるのだから、この{店|みせ}のラーメンはおいしい[[に違いない]]。",
+     "en": "With this many people queuing, this shop's ramen must be good."
+    },
+    {
+     "ja": "あの{静|しず}かな{人|ひと}が{怒|おこ}ったのだから、よほど{嫌|いや}なことがあった[[に違いない]]。",
+     "en": "If that quiet person got angry, something really unpleasant must have happened."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-chigainai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{空|そら}が{急|きゅう}に{暗|くら}くなってきた。もうすぐ{雨|あめ}が{降|ふ}る（　）。",
+     "hint": "The sky has suddenly got dark. It's going to rain soon, I'm sure.",
+     "clue": "The first sentence gives evidence (the sky has suddenly got dark). The gap needs a confident conclusion drawn from it, and に違いない attaches directly to the plain form 降る.",
+     "alt_context_note": "とは限らない could appear in a sentence that doubts the evidence: 空が暗いからといって、雨が降るとは限らない.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "に違いない",
+       "correct": true,
+       "why": "Confident guess from the evidence of the dark sky. Correct."
+      },
+      {
+       "label": "2",
+       "text": "わけにはいかない",
+       "why": "Means 'can't (for social or moral reasons)'. Rain isn't something anyone decides, so it makes no sense here."
+      },
+      {
+       "label": "3",
+       "text": "ことはない",
+       "why": "Means 'there's no need to'. It gives advice about an action; it can't predict the weather."
+      },
+      {
+       "label": "4",
+       "text": "とは限らない",
+       "why": "Means 'not necessarily'. Without a contrast word such as けれど or からといって, it contradicts the evidence just given."
+      }
+     ]
+    },
+    {
+     "slug": "g-chigainai-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the speaker mean?",
+     "prompt": "あれ、{鍵|かぎ}がない。さっき{駅|えき}で{落|お}とした[[に違いない]]。",
+     "hint": "Huh, my key is gone. I must have dropped it at the station earlier.",
+     "clue": "に違いない after a past verb (落とした) is a confident guess about what happened: the speaker hasn't seen it happen but is sure.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "I'm sure I dropped it at the station.",
+       "correct": true,
+       "why": "A confident guess about a past event. Correct."
+      },
+      {
+       "label": "2",
+       "text": "I may have dropped it at the station, but I doubt it.",
+       "why": "に違いない is strong certainty, not doubt."
+      },
+      {
+       "label": "3",
+       "text": "I mustn't drop it at the station.",
+       "why": "That would be 落としてはいけない. 'Must' here is a guess, not an obligation."
+      },
+      {
+       "label": "4",
+       "text": "I didn't drop it at the station.",
+       "why": "ない belongs to the fixed pattern に違いない; the sentence is not negative."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "わけだ",
+   "pattern": "〜わけだ",
+   "pattern_reading": "",
+   "order": 20,
+   "meaning_en": "no wonder; that's why; so it means … (a natural conclusion)",
+   "formation": "Plain form + わけだ\nな-adj + な + わけだ / noun + の・である + わけだ",
+   "nuance": "Used when a result makes sense once you know the reason (なるほど、だから〜わけだ), or to state what logically follows from facts (3 hours × 7 days = 21 hours). The speaker knows the facts; it isn't a guess. Polite: わけです.",
+   "contrast_note": "〜はずだ is an expectation before checking (the shop should be open). 〜わけだ is understanding after learning the reason (no wonder it's closed — today's a holiday).",
+   "memory_cue": "わけ means 'reason': わけだ = 'that's the reason' → no wonder.",
+   "examples": [
+    {
+     "ja": "{今日|きょう}は{祝日|しゅくじつ}なのか。{道|みち}が{空|す}いている[[わけだ]]。",
+     "en": "Oh, today is a holiday? No wonder the roads are empty."
+    },
+    {
+     "ja": "{彼|かれ}は{十年|じゅうねん}アメリカに{住|す}んでいた。{英語|えいご}が{上手|じょうず}な[[わけだ]]。",
+     "en": "He lived in America for ten years. That's why his English is good."
+    },
+    {
+     "ja": "{一日|いちにち}に{三時間|さんじかん}{練習|れんしゅう}すれば、{一週間|いっしゅうかん}で{二十一時間|にじゅういちじかん}になる[[わけだ]]。",
+     "en": "If you practise three hours a day, that comes to twenty-one hours a week."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-wakeda-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "A：{山田|やまだ}さん、{来月|らいげつ}から{大阪|おおさか}に{転勤|てんきん}するそうですよ。\nB：そうですか。それで{最近|さいきん}{忙|いそが}しそうだった（　）。",
+     "hint": "A: I hear Yamada is being transferred to Osaka from next month. B: Really? So that's why he's seemed busy lately.",
+     "clue": "B has just learned the reason (the transfer) for something already noticed (he looked busy). それで…わけですね is the typical 'that explains it' reaction.",
+     "alt_context_note": "に違いない would fit only if the reason were still a guess: 忙しいのは転勤の準備のせいに違いない.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "わけですね",
+       "correct": true,
+       "why": "B now understands the reason for what was already noticed. Correct."
+      },
+      {
+       "label": "2",
+       "text": "はずがないですね",
+       "why": "'There's no way he looked busy' contradicts what B is saying with それで."
+      },
+      {
+       "label": "3",
+       "text": "ことはないですね",
+       "why": "'There's no need to' is advice about an action; it doesn't attach naturally to 忙しそうだった."
+      },
+      {
+       "label": "4",
+       "text": "とは限りませんね",
+       "why": "'Not necessarily' expresses doubt, but B is agreeing and drawing a conclusion."
+      }
+     ]
+    },
+    {
+     "slug": "g-wakeda-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "A：{田中|たなか}さんは{毎朝|まいあさ}{五時|ごじ}に{起|お}きて{走|はし}っているそうです。\nB：だから ＿＿ ＿＿ ★ ＿＿ ね。",
+     "full_sentence": "だから あんなに 体が 丈夫な わけです ね。",
+     "hint": "A: Apparently Tanaka gets up at five every morning to run. B: That's why he's so healthy.",
+     "clue": "丈夫な must come right before わけです (な-adjective + な + わけだ), and わけです comes last before ね. あんなに and 体が can swap places, but either way the ★ (third) piece is 丈夫な.",
+     "alt_context_note": "In real JLPT ordering questions only the ★ piece has to be unique; here the first two pieces can go in either order.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "わけです",
+       "why": "Last piece: it follows 丈夫な and comes before ね."
+      },
+      {
+       "label": "2",
+       "text": "あんなに",
+       "why": "First or second piece: it modifies 丈夫な ('so healthy')."
+      },
+      {
+       "label": "3",
+       "text": "丈夫な",
+       "correct": true,
+       "why": "Third piece: な-adjective + な right before わけです. Correct."
+      },
+      {
+       "label": "4",
+       "text": "体が",
+       "why": "First or second piece: the subject of 丈夫な."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "わけではない",
+   "pattern": "〜わけではない",
+   "pattern_reading": "",
+   "order": 30,
+   "meaning_en": "it's not that …; it doesn't mean that … (partly denies an assumption)",
+   "formation": "Plain form + わけではない\nな-adj + な + わけではない / noun + の・という + わけではない",
+   "nuance": "Corrects a conclusion the listener might draw, often only partly: 嫌いなわけではない = it's not that I dislike it (but …). Common with だからといって, 別に, 全部, いつも. Gentler than a plain negative.",
+   "contrast_note": "〜とは限らない says a general rule has exceptions (expensive things aren't always good). 〜わけではない corrects a specific assumption, often about your own feelings or situation (I'm not saying I hate it).",
+   "memory_cue": "'That's not the reason (わけ)' → that isn't what's going on.",
+   "examples": [
+    {
+     "ja": "{肉|にく}が{嫌|きら}いな[[わけではない]]が、{今日|きょう}は{野菜|やさい}が{食|た}べたい。",
+     "en": "It's not that I dislike meat, but today I feel like vegetables."
+    },
+    {
+     "ja": "{日本|にほん}に{住|す}んでいても、{全員|ぜんいん}が{着物|きもの}を{着|き}られる[[わけではない]]。",
+     "en": "Living in Japan doesn't mean everyone can put on a kimono."
+    },
+    {
+     "ja": "{遅|おく}れたのは{寝坊|ねぼう}した[[わけではなく]]、{電車|でんしゃ}が{止|と}まったからだ。",
+     "en": "I wasn't late because I overslept; it was because the train stopped."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-wakedehanai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{行|い}きたくない（　）が、{今日|きょう}は{疲|つか}れているので{家|いえ}で{休|やす}みたい。",
+     "hint": "It's not that I don't want to go, but I'm tired today so I'd like to rest at home.",
+     "clue": "The speaker corrects a possible assumption about their own feelings ('you don't want to go?') and then gives the real reason after が. That is the job of わけではない.",
+     "alt_context_note": "とは限らない needs a general belief with exceptions, e.g. 疲れているからといって、休みたいとは限らない.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "わけではない",
+       "correct": true,
+       "why": "Partly denies an assumption about the speaker's own feeling, then が gives the real reason. Correct."
+      },
+      {
+       "label": "2",
+       "text": "とは限らない",
+       "why": "'Not necessarily' is about exceptions to a general belief, not about correcting your own feelings."
+      },
+      {
+       "label": "3",
+       "text": "に違いない",
+       "why": "A confident guess makes no sense about your own wishes, and it clashes with が and the reason that follows."
+      },
+      {
+       "label": "4",
+       "text": "わけにはいかない",
+       "why": "Attaches to the dictionary form (行くわけにはいかない), and 'I can't not-want to go' makes no sense."
+      }
+     ]
+    },
+    {
+     "slug": "g-wakedehanai-meaning-1",
+     "kind": "meaning",
+     "instruction": "Which is closest in meaning to the underlined part?",
+     "prompt": "{毎日|まいにち}{料理|りょうり}をしているが、{料理|りょうり}が{好|す}きな[[わけではない]]。",
+     "hint": "I cook every day, but it's not that I like cooking.",
+     "clue": "わけではない cancels the conclusion a listener might draw from 'I cook every day' (that I must love it).",
+     "choices": [
+      {
+       "label": "1",
+       "text": "I cook every day, but that doesn't mean I like it.",
+       "correct": true,
+       "why": "Cancels the natural assumption. Correct."
+      },
+      {
+       "label": "2",
+       "text": "I cook every day because I like it.",
+       "why": "The opposite: the sentence denies that liking is the reason."
+      },
+      {
+       "label": "3",
+       "text": "I cook every day, so I must like it.",
+       "why": "That would be a conclusion like 好きなわけだ or 好きに違いない."
+      },
+      {
+       "label": "4",
+       "text": "I can't cook every day.",
+       "why": "Nothing in the sentence is about ability; 料理をしている says the speaker does cook."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "わけにはいかない",
+   "pattern": "〜わけにはいかない",
+   "pattern_reading": "",
+   "order": 40,
+   "meaning_en": "can't (because circumstances, duty or common sense don't allow it)",
+   "formation": "Dictionary form + わけにはいかない\nNegative (ない) + わけにはいかない = must; can't avoid doing",
+   "nuance": "The speaker is able to do it, but the situation or a sense of responsibility rules it out. Not for lack of ability (use 〜られない / できない). ないわけにはいかない means you have no real choice but to do it.",
+   "contrast_note": "〜られない / できない is about ability or possibility (I can't swim). 〜わけにはいかない is about what's acceptable (I could go out, but I can't — there's an exam tomorrow).",
+   "memory_cue": "'There is no reason (わけ) that lets it go ahead (いかない).'",
+   "examples": [
+    {
+     "ja": "{明日|あした}は{大事|だいじ}な{会議|かいぎ}があるので、{休|やす}む[[わけにはいかない]]。",
+     "en": "There's an important meeting tomorrow, so I can't take the day off."
+    },
+    {
+     "ja": "{友達|ともだち}の{秘密|ひみつ}だから、{話|はな}す[[わけにはいかない]]よ。",
+     "en": "It's my friend's secret, so I can't tell you."
+    },
+    {
+     "ja": "{先生|せんせい}に{頼|たの}まれたら、{手伝|てつだ}わない[[わけにはいかない]]。",
+     "en": "If my teacher asks me, I have to help (I can't refuse)."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-wakeniha-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{車|くるま}で{来|き}たので、お{酒|さけ}を{飲|の}む（　）。",
+     "hint": "I came by car, so I can't drink alcohol.",
+     "clue": "Coming by car is a circumstance that rules out drinking (the speaker is physically able to drink). わけにはいかない expresses exactly that.",
+     "alt_context_note": "飲めない would also be natural in conversation; it's simply not a choice. 飲むわけがない ('there's no way I'd drink') is possible in another context, so it isn't offered here.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "わけにはいかない",
+       "correct": true,
+       "why": "Able to drink, but the situation (driving) doesn't allow it. Correct."
+      },
+      {
+       "label": "2",
+       "text": "しかない",
+       "why": "'I have no choice but to drink' contradicts the reason (I came by car)."
+      },
+      {
+       "label": "3",
+       "text": "ことはない",
+       "why": "'There's no need to drink' doesn't follow from 'I came by car'; that's a reason not to, not a lack of need."
+      },
+      {
+       "label": "4",
+       "text": "に違いない",
+       "why": "'I'm sure I'll drink' contradicts the reason given."
+      }
+     ]
+    },
+    {
+     "slug": "g-wakeniha-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{明日|あした}は{大事|だいじ}な{試験|しけん}があるので、{今夜|こんや}は ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "今夜は 遅くまで 遊ぶ わけには いかない。",
+     "hint": "I have an important exam tomorrow, so tonight I can't stay out playing late.",
+     "clue": "遅くまで modifies 遊ぶ, and the fixed pattern is dictionary form + わけには + いかない. Order: 遅くまで・遊ぶ・わけには・いかない; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "いかない",
+       "why": "Last piece: it ends the fixed pattern わけには いかない."
+      },
+      {
+       "label": "2",
+       "text": "遊ぶ",
+       "why": "Second piece: the dictionary-form verb that わけには attaches to."
+      },
+      {
+       "label": "3",
+       "text": "わけには",
+       "correct": true,
+       "why": "Third piece: follows 遊ぶ and comes before いかない. Correct."
+      },
+      {
+       "label": "4",
+       "text": "遅くまで",
+       "why": "First piece: it describes how long (until late) and comes before the verb."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "とは限らない",
+   "pattern": "〜とは限らない",
+   "pattern_reading": "とはかぎらない",
+   "order": 50,
+   "meaning_en": "not necessarily; not always",
+   "formation": "Plain form + とは限らない\nな-adj / noun + (だ) + とは限らない",
+   "nuance": "Points out exceptions to a common belief. Often with 必ずしも, いつも, 全部, 〜からといって. The belief being questioned is usually stated just before.",
+   "contrast_note": "〜わけではない corrects a specific assumption (it's not that I hate it). 〜とは限らない says a general rule doesn't always hold (expensive medicine doesn't always work). Note the attachment: 元気だとは限らない is fine, but わけではない needs な: 元気なわけではない.",
+   "memory_cue": "限る = to limit: 'it isn't limited to that' → not necessarily.",
+   "examples": [
+    {
+     "ja": "{高|たか}い{薬|くすり}がよく{効|き}く[[とは限らない]]。",
+     "en": "Expensive medicine doesn't necessarily work well."
+    },
+    {
+     "ja": "{有名|ゆうめい}な{店|みせ}が{必|かなら}ずしもおいしい[[とは限らない]]。",
+     "en": "Famous restaurants aren't necessarily good."
+    },
+    {
+     "ja": "{天気予報|てんきよほう}が{晴|は}れでも、{一日中|いちにちじゅう}{晴|は}れる[[とは限らない]]から、{傘|かさ}を{持|も}っていこう。",
+     "en": "Even if the forecast says sunny, it won't necessarily stay sunny all day, so let's take an umbrella."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-tohakagiranai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{今|いま}{元気|げんき}な{人|ひと}が、{来年|らいねん}も{元気|げんき}だ（　）。だから{健康診断|けんこうしんだん}は{毎年|まいとし}{受|う}けたほうがいい。",
+     "hint": "Someone healthy now won't necessarily still be healthy next year. So it's better to have a check-up every year.",
+     "clue": "The point is that a general expectation (healthy now → healthy later) has exceptions, which is why yearly check-ups help. Also, only とは限らない can follow 元気だ with だ.",
+     "alt_context_note": "わけではない would also express the idea but needs な: 元気なわけではない.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "とは限らない",
+       "correct": true,
+       "why": "A general expectation with exceptions, and it attaches to 元気だ. Correct."
+      },
+      {
+       "label": "2",
+       "text": "わけではない",
+       "why": "After a な-adjective it must be 元気なわけではない; 元気だわけではない is ungrammatical."
+      },
+      {
+       "label": "3",
+       "text": "に違いない",
+       "why": "Grammatically it would need 元気に違いない, and a confident 'they'll surely be healthy' contradicts the advice that follows."
+      },
+      {
+       "label": "4",
+       "text": "わけだ",
+       "why": "Would need 元気なわけだ, and 'that's why they're healthy' gives no reason for yearly check-ups."
+      }
+     ]
+    },
+    {
+     "slug": "g-tohakagiranai-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "＿＿ ＿＿ ★ ＿＿ とは{限|かぎ}らない。",
+     "full_sentence": "値段が 高い 料理が おいしい とは限らない。",
+     "hint": "Expensive food isn't necessarily delicious.",
+     "clue": "値段が高い ('price is high') describes 料理, and おいしい comes right before とは限らない. Order: 値段が・高い・料理が・おいしい; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "おいしい",
+       "why": "Last piece: the plain adjective that とは限らない attaches to."
+      },
+      {
+       "label": "2",
+       "text": "料理が",
+       "correct": true,
+       "why": "Third piece: the noun described by 値段が高い, and the subject of おいしい. Correct."
+      },
+      {
+       "label": "3",
+       "text": "値段が",
+       "why": "First piece: the subject of 高い."
+      },
+      {
+       "label": "4",
+       "text": "高い",
+       "why": "Second piece: completes 値段が高い, which modifies 料理."
+      }
+     ]
+    },
+    {
+     "slug": "g-wakedehanai-vs-kagiranai-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence uses the grammar correctly?",
+     "prompt": "Choose the natural sentence.",
+     "hint": "",
+     "clue": "わけではない attaches to な-adjectives with な (好きなわけではない); とは限らない attaches to the plain form, with or without だ after a な-adjective.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{安|やす}い{物|もの}がいつも{悪|わる}い[[とは限らない]]。",
+       "correct": true,
+       "why": "Plain い-adjective + とは限らない: 'cheap things aren't always bad'. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{彼|かれ}は{静|しず}かだ[[わけではない]]。",
+       "why": "With a な-adjective it must be 静かなわけではない."
+      },
+      {
+       "label": "3",
+       "text": "{雨|あめ}だ[[わけにはいかない]]。",
+       "why": "わけにはいかない follows a dictionary-form verb (an action you can't do), not a noun like 雨."
+      },
+      {
+       "label": "4",
+       "text": "{明日|あした}は{晴|は}れる[[わけではありえない]]。",
+       "why": "Not a real form. 'It can't possibly be sunny' would be 晴れるわけがない."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "たとたん",
+   "pattern": "〜たとたん（に）",
+   "pattern_reading": "",
+   "order": 60,
+   "meaning_en": "the moment …; just as … (something unexpected followed)",
+   "formation": "Verb た-form + とたん(に)",
+   "nuance": "Right after A, B happened suddenly, often to the speaker's surprise. B is something observed, not the speaker's plan: it can't be a request, an invitation or an intention (×帰ったとたん、電話してください). Usually about past events.",
+   "contrast_note": "〜次第 is 'as soon as A, (I will deliberately) do B' and is used for future plans and requests (着き次第、連絡します). 〜たとたん describes a sudden, unplanned change after A (ドアを開けたとたん、猫が飛び出した).",
+   "memory_cue": "途端 literally 'the edge of the road': at the very edge of action A, B happens.",
+   "examples": [
+    {
+     "ja": "{家|いえ}を{出|で}た[[とたん]]、{雨|あめ}が{降|ふ}り{出|だ}した。",
+     "en": "The moment I left the house, it started to rain."
+    },
+    {
+     "ja": "{急|きゅう}に{立|た}ち{上|あ}がった[[とたんに]]、{頭|あたま}が{痛|いた}くなった。",
+     "en": "As soon as I stood up suddenly, I got a headache."
+    },
+    {
+     "ja": "その{歌手|かしゅ}が{出|で}てきた[[とたん]]、{会場|かいじょう}が{静|しず}かになった。",
+     "en": "The moment the singer came out, the hall went quiet."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-totan-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{電車|でんしゃ}に{乗|の}った（　）、ドアが{閉|し}まった。",
+     "hint": "The moment I got on the train, the doors closed.",
+     "clue": "乗った is a た-form and the second part (the doors closed) is a sudden event the speaker observed. That is たとたん.",
+     "alt_context_note": "あとで would be grammatical but loses the 'instant' feeling; it isn't offered here.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "とたん",
+       "correct": true,
+       "why": "た-form + とたん, followed by a sudden observed event. Correct."
+      },
+      {
+       "label": "2",
+       "text": "次第",
+       "why": "次第 attaches to the ます-stem (乗り次第) and is followed by a deliberate action, not an event like the doors closing."
+      },
+      {
+       "label": "3",
+       "text": "うちに",
+       "why": "うちに follows a state or ongoing action (乗っているうちに), not a completed た-form."
+      },
+      {
+       "label": "4",
+       "text": "ついでに",
+       "why": "ついでに introduces an extra deliberate action; the doors closing isn't something the speaker did on the side."
+      }
+     ]
+    },
+    {
+     "slug": "g-totan-vs-shidai-1",
+     "kind": "distinguish",
+     "instruction": "Choose the part that best completes the sentence.",
+     "prompt": "ドアを{開|あ}けたとたん、（　）。",
+     "hint": "The moment I opened the door, …",
+     "clue": "After たとたん the second part must be a sudden, unplanned event, not the speaker's request, plan or suggestion.",
+     "alt_context_note": "A request is fine with 次第: 着き次第、電話してください.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{猫|ねこ}が{飛|と}び{出|だ}してきた",
+       "correct": true,
+       "why": "A sudden event the speaker observed. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{電話|でんわ}してください",
+       "why": "A request; たとたん can't be followed by a request (use 次第 or たら)."
+      },
+      {
+       "label": "3",
+       "text": "{部屋|へや}を{掃除|そうじ}するつもりだ",
+       "why": "An intention; たとたん describes what happened, not plans."
+      },
+      {
+       "label": "4",
+       "text": "{窓|まど}も{開|あ}けましょう",
+       "why": "A suggestion; again not a sudden, unplanned result."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "次第",
+   "pattern": "〜次第",
+   "pattern_reading": "しだい",
+   "order": 70,
+   "meaning_en": "as soon as … (then I / we will …)",
+   "formation": "Verb ます-stem + 次第 (着き次第, でき次第)",
+   "nuance": "Formal; common in business emails and announcements. The second part is a deliberate action or a request (連絡します, お知らせします, 〜てください). Not used for past events or for things that just happen.",
+   "contrast_note": "〜たとたん reports a sudden past event after A. 〜次第 promises or requests an action as soon as A is done, usually in the future.",
+   "memory_cue": "次第 = 'next in order': first A, then — in order — B.",
+   "examples": [
+    {
+     "ja": "{資料|しりょう}ができ[[次第]]、メールでお{送|おく}りします。",
+     "en": "As soon as the documents are ready, I'll send them by email."
+    },
+    {
+     "ja": "{日程|にってい}が{決|き}まり[[次第]]、お{知|し}らせください。",
+     "en": "Please let me know as soon as the dates are decided."
+    },
+    {
+     "ja": "{雨|あめ}がやみ[[次第]]、{試合|しあい}を{始|はじ}めます。",
+     "en": "We'll start the match as soon as the rain stops."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-shidai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{空港|くうこう}に{着|つ}き（　）、ホテルに{電話|でんわ}します。",
+     "hint": "As soon as I arrive at the airport, I'll phone the hotel.",
+     "clue": "着き is a ます-stem, and the second part is a planned action (I'll phone). Stem + 次第 fits both the form and the meaning.",
+     "alt_context_note": "With 着いたら or 着いてすぐ the meaning would be similar, but those forms don't fit 着き.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "次第",
+       "correct": true,
+       "why": "ます-stem + 次第, followed by a planned action. Correct."
+      },
+      {
+       "label": "2",
+       "text": "とたん",
+       "why": "Needs the た-form (着いたとたん) and a sudden event, not a plan."
+      },
+      {
+       "label": "3",
+       "text": "たびに",
+       "why": "Needs the dictionary form (着くたびに) and means 'every time'; this is one future trip."
+      },
+      {
+       "label": "4",
+       "text": "わけだ",
+       "why": "Needs the plain form (着くわけだ) and states a conclusion; it can't link two clauses with a comma like this."
+      }
+     ]
+    },
+    {
+     "slug": "g-shidai-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{会議|かいぎ}が ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "会議が 終わり 次第 すぐに 連絡します。",
+     "hint": "I'll contact you right after the meeting ends.",
+     "clue": "次第 follows the ます-stem 終わり; すぐに modifies the final action 連絡します. Order: 終わり・次第・すぐに・連絡します; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "連絡します",
+       "why": "Last piece: the planned action."
+      },
+      {
+       "label": "2",
+       "text": "すぐに",
+       "correct": true,
+       "why": "Third piece: the adverb before 連絡します. Correct."
+      },
+      {
+       "label": "3",
+       "text": "次第",
+       "why": "Second piece: attaches to the stem 終わり."
+      },
+      {
+       "label": "4",
+       "text": "終わり",
+       "why": "First piece: the ます-stem of 終わる, right after 会議が."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "うちに",
+   "pattern": "〜うちに",
+   "pattern_reading": "",
+   "order": 80,
+   "meaning_en": "while (a state lasts) / before (it changes); while doing …, (something changed)",
+   "formation": "Dictionary form / ている / ない-form + うちに\nい-adj + うちに / な-adj + な + うちに / noun + の + うちに",
+   "nuance": "Two uses. (1) Do something while a situation lasts, before it changes: 若いうちに, 温かいうちに, 忘れないうちに; the second part is usually something you choose to do. (2) While doing A, an unplanned change happened gradually: 話しているうちに仲良くなった.",
+   "contrast_note": "〜間に marks a definite period (休みの間に = during the holidays). 〜うちに stresses that the situation will change, so act before it does — or that a change crept in during it.",
+   "memory_cue": "うち = inside: 'inside the time while it's still warm'.",
+   "examples": [
+    {
+     "ja": "{温|あたた}かい[[うちに]]{食|た}べてください。",
+     "en": "Please eat it while it's warm."
+    },
+    {
+     "ja": "{若|わか}い[[うちに]]、いろいろな{国|くに}へ{行|い}ってみたい。",
+     "en": "I want to visit many countries while I'm young."
+    },
+    {
+     "ja": "{何度|なんど}も{会|あ}っている[[うちに]]、{彼|かれ}のことが{好|す}きになった。",
+     "en": "As we kept meeting, I came to like him."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-uchini-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{忘|わす}れない（　）、{今日|きょう}{習|なら}った{言葉|ことば}をノートに{書|か}いておこう。",
+     "hint": "Before I forget, let me write today's new words in my notebook.",
+     "clue": "忘れない + うちに = 'before I forget (while I still remember)'. The second part is a deliberate action taken before the situation changes.",
+     "alt_context_note": "前に would need the dictionary form: 忘れる前に.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "うちに",
+       "correct": true,
+       "why": "ない-form + うちに: act before the state changes. Correct."
+      },
+      {
+       "label": "2",
+       "text": "とたん",
+       "why": "Needs a た-form and a sudden event, not a plan to write things down."
+      },
+      {
+       "label": "3",
+       "text": "次第",
+       "why": "Needs a ます-stem (忘れ次第), and 'as soon as I forget, I'll write' is the opposite of the meaning."
+      },
+      {
+       "label": "4",
+       "text": "たびに",
+       "why": "'Every time I don't forget' makes no sense; たびに also follows the dictionary form."
+      }
+     ]
+    },
+    {
+     "slug": "g-uchini-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{雨|あめ}が ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "雨が 降らない うちに 早く 帰りましょう。",
+     "hint": "Let's hurry home before it starts raining.",
+     "clue": "降らない + うちに = 'before it rains'; 早く modifies 帰りましょう. Order: 降らない・うちに・早く・帰りましょう; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "帰りましょう",
+       "why": "Last piece: the action, ending the sentence."
+      },
+      {
+       "label": "2",
+       "text": "うちに",
+       "why": "Second piece: follows 降らない."
+      },
+      {
+       "label": "3",
+       "text": "早く",
+       "correct": true,
+       "why": "Third piece: the adverb before 帰りましょう. Correct."
+      },
+      {
+       "label": "4",
+       "text": "降らない",
+       "why": "First piece: 雨が降らない."
+      }
+     ]
+    },
+    {
+     "slug": "g-uchini-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the sentence mean?",
+     "prompt": "{本|ほん}を{読|よ}んでいる[[うちに]]、{寝|ね}てしまった。",
+     "hint": "While I was reading a book, I fell asleep.",
+     "clue": "ている + うちに with an unplanned result (寝てしまった): during A, a change happened without the speaker intending it.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "While I was reading, I fell asleep without meaning to.",
+       "correct": true,
+       "why": "Use (2): an unplanned change during the activity. Correct."
+      },
+      {
+       "label": "2",
+       "text": "I read the book before going to sleep on purpose.",
+       "why": "てしまった shows it wasn't intended, and うちに isn't 'before going to sleep'."
+      },
+      {
+       "label": "3",
+       "text": "Every time I read, I fall asleep.",
+       "why": "That would be 読むたびに; this is one occasion."
+      },
+      {
+       "label": "4",
+       "text": "I fell asleep the moment I opened the book.",
+       "why": "That would be 開いたとたん; うちに suggests a gradual change."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "たびに",
+   "pattern": "〜たびに",
+   "pattern_reading": "",
+   "order": 90,
+   "meaning_en": "every time …; whenever …",
+   "formation": "Dictionary form + たびに\nnoun + の + たびに (旅行のたびに)",
+   "nuance": "Each time A happens, B happens too, often a feeling or a habit. It describes repeated real occasions, not general laws of nature.",
+   "contrast_note": "〜ごとに = at each regular interval or unit (3日ごとに, 駅ごとに), mechanical. 〜たびに = on each occasion of an event, often with a personal reaction.",
+   "memory_cue": "たび is 度 ('time, occasion'), the same kanji as 今度 and 一度.",
+   "examples": [
+    {
+     "ja": "この{写真|しゃしん}を{見|み}る[[たびに]]、{祖母|そぼ}を{思|おも}い{出|だ}す。",
+     "en": "Every time I see this photo, I remember my grandmother."
+    },
+    {
+     "ja": "{兄|あに}は{旅行|りょこう}の[[たびに]]、お{土産|みやげ}を{買|か}ってきてくれる。",
+     "en": "Every time my brother travels, he brings me a souvenir."
+    },
+    {
+     "ja": "{彼女|かのじょ}は{会|あ}う[[たびに]]{髪|かみ}の{色|いろ}が{違|ちが}う。",
+     "en": "Every time I see her, her hair is a different colour."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-tabini-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{田中|たなか}さんは{会|あ}う（　）、「{元気|げんき}？」と{笑顔|えがお}で{声|こえ}をかけてくれる。",
+     "hint": "Every time I see Tanaka, he greets me with a smile: 'How are you?'",
+     "clue": "てくれる describes a repeated kindness; 会う is a dictionary form. 'Every time we meet' = 会うたびに.",
+     "alt_context_note": "会うと would also be possible in a different set of choices; it's not offered here.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "たびに",
+       "correct": true,
+       "why": "Dictionary form + たびに: repeated occasions. Correct."
+      },
+      {
+       "label": "2",
+       "text": "ついでに",
+       "why": "Greeting isn't an extra errand done on the side of meeting."
+      },
+      {
+       "label": "3",
+       "text": "次第",
+       "why": "Needs the ます-stem (会い次第) and a planned action by the speaker."
+      },
+      {
+       "label": "4",
+       "text": "とたん",
+       "why": "Needs the た-form and describes a single sudden event, not a habit."
+      }
+     ]
+    },
+    {
+     "slug": "g-tabini-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "この{歌|うた}を ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "この歌を 聞く たびに 子どものころを 思い出す。",
+     "hint": "Every time I hear this song, I remember my childhood.",
+     "clue": "聞く + たびに, then the object 子どものころを before 思い出す. Order: 聞く・たびに・子どものころを・思い出す; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "思い出す",
+       "why": "Last piece: the verb that takes 子どものころを."
+      },
+      {
+       "label": "2",
+       "text": "たびに",
+       "why": "Second piece: attaches to 聞く."
+      },
+      {
+       "label": "3",
+       "text": "聞く",
+       "why": "First piece: この歌を聞く."
+      },
+      {
+       "label": "4",
+       "text": "子どものころを",
+       "correct": true,
+       "why": "Third piece: the object of 思い出す. Correct."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ついでに",
+   "pattern": "〜ついでに",
+   "pattern_reading": "",
+   "order": 100,
+   "meaning_en": "while (doing A) anyway, also (do B); taking the chance to …",
+   "formation": "Dictionary form / た-form + ついでに\nnoun + の + ついでに (出張のついでに)",
+   "nuance": "A is the main purpose; B is an extra thing done because you're already doing or going to do A. Both are usually deliberate actions.",
+   "contrast_note": "〜ながら = one person doing two actions at the same time (音楽を聞きながら勉強する). 〜ついでに = using the occasion of A to also do B, not necessarily at the same moment.",
+   "memory_cue": "B tags along (つい) after A — an errand 'on the way'.",
+   "examples": [
+    {
+     "ja": "{駅|えき}へ{行|い}く[[ついでに]]、{本屋|ほんや}に{寄|よ}ってきます。",
+     "en": "Since I'm going to the station anyway, I'll stop by the bookshop."
+    },
+    {
+     "ja": "{出張|しゅっちょう}の[[ついでに]]、{京都|きょうと}を{観光|かんこう}した。",
+     "en": "While I was on the business trip, I also did some sightseeing in Kyoto."
+    },
+    {
+     "ja": "{部屋|へや}を{掃除|そうじ}した[[ついでに]]、{窓|まど}も{拭|ふ}いた。",
+     "en": "While cleaning my room, I wiped the windows too."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-tsuideni-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "コンビニに{行|い}く（　）、{牛乳|ぎゅうにゅう}を{買|か}ってきてくれない？",
+     "hint": "Since you're going to the convenience store anyway, could you buy some milk?",
+     "clue": "The main trip is going to the store; buying milk is an extra errand done on that occasion. That's ついでに.",
+     "alt_context_note": "ながら would only work for two actions done at the same time by the same person, e.g. 歩きながら電話する.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ついでに",
+       "correct": true,
+       "why": "An extra errand done on the occasion of the trip. Correct."
+      },
+      {
+       "label": "2",
+       "text": "ながら",
+       "why": "Needs the ます-stem (行きながら), and going and buying aren't simultaneous actions here."
+      },
+      {
+       "label": "3",
+       "text": "とたん",
+       "why": "Needs the た-form and can't be followed by a request."
+      },
+      {
+       "label": "4",
+       "text": "わけにはいかない",
+       "why": "'You can't go' doesn't connect to a request to buy milk."
+      }
+     ]
+    },
+    {
+     "slug": "g-tsuideni-meaning-1",
+     "kind": "meaning",
+     "instruction": "What did the speaker do?",
+     "prompt": "{郵便局|ゆうびんきょく}へ{行|い}った[[ついでに]]、{銀行|ぎんこう}でお{金|かね}を{下|お}ろした。",
+     "hint": "When I went to the post office, I also withdrew money at the bank.",
+     "clue": "The main purpose was the post office; the bank was an extra stop on the same trip.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "The main errand was the post office; I also went to the bank while I was out.",
+       "correct": true,
+       "why": "A is the main purpose, B the extra. Correct."
+      },
+      {
+       "label": "2",
+       "text": "I went to the bank instead of the post office.",
+       "why": "'Instead of' would be 代わりに; the speaker went to both."
+      },
+      {
+       "label": "3",
+       "text": "I went to the post office in order to go to the bank.",
+       "why": "That would be a purpose (ために); the bank was an extra, not the goal."
+      },
+      {
+       "label": "4",
+       "text": "I couldn't go to the bank because of the post office.",
+       "why": "Nothing in the sentence says the bank visit failed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "さえ〜ば",
+   "pattern": "〜さえ〜ば",
+   "pattern_reading": "",
+   "order": 110,
+   "meaning_en": "if only …; as long as … (this one thing is enough)",
+   "formation": "Noun + さえ + verb ば / い-adj ければ / な-adj・noun なら\nVerb ます-stem + さえすれば",
+   "nuance": "One condition is all that's needed for the result. Often positive (as long as you have time, you can …), sometimes regretful. Different from さえ alone, which means 'even' (名前さえ書けない = can't even write a name).",
+   "contrast_note": "〜さえ (alone) = 'even', an extreme example (I can't even read katakana). 〜さえ〜ば = 'as long as' one condition is met.",
+   "memory_cue": "さえ … ば: 'just this (さえ), if (ば)' → that one thing is all it takes.",
+   "examples": [
+    {
+     "ja": "この{薬|くすり}を{飲|の}み[[さえすれば]]、すぐ{治|なお}りますよ。",
+     "en": "As long as you take this medicine, you'll soon get better."
+    },
+    {
+     "ja": "{天気|てんき}[[さえよければ]]、ここから{富士山|ふじさん}が{見|み}えます。",
+     "en": "As long as the weather is good, you can see Mt Fuji from here."
+    },
+    {
+     "ja": "{住所|じゅうしょ}[[さえ{分|わ}かれば]]、{地図|ちず}で{探|さが}せる。",
+     "en": "If I just know the address, I can find it on a map."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-saeba-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{日本語|にほんご}は、{毎日|まいにち}{少|すこ}しずつ{練習|れんしゅう}し（　）、{必|かなら}ず{上手|じょうず}になります。",
+     "hint": "With Japanese, as long as you practise a little every day, you'll definitely improve.",
+     "clue": "し is the ます-stem of する, so the only fitting form is stem + さえすれば; 'as long as you practise' gives the one condition for 必ず上手になります.",
+     "alt_context_note": "練習すれば alone would also be possible, but it isn't one of the choices and loses 'that's all it takes'.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "さえすれば",
+       "correct": true,
+       "why": "Stem + さえすれば: one condition is enough. Correct."
+      },
+      {
+       "label": "2",
+       "text": "さえしても",
+       "why": "'Even if you practise' clashes with 必ず上手になります; ても sets up a contrast."
+      },
+      {
+       "label": "3",
+       "text": "次第",
+       "why": "Grammatical (練習し次第), but 'as soon as you practise, you'll improve' isn't the meaning; 次第 also sounds odd with general advice."
+      },
+      {
+       "label": "4",
+       "text": "たびに",
+       "why": "Needs the dictionary form (練習するたびに), not the stem し."
+      }
+     ]
+    },
+    {
+     "slug": "g-saeba-meaning-1",
+     "kind": "meaning",
+     "instruction": "Which is closest in meaning?",
+     "prompt": "お{金|かね}[[さえあれば]]、{世界中|せかいじゅう}を{旅行|りょこう}したい。",
+     "hint": "If only I had the money, I'd like to travel all over the world.",
+     "clue": "さえ〜ば makes money the single missing condition: with it, the wish would come true.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "Money is the only thing stopping me from travelling the world.",
+       "correct": true,
+       "why": "さえ〜ば: one condition is all that's needed. Correct."
+      },
+      {
+       "label": "2",
+       "text": "Even with money, I wouldn't travel.",
+       "why": "That would need ても and a negative; the sentence is a wish."
+      },
+      {
+       "label": "3",
+       "text": "I can't even afford to travel.",
+       "why": "That's the meaning of さえ alone with a negative (旅行さえできない)."
+      },
+      {
+       "label": "4",
+       "text": "I travel every time I have money.",
+       "why": "That would be お金があるたびに; this is a hypothetical wish."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "たばかり",
+   "pattern": "〜たばかり",
+   "pattern_reading": "",
+   "order": 120,
+   "meaning_en": "have just done (it feels recent to the speaker)",
+   "formation": "Verb た-form + ばかり (だ / です)\nたばかりの + noun / たばかりなのに・なので",
+   "nuance": "Subjective: the speaker feels little time has passed, even if it was weeks ago (先月買ったばかりなのに壊れた). Often with のに or ので / から. Different from ばかり 'only'.",
+   "contrast_note": "〜たところ is objective 'just now, at that moment' (今、帰ってきたところ). 〜たばかり can stretch over a longer time (去年結婚したばかり); ×一年前に帰ったところ is wrong.",
+   "memory_cue": "ばかり 'only, about': 'only just' done.",
+   "examples": [
+    {
+     "ja": "{先週|せんしゅう}{買|か}った[[ばかり]]のパソコンが、もう{壊|こわ}れてしまった。",
+     "en": "The computer I bought only last week has already broken."
+    },
+    {
+     "ja": "{日本|にほん}に{来|き}た[[ばかり]]なので、まだ{漢字|かんじ}があまり{読|よ}めません。",
+     "en": "I've only just come to Japan, so I still can't read many kanji."
+    },
+    {
+     "ja": "さっき{食|た}べた[[ばかり]]なのに、もうお{腹|なか}が{空|す}いた。",
+     "en": "I only just ate, but I'm already hungry."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-tabakari-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "この{靴|くつ}は{先月|せんげつ}{買|か}った（　）なのに、もう{穴|あな}が{開|あ}いてしまった。",
+     "hint": "I only bought these shoes last month, but there's already a hole in them.",
+     "clue": "先月 is a month ago, but the speaker feels it's recent (なのに shows frustration). Subjective recency over weeks = たばかり.",
+     "alt_context_note": "たところ is for 'right now / a moment ago' and can't stretch to 先月.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ばかり",
+       "correct": true,
+       "why": "Subjective 'only just' — fits 先月 and なのに. Correct."
+      },
+      {
+       "label": "2",
+       "text": "ところ",
+       "why": "たところ means right at that moment; it doesn't work with 先月."
+      },
+      {
+       "label": "3",
+       "text": "とたん",
+       "why": "Would need a following event (買ったとたん、…), not なのに."
+      },
+      {
+       "label": "4",
+       "text": "うち",
+       "why": "Needs a state (使っているうちに); 買ったうちなのに is ungrammatical."
+      }
+     ]
+    },
+    {
+     "slug": "g-tabakari-vs-tokoro-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence is natural?",
+     "prompt": "Choose the natural sentence.",
+     "hint": "",
+     "clue": "たばかり can describe something weeks or a year ago that still feels recent; たところ is only for 'just now'.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{去年|きょねん}{結婚|けっこん}した[[ばかり]]です。",
+       "correct": true,
+       "why": "Subjective recency over a year. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{去年|きょねん}{結婚|けっこん}した[[ところ]]です。",
+       "why": "たところ can't refer to last year; it means 'just now'."
+      },
+      {
+       "label": "3",
+       "text": "{一時間|いちじかん}{後|ご}に{帰|かえ}った[[ばかり]]です。",
+       "why": "'An hour later' points to the future, but たばかり describes something already done."
+      },
+      {
+       "label": "4",
+       "text": "{明日|あした}{着|つ}いた[[ばかり]]です。",
+       "why": "明日 (tomorrow) contradicts the past た-form."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ために",
+   "pattern": "〜ために",
+   "pattern_reading": "",
+   "order": 130,
+   "meaning_en": "in order to; for (the sake of)",
+   "formation": "Dictionary form (a deliberate action) + ために\nnoun + の + ために",
+   "nuance": "States a goal you act towards on purpose; both clauses usually share the same subject. The verb before ために is normally something you choose to do (買う, 留学する). In formal writing ために can also give a cause (大雪のために電車が止まった) — in that use the second part is not a deliberate action.",
+   "contrast_note": "〜ように is for goals that are states or abilities you can't simply 'do' (分かるように, 読めるように, 忘れないように), and for when the subjects differ (子どもが読めるように). 〜ために is for a deliberate action as the goal (車を買うために貯金する).",
+   "memory_cue": "Ask: is the goal an action I choose? → ために. Is it a state, an ability or a 'not …'? → ように.",
+   "examples": [
+    {
+     "ja": "{留学|りゅうがく}する[[ために]]、{毎月|まいつき}お{金|かね}を{貯|た}めている。",
+     "en": "I'm saving money every month in order to study abroad."
+    },
+    {
+     "ja": "{家族|かぞく}の[[ために]]{料理|りょうり}を{作|つく}るのが{好|す}きだ。",
+     "en": "I like cooking for my family."
+    },
+    {
+     "ja": "{新|あたら}しいパソコンを{買|か}う[[ために]]、アルバイトを{始|はじ}めた。",
+     "en": "I started a part-time job to buy a new computer."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-tameni-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{車|くるま}を{買|か}う（　）、{毎月|まいつき}{五万円|ごまんえん}ずつ{貯金|ちょきん}している。",
+     "hint": "I'm saving 50,000 yen every month in order to buy a car.",
+     "clue": "Buying a car is a deliberate action and the goal of saving; both clauses have the same subject. Dictionary form of an action + ために.",
+     "alt_context_note": "With the potential form, ように works: 車が買えるように貯金している.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ために",
+       "correct": true,
+       "why": "A deliberate action as the goal. Correct."
+      },
+      {
+       "label": "2",
+       "text": "ように",
+       "why": "ように needs a state, an ability or a negative (買えるように); with the action 買う it sounds unnatural."
+      },
+      {
+       "label": "3",
+       "text": "おかげで",
+       "why": "おかげで gives a cause that already led to a good result; buying the car hasn't happened."
+      },
+      {
+       "label": "4",
+       "text": "せいで",
+       "why": "せいで blames a cause for a bad result; saving money isn't presented as a bad result."
+      }
+     ]
+    },
+    {
+     "slug": "g-tameni-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{将来|しょうらい}、{日本|にほん}で ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "将来、日本で 働く ために 日本語を 勉強している。",
+     "hint": "I'm studying Japanese so that I can work in Japan in the future.",
+     "clue": "働く + ために is the goal; then the object 日本語を before 勉強している. Order: 働く・ために・日本語を・勉強している; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "勉強している",
+       "why": "Last piece: the action done for the goal."
+      },
+      {
+       "label": "2",
+       "text": "日本語を",
+       "correct": true,
+       "why": "Third piece: the object of 勉強している. Correct."
+      },
+      {
+       "label": "3",
+       "text": "ために",
+       "why": "Second piece: attaches to 働く."
+      },
+      {
+       "label": "4",
+       "text": "働く",
+       "why": "First piece: 日本で働く, the goal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ように",
+   "pattern": "〜ように",
+   "pattern_reading": "",
+   "order": 140,
+   "meaning_en": "so that …; in order that … (aiming at a state)",
+   "formation": "Dictionary form (non-deliberate verb or potential form) + ように\nない-form + ように",
+   "nuance": "The goal is a state or an ability, not an action you can simply do: 聞こえるように, 読めるように, 間に合うように, 忘れないように, 風邪をひかないように. Also used when the two clauses have different subjects (子どもが読めるように、ふりがなを付けた).",
+   "contrast_note": "〜ために takes a deliberate action as the goal (本を買うために). 〜ように takes a resulting state (本が読めるように). Potential forms and verbs like 分かる・見える・聞こえる go with ように.",
+   "memory_cue": "よう = 'a state of things': act so that things end up in that state.",
+   "examples": [
+    {
+     "ja": "{後|うし}ろの{席|せき}の{人|ひと}にも{聞|き}こえる[[ように]]、{大|おお}きな{声|こえ}で{話|はな}した。",
+     "en": "I spoke loudly so that the people at the back could hear too."
+    },
+    {
+     "ja": "{忘|わす}れない[[ように]]、{手帳|てちょう}にメモしておこう。",
+     "en": "I'll note it in my planner so I don't forget."
+    },
+    {
+     "ja": "{子|こ}どもでも{読|よ}める[[ように]]、{漢字|かんじ}にふりがなを{付|つ}けた。",
+     "en": "I added furigana to the kanji so that even children can read it."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-youni-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{日本語|にほんご}のニュースが{分|わ}かる（　）、{毎日|まいにち}{聞|き}いている。",
+     "hint": "I listen every day so that I'll understand Japanese news.",
+     "clue": "分かる is a state you reach, not an action you can choose to do, so the goal takes ように.",
+     "alt_context_note": "You may see ために with 分かる in some writing, but ように is the standard choice for abilities and states — and the one the exam expects.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ように",
+       "correct": true,
+       "why": "A state (understanding) as the goal. Correct."
+      },
+      {
+       "label": "2",
+       "text": "ために",
+       "why": "ために expects a deliberate action as the goal; 分かる isn't one."
+      },
+      {
+       "label": "3",
+       "text": "ついでに",
+       "why": "ついでに adds an extra errand; understanding the news isn't an errand."
+      },
+      {
+       "label": "4",
+       "text": "たびに",
+       "why": "'Every time I understand, I listen' reverses the logic."
+      }
+     ]
+    },
+    {
+     "slug": "g-tameni-vs-youni-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence is natural?",
+     "prompt": "Choose the natural sentence.",
+     "hint": "",
+     "clue": "Potential forms and different subjects take ように; a deliberate action as the goal takes ために.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{泳|およ}げる[[ように]]、{毎週|まいしゅう}プールに{通|かよ}っている。",
+       "correct": true,
+       "why": "Potential form (泳げる) + ように: aiming at an ability. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{泳|およ}げる[[ために]]、{毎週|まいしゅう}プールに{通|かよ}っている。",
+       "why": "A potential form before ために is unnatural; use ように."
+      },
+      {
+       "label": "3",
+       "text": "{弟|おとうと}がよく{眠|ねむ}れる[[ために]]、{部屋|へや}の{電気|でんき}を{消|け}した。",
+       "why": "Different subjects (弟 / me) and a potential form: this needs ように."
+      },
+      {
+       "label": "4",
+       "text": "{本|ほん}を{借|か}りる[[ように]]、{図書館|としょかん}へ{行|い}った。",
+       "why": "借りる is a deliberate action, so the purpose is 借りるために (or 借りに行った)."
+      }
+     ]
+    },
+    {
+     "slug": "g-youni-meaning-1",
+     "kind": "meaning",
+     "instruction": "Why did the speaker do this?",
+     "prompt": "{子|こ}どもが{触|さわ}らない[[ように]]、{薬|くすり}を{高|たか}い{棚|たな}に{置|お}いた。",
+     "hint": "I put the medicine on a high shelf so that the child won't touch it.",
+     "clue": "ない-form + ように: the goal is a state where the child doesn't touch the medicine.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "So that the child wouldn't touch it.",
+       "correct": true,
+       "why": "ないように = so that … not. Correct."
+      },
+      {
+       "label": "2",
+       "text": "Because the child had touched it.",
+       "why": "ように gives a purpose, not a past cause."
+      },
+      {
+       "label": "3",
+       "text": "So that the child could reach it.",
+       "why": "The opposite: 触らない is 'not touch'."
+      },
+      {
+       "label": "4",
+       "text": "To touch it themselves later.",
+       "why": "The subject of 触らない is 子ども, not the speaker."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "おかげで",
+   "pattern": "〜おかげで",
+   "pattern_reading": "",
+   "order": 150,
+   "meaning_en": "thanks to … (a cause of a good result)",
+   "formation": "Plain form + おかげで\nな-adj + な / noun + の + おかげで",
+   "nuance": "Credits a cause for a good result, often with gratitude. Said with irony it can blame (あなたのおかげで恥をかいた = thanks a lot, you embarrassed me) — the tone tells you.",
+   "contrast_note": "〜せいで blames a cause for a bad result. The same cause can take either, depending on the result: 雨のおかげで涼しくなった / 雨のせいで試合が中止になった.",
+   "memory_cue": "お蔭 (おかげ) is literally 'shade, protection': you're better off under its shade.",
+   "examples": [
+    {
+     "ja": "{先輩|せんぱい}が{教|おし}えてくれた[[おかげで]]、{仕事|しごと}が{早|はや}く{終|お}わった。",
+     "en": "Thanks to my senior colleague showing me how, I finished work early."
+    },
+    {
+     "ja": "{薬|くすり}の[[おかげで]]、{熱|ねつ}が{下|さ}がった。",
+     "en": "Thanks to the medicine, my fever went down."
+    },
+    {
+     "ja": "{駅|えき}が{近|ちか}い[[おかげで]]、{通勤|つうきん}が{楽|らく}だ。",
+     "en": "The station is close, so commuting is easy."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-okagede-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{友達|ともだち}が{手伝|てつだ}ってくれた（　）、{引|ひ}っ{越|こ}しが{一日|いちにち}で{終|お}わった。",
+     "hint": "Thanks to my friend helping, the move was done in one day.",
+     "clue": "The result (finishing the move in one day) is good, and てくれた shows gratitude: おかげで.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "おかげで",
+       "correct": true,
+       "why": "A cause credited for a good result. Correct."
+      },
+      {
+       "label": "2",
+       "text": "せいで",
+       "why": "せいで is for bad results; finishing quickly is good."
+      },
+      {
+       "label": "3",
+       "text": "くせに",
+       "why": "くせに criticises ('even though …'), which clashes with てくれた."
+      },
+      {
+       "label": "4",
+       "text": "ついでに",
+       "why": "ついでに adds an extra action; it doesn't give a cause."
+      }
+     ]
+    },
+    {
+     "slug": "g-okagede-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the speaker mean?",
+     "prompt": "あなたの[[おかげで]]、みんなの{前|まえ}で{恥|はじ}をかいたよ。",
+     "hint": "Thanks to you (= because of you), I was embarrassed in front of everyone.",
+     "clue": "The result (恥をかいた, being embarrassed) is bad, so おかげで here is ironic: the speaker is blaming the listener.",
+     "alt_context_note": "Without irony, the neutral way to blame is あなたのせいで.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "You embarrassed me in front of everyone.",
+       "correct": true,
+       "why": "Ironic おかげで with a bad result = blame. Correct."
+      },
+      {
+       "label": "2",
+       "text": "Thanks to you, I avoided embarrassment.",
+       "why": "恥をかいた means the speaker was embarrassed."
+      },
+      {
+       "label": "3",
+       "text": "I embarrassed you in front of everyone.",
+       "why": "The person who felt embarrassed is the speaker (恥をかいた)."
+      },
+      {
+       "label": "4",
+       "text": "I'm grateful for your help.",
+       "why": "The result is bad, so this おかげで isn't real gratitude."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "せいで",
+   "pattern": "〜せいで",
+   "pattern_reading": "",
+   "order": 160,
+   "meaning_en": "because of … (blaming a cause for a bad result)",
+   "formation": "Plain form + せいで\nな-adj + な / noun + の + せいで\nAlso: 〜せいだ (it's because of), 〜せいか (maybe because)",
+   "nuance": "The result is bad or unwanted, and the speaker points to the cause or culprit. せいか softens it: 疲れているせいか、頭が痛い = maybe because I'm tired.",
+   "contrast_note": "〜おかげで credits a cause for a good result. Choose by the result, not the cause.",
+   "memory_cue": "せい (所為) = 'someone's doing': it's X's fault.",
+   "examples": [
+    {
+     "ja": "{寝坊|ねぼう}した[[せいで]]、{電車|でんしゃ}に{乗|の}り{遅|おく}れた。",
+     "en": "Because I overslept, I missed the train."
+    },
+    {
+     "ja": "{雨|あめ}の[[せいで]]、{試合|しあい}が{中止|ちゅうし}になった。",
+     "en": "The match was cancelled because of the rain."
+    },
+    {
+     "ja": "{甘|あま}いものを{食|た}べすぎた[[せいで]]、{歯|は}が{痛|いた}くなった。",
+     "en": "I ate too many sweets, and that's why my tooth hurts."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-seide-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{隣|となり}の{部屋|へや}がうるさかった（　）、{昨夜|ゆうべ}はよく{眠|ねむ}れなかった。",
+     "hint": "Because the room next door was noisy, I couldn't sleep well last night.",
+     "clue": "The result (couldn't sleep) is bad and the noise is blamed: せいで.",
+     "alt_context_note": "おかげで would only work as irony.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "おかげで",
+       "why": "おかげで is for good results; not sleeping is bad (unless said ironically)."
+      },
+      {
+       "label": "2",
+       "text": "せいで",
+       "correct": true,
+       "why": "A cause blamed for a bad result. Correct."
+      },
+      {
+       "label": "3",
+       "text": "ように",
+       "why": "ように states a purpose; nobody was noisy in order to stop the speaker sleeping."
+      },
+      {
+       "label": "4",
+       "text": "たびに",
+       "why": "たびに follows the dictionary form and means 'every time'; this is one night."
+      }
+     ]
+    },
+    {
+     "slug": "g-okagede-vs-seide-1",
+     "kind": "distinguish",
+     "instruction": "Choose the part that best completes the sentence.",
+     "prompt": "{雨|あめ}のせいで、（　）。",
+     "hint": "Because of the rain, …",
+     "clue": "せいで must be followed by a bad or unwanted result, stated as a fact.",
+     "alt_context_note": "For the good results in 2 and 3, the sentence would start 雨のおかげで.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{遠足|えんそく}が{中止|ちゅうし}になった",
+       "correct": true,
+       "why": "An unwanted result caused by the rain. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{庭|にわ}の{花|はな}が{元気|げんき}になった",
+       "why": "A good result: that needs おかげで."
+      },
+      {
+       "label": "3",
+       "text": "{涼|すず}しくて{気持|きも}ちがよかった",
+       "why": "A pleasant result: again おかげで."
+      },
+      {
+       "label": "4",
+       "text": "{傘|かさ}を{持|も}って{行|い}こう",
+       "why": "A suggestion; せいで reports a result that happened, not a plan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "はずがない",
+   "pattern": "〜はずがない",
+   "pattern_reading": "",
+   "order": 170,
+   "meaning_en": "it can't be that …; there's no way (judging from the facts)",
+   "formation": "Plain form + はずがない\nな-adj + な / noun + の + はずがない\nPolite: はずがありません",
+   "nuance": "A logical judgement: given what the speaker knows, X can't be true. Often with まさか or そんな. Calmer and more reasoned than わけがない.",
+   "contrast_note": "〜わけがない also means 'no way' but sounds more emotional and conversational, and is common for denying your own actions (私がそんなこと言うわけがない). In many sentences both are possible; はずがない leans on facts, わけがない on feeling.",
+   "memory_cue": "筈 (はず) is the notch of an arrow that fits the bowstring: 'it doesn't fit' with the facts.",
+   "examples": [
+    {
+     "ja": "{鍵|かぎ}をかけて{出|で}たのだから、ドアが{開|あ}いている[[はずがない]]。",
+     "en": "I locked it when I left, so the door can't be open."
+    },
+    {
+     "ja": "{彼|かれ}は{今|いま}アメリカにいるから、{駅|えき}で{会|あ}う[[はずがない]]。",
+     "en": "He's in America now, so there's no way you met him at the station."
+    },
+    {
+     "ja": "あんなに{練習|れんしゅう}していたのだから、{負|ま}ける[[はずがない]]。",
+     "en": "They practised so much — there's no way they'll lose."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-hazuganai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{山田|やまだ}さんは{昨日|きのう}から{北海道|ほっかいどう}に{出張|しゅっちょう}している。{今|いま}、{会社|かいしゃ}にいる（　）。",
+     "hint": "Yamada has been on a business trip in Hokkaido since yesterday. He can't be at the office now.",
+     "clue": "The first sentence is a fact (he's in Hokkaido), so the logical conclusion is that he can't be at the office: はずがない.",
+     "alt_context_note": "わけがない would also be possible in conversation; it isn't one of the choices.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "に違いない",
+       "why": "'He must be at the office' contradicts the fact that he's in Hokkaido."
+      },
+      {
+       "label": "2",
+       "text": "はずがない",
+       "correct": true,
+       "why": "A logical 'can't be' based on the stated fact. Correct."
+      },
+      {
+       "label": "3",
+       "text": "わけにはいかない",
+       "why": "'He can't (be allowed to) be there' is about permission or duty, not about the facts."
+      },
+      {
+       "label": "4",
+       "text": "ことはない",
+       "why": "'There's no need to be at the office' is advice, not a conclusion from the facts."
+      }
+     ]
+    },
+    {
+     "slug": "g-hazuganai-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the speaker mean?",
+     "prompt": "{彼女|かのじょ}はとてもまじめだから、{約束|やくそく}を{忘|わす}れる[[はずがない]]。",
+     "hint": "She's very conscientious, so there's no way she'd forget the promise.",
+     "clue": "From what the speaker knows (she's conscientious), forgetting is judged impossible.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "Knowing her, she won't forget the promise.",
+       "correct": true,
+       "why": "A confident 'can't be' based on what the speaker knows. Correct."
+      },
+      {
+       "label": "2",
+       "text": "She's supposed to forget the promise.",
+       "why": "That would be 忘れるはずだ; the sentence is negative."
+      },
+      {
+       "label": "3",
+       "text": "She may well have forgotten the promise.",
+       "why": "はずがない rules this out."
+      },
+      {
+       "label": "4",
+       "text": "She doesn't need to remember the promise.",
+       "why": "That would be 覚えていることはない — a different idea."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "わけがない",
+   "pattern": "〜わけがない",
+   "pattern_reading": "",
+   "order": 180,
+   "meaning_en": "there's no way …; of course not (strong, emotional denial)",
+   "formation": "Plain form + わけがない\nな-adj + な / noun + の・である + わけがない\nCasual: わけない",
+   "nuance": "A strong 'no way', often with feeling. Common for denying your own actions or abilities (私がそんなことを言うわけがない; 一日でできるわけがない).",
+   "contrast_note": "〜はずがない is a calmer logical judgement from facts. 〜わけではない is different: it only partly denies an assumption ('it's not that …').",
+   "memory_cue": "'There's no reason (わけ) at all' → no way.",
+   "examples": [
+    {
+     "ja": "こんなに{難|むずか}しい{問題|もんだい}、{一日|いちにち}で{解|と}ける[[わけがない]]。",
+     "en": "There's no way I can solve a problem this hard in one day."
+    },
+    {
+     "ja": "{私|わたし}が{友達|ともだち}の{悪口|わるぐち}を{言|い}う[[わけがない]]でしょう。",
+     "en": "As if I'd ever speak badly of my friend."
+    },
+    {
+     "ja": "{一万円|いちまんえん}で{新|あたら}しいパソコンが{買|か}える[[わけがない]]。",
+     "en": "There's no way you can buy a new computer for 10,000 yen."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-wakeganai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "A：{部長|ぶちょう}に{反対|はんたい}したって、{本当|ほんとう}？\nB：まさか。{私|わたし}がそんなことを{言|い}える（　）よ。",
+     "hint": "A: Is it true you argued against the department head? B: No way. I could never say something like that.",
+     "clue": "まさか and the speaker denying their own action call for a strong, casual 'no way': わけない (casual わけがない).",
+     "alt_context_note": "はずがない would also make sense here, which is why it isn't offered.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "わけだ",
+       "why": "わけだ draws a conclusion ('that's why'); B is denying."
+      },
+      {
+       "label": "2",
+       "text": "はずだ",
+       "why": "はずだ is an expectation ('should be able to'), the opposite of まさか."
+      },
+      {
+       "label": "3",
+       "text": "わけない",
+       "correct": true,
+       "why": "Casual strong denial of the speaker's own action. Correct."
+      },
+      {
+       "label": "4",
+       "text": "ことだ",
+       "why": "ことだ gives advice ('you should'); it doesn't fit after 言える."
+      }
+     ]
+    },
+    {
+     "slug": "g-wakeganai-order-1",
+     "kind": "order",
+     "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "そんなにたくさんの{料理|りょうり}を ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "そんなにたくさんの料理を 一人で 食べられる わけが ない。",
+     "hint": "There's no way one person can eat that much food.",
+     "clue": "一人で modifies 食べられる, and the fixed pattern is plain form + わけが + ない. Order: 一人で・食べられる・わけが・ない; ★ is the third piece.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ない",
+       "why": "Last piece: ends わけが ない."
+      },
+      {
+       "label": "2",
+       "text": "一人で",
+       "why": "First piece: describes how the eating happens."
+      },
+      {
+       "label": "3",
+       "text": "食べられる",
+       "why": "Second piece: the plain potential verb that わけが follows."
+      },
+      {
+       "label": "4",
+       "text": "わけが",
+       "correct": true,
+       "why": "Third piece: between 食べられる and ない. Correct."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "がち",
+   "pattern": "〜がち",
+   "pattern_reading": "",
+   "order": 190,
+   "meaning_en": "tend to …; often … (usually an unwanted tendency)",
+   "formation": "Verb ます-stem + がち (忘れがち, 遅れがち)\nnoun + がち (病気がち, 留守がち)\nUsed like a な-adjective: がちだ, がちな人",
+   "nuance": "Describes how often something happens, usually something undesirable: 忘れがち, 遅れがち, 曇りがち, 病気がち. Not used for good habits (×よく勉強しがち).",
+   "contrast_note": "〜気味 describes a slight degree of a state you're in now (風邪気味 = I've got a bit of a cold). 〜がち describes frequency (風邪をひきがち = I often catch colds).",
+   "memory_cue": "Ask 'how often?' → がち. Ask 'how much, right now?' → a little → 気味.",
+   "examples": [
+    {
+     "ja": "{冬|ふゆ}は{運動不足|うんどうぶそく}になり[[がち]]だ。",
+     "en": "In winter I tend not to get enough exercise."
+    },
+    {
+     "ja": "{兄|あに}は{子|こ}どものころ、{病気|びょうき}[[がち]]だった。",
+     "en": "My older brother was often ill as a child."
+    },
+    {
+     "ja": "{忙|いそが}しいと、{食事|しょくじ}の{時間|じかん}が{遅|おそ}くなり[[がち]]です。",
+     "en": "When I'm busy, my meals tend to get late."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-gachi-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{私|わたし}は{寒|さむ}くなると、{朝|あさ}{起|お}きるのが{遅|おそ}くなり（　）だ。",
+     "hint": "When it gets cold, I tend to get up late in the morning.",
+     "clue": "なり is a ます-stem and the sentence describes a repeated tendency (whenever it gets cold): stem + がち.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "がち",
+       "correct": true,
+       "why": "Stem + がち: an unwanted tendency. Correct."
+      },
+      {
+       "label": "2",
+       "text": "っぽい",
+       "why": "っぽい doesn't attach to なり; it follows nouns and stems describing appearance (子どもっぽい, 忘れっぽい)."
+      },
+      {
+       "label": "3",
+       "text": "たて",
+       "why": "たて means 'freshly done' (焼きたて); it makes no sense with 遅くなる."
+      },
+      {
+       "label": "4",
+       "text": "次第",
+       "why": "次第 links to a following action (なり次第、…) and can't end the sentence with だ."
+      }
+     ]
+    },
+    {
+     "slug": "g-gachi-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the sentence mean?",
+     "prompt": "{彼|かれ}は{約束|やくそく}の{時間|じかん}を{忘|わす}れ[[がち]]だ。",
+     "hint": "He tends to forget appointment times.",
+     "clue": "がち = it often happens; it's a tendency, not one event or an appearance.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "He often forgets appointment times.",
+       "correct": true,
+       "why": "A repeated tendency. Correct."
+      },
+      {
+       "label": "2",
+       "text": "He forgot an appointment once, a little.",
+       "why": "がち is about frequency, not a single event."
+      },
+      {
+       "label": "3",
+       "text": "He never forgets appointments.",
+       "why": "The opposite."
+      },
+      {
+       "label": "4",
+       "text": "He looks as if he forgot.",
+       "why": "'Looks like' would be 忘れたようだ / 忘れたみたいだ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "気味",
+   "pattern": "〜気味",
+   "pattern_reading": "ぎみ",
+   "order": 200,
+   "meaning_en": "a little …; a touch of … (a slight state, often unwelcome)",
+   "formation": "Verb ます-stem + 気味 (疲れ気味, 遅れ気味)\nnoun + 気味 (風邪気味)\nUsed like a な-adjective: 気味だ, 気味の",
+   "nuance": "A slight degree of a usually unwelcome state that you notice now: 風邪気味, 疲れ気味, 太り気味, 遅れ気味. Read ぎみ (from 気味, きみ).",
+   "contrast_note": "〜がち is frequency (it often happens). 〜気味 is degree now (it's slightly so). Compare 遅れがち (often late) and 遅れ気味 (running a bit late).",
+   "memory_cue": "気 (feeling) + 味 (taste): 'a taste of' something — just a little.",
+   "examples": [
+    {
+     "ja": "{今朝|けさ}から{少|すこ}し{風邪|かぜ}[[気味]]なので、{今日|きょう}は{早|はや}く{寝|ね}ます。",
+     "en": "I've had a slight cold since this morning, so I'll go to bed early today."
+    },
+    {
+     "ja": "{最近|さいきん}、{仕事|しごと}が{多|おお}くて{疲|つか}れ[[気味]]だ。",
+     "en": "Lately I've been a little tired from all the work."
+    },
+    {
+     "ja": "{工事|こうじ}が{予定|よてい}より{遅|おく}れ[[気味]]です。",
+     "en": "The construction is running a little behind schedule."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-gachi-vs-gimi-1",
+     "kind": "distinguish",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{今日|きょう}は{少|すこ}し{熱|ねつ}があって、{風邪|かぜ}（　）だ。",
+     "hint": "I have a slight fever today; I think I'm coming down with a cold.",
+     "clue": "今日 and 少し describe a slight state right now: 風邪気味.",
+     "alt_context_note": "風邪っぽい is a casual alternative with a similar meaning, so it isn't offered.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "がち",
+       "why": "風邪がち means 'often catching colds', which doesn't fit 今日は少し."
+      },
+      {
+       "label": "2",
+       "text": "気味",
+       "correct": true,
+       "why": "A slight state now. Correct."
+      },
+      {
+       "label": "3",
+       "text": "次第",
+       "why": "次第 follows a ます-stem and links to a following action."
+      },
+      {
+       "label": "4",
+       "text": "ばかり",
+       "why": "風邪ばかり ('nothing but colds') doesn't fit a slight fever today."
+      }
+     ]
+    },
+    {
+     "slug": "g-gimi-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the speaker mean?",
+     "prompt": "{最近|さいきん}{太|ふと}り[[気味]]なので、{甘|あま}いものを{控|ひか}えている。",
+     "hint": "I've been putting on a bit of weight recently, so I'm cutting down on sweets.",
+     "clue": "太り気味 = slightly overweight / gaining a little weight now; 控えている is the reaction.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "I've been putting on a little weight lately.",
+       "correct": true,
+       "why": "A slight unwelcome state now. Correct."
+      },
+      {
+       "label": "2",
+       "text": "I've always been very overweight.",
+       "why": "気味 is 'a little', and 最近 shows it's recent."
+      },
+      {
+       "label": "3",
+       "text": "I want to gain weight.",
+       "why": "Cutting down on sweets shows the opposite wish."
+      },
+      {
+       "label": "4",
+       "text": "I've lost weight recently.",
+       "why": "太る means to gain weight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ことはない",
+   "pattern": "〜ことはない",
+   "pattern_reading": "",
+   "order": 210,
+   "meaning_en": "there's no need to …; you don't have to …",
+   "formation": "Dictionary form + ことはない\nPolite: ことはありません",
+   "nuance": "Advice or reassurance, usually to the listener: 心配することはない = no need to worry. Often with そんなに, わざわざ, 何も. Don't confuse it with た-form + ことはない ('have never done').",
+   "contrast_note": "〜たことはない = have never done (行ったことはない). 〜ないことはない = it's not that … not (a reluctant 'can'). 〜ことはない after the dictionary form = no need.",
+   "memory_cue": "'There's no matter (こと) that calls for it.' Check the form before it: dictionary form → no need; た-form → never.",
+   "examples": [
+    {
+     "ja": "{簡単|かんたん}な{検査|けんさ}だから、{心配|しんぱい}する[[ことはない]]よ。",
+     "en": "It's a simple test, so there's no need to worry."
+    },
+    {
+     "ja": "{資料|しりょう}はメールで{送|おく}りますので、わざわざ{取|と}りに{来|く}る[[ことはありません]]。",
+     "en": "We'll send the documents by email, so you don't need to come and collect them."
+    },
+    {
+     "ja": "{一回|いっかい}{失敗|しっぱい}したくらいで、そんなに{落|お}ち{込|こ}む[[ことはない]]。",
+     "en": "There's no need to feel so down just because you failed once."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-kotohanai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{締|し}め{切|き}りはまだ{来週|らいしゅう}だから、そんなに{急|いそ}ぐ（　）よ。",
+     "hint": "The deadline isn't until next week, so there's no need to rush like that.",
+     "clue": "The reason (the deadline is next week) leads to reassurance: there's no need to rush. Dictionary form 急ぐ + ことはない.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ことはない",
+       "correct": true,
+       "why": "Reassurance: no need to hurry. Correct."
+      },
+      {
+       "label": "2",
+       "text": "わけにはいかない",
+       "why": "'Can't hurry (it isn't allowed)' doesn't follow from a deadline that's still far away."
+      },
+      {
+       "label": "3",
+       "text": "に違いない",
+       "why": "'You must surely hurry' contradicts the reason given."
+      },
+      {
+       "label": "4",
+       "text": "ことがある",
+       "why": "'Sometimes hurry' doesn't fit そんなに … よ, which comments on what the listener is doing now."
+      }
+     ]
+    },
+    {
+     "slug": "g-kotohanai-vs-nai-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence means “There's no need to go”?",
+     "prompt": "Choose the sentence with that meaning.",
+     "hint": "",
+     "clue": "Dictionary form + ことはない = no need. The other forms look similar but mean 'have never', 'it's not that I won't' and 'sometimes'.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{行|い}ったことはない。",
+       "why": "た-form + ことはない = I have never been."
+      },
+      {
+       "label": "2",
+       "text": "{行|い}くことはない。",
+       "correct": true,
+       "why": "Dictionary form + ことはない = no need to go. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{行|い}かないことはない。",
+       "why": "ない-form + ことはない = it's not that I don't go (I might)."
+      },
+      {
+       "label": "4",
+       "text": "{行|い}くことがある。",
+       "why": "ことがある = I sometimes go."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ないことはない",
+   "pattern": "〜ないことはない",
+   "pattern_reading": "",
+   "order": 220,
+   "meaning_en": "it's not that … not; (I) can if I have to — a hesitant yes",
+   "formation": "Verb ない-form + ことはない (食べられないことはない)\nい-adj く + ないことはない / な-adj・noun で + ないことはない",
+   "nuance": "A double negative that gives a weak, reluctant yes, usually followed by けど / が and a reservation: 食べられないことはないけど、好きじゃない.",
+   "contrast_note": "〜ことはない (dictionary form) = no need. 〜わけではない = it's not that … (corrects an assumption). 〜ないことはない is specifically 'not impossible / I could, but …'.",
+   "memory_cue": "Two negatives cancel — but only partly: 'not impossible'.",
+   "examples": [
+    {
+     "ja": "{辛|から}い{料理|りょうり}は{食|た}べられない[[ことはない]]けど、あまり{好|す}きではない。",
+     "en": "It's not that I can't eat spicy food, but I don't really like it."
+    },
+    {
+     "ja": "{急|いそ}げば、{間|ま}に{合|あ}わない[[ことはない]]。",
+     "en": "If we hurry, it's not impossible to make it."
+    },
+    {
+     "ja": "{一人|ひとり}で{行|い}けない[[ことはない]]が、{誰|だれ}かと{一緒|いっしょ}のほうが{安心|あんしん}だ。",
+     "en": "I could go on my own, but I'd feel safer with someone."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-naikotohanai-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the speaker mean?",
+     "prompt": "{駅|えき}まで{歩|ある}いて{行|い}けない[[ことはない]]けど、{一時間|いちじかん}ぐらいかかるよ。",
+     "hint": "It's not that you can't walk to the station, but it takes about an hour.",
+     "clue": "行けないことはない = it is possible; the けど part adds the reservation (it takes an hour).",
+     "choices": [
+      {
+       "label": "1",
+       "text": "You can walk there, but it takes about an hour.",
+       "correct": true,
+       "why": "A hesitant yes plus a reservation. Correct."
+      },
+      {
+       "label": "2",
+       "text": "You can't walk to the station.",
+       "why": "The double negative makes it possible, not impossible."
+      },
+      {
+       "label": "3",
+       "text": "There's no need to walk to the station.",
+       "why": "That would be 歩いて行くことはない (dictionary form)."
+      },
+      {
+       "label": "4",
+       "text": "I've never walked to the station.",
+       "why": "That would be 歩いて行ったことはない."
+      }
+     ]
+    },
+    {
+     "slug": "g-naikotohanai-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "A：この{漢字|かんじ}、{読|よ}める？\nB：{読|よ}めない（　）けど、あまり{自信|じしん}はないな。",
+     "hint": "A: Can you read this kanji? B: I can, sort of, but I'm not very confident.",
+     "clue": "B gives a hesitant yes (読めないことはない) and then a reservation after けど (not confident).",
+     "choices": [
+      {
+       "label": "1",
+       "text": "わけにはいかない",
+       "why": "'I can't not-read it (for some duty)' makes no sense here."
+      },
+      {
+       "label": "2",
+       "text": "はずがない",
+       "why": "'There's no way I can't read it' is far too confident for あまり自信はない."
+      },
+      {
+       "label": "3",
+       "text": "ことはない",
+       "correct": true,
+       "why": "読めないことはない = I can, sort of. Correct."
+      },
+      {
+       "label": "4",
+       "text": "ばかりだ",
+       "why": "読めないばかりだ ('just keeps getting less readable') doesn't answer the question."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "によって（〜次第）",
+   "pattern": "〜によって（違う）",
+   "pattern_reading": "",
+   "order": 230,
+   "meaning_en": "depending on …; varies from … to …",
+   "formation": "Noun + によって + 違う / 変わる / 異なる / さまざまだ",
+   "nuance": "The second part expresses variation: 違う, 変わる, 異なる, さまざまだ, or 〜たり〜たり. 人によって = it depends on the person.",
+   "contrast_note": "によって has several meanings; look at what follows. Variation words (違う, 変わる) → 'depending on'. An event or damage (倒れた, 被害を受けた) → 'because of' (formal). A method with a passive or an achievement (話し合いによって決める) → 'by means of'.",
+   "memory_cue": "によって + 違う = 'varies with'. If nothing varies, it's another meaning.",
+   "examples": [
+    {
+     "ja": "{国|くに}[[によって]]、{食事|しょくじ}のマナーが{違|ちが}う。",
+     "en": "Table manners differ from country to country."
+    },
+    {
+     "ja": "{天気|てんき}[[によって]]、{予定|よてい}を{変|か}えるかもしれません。",
+     "en": "We may change the plan depending on the weather."
+    },
+    {
+     "ja": "{同|おな}じ{言葉|ことば}でも、{使|つか}う{場面|ばめん}[[によって]]{意味|いみ}が{変|か}わる。",
+     "en": "Even the same word changes meaning depending on the situation it's used in."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-niyotte-depend-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "この{店|みせ}のメニューは、{季節|きせつ}（　）{変|か}わります。",
+     "hint": "This shop's menu changes with the season.",
+     "clue": "変わります shows variation, so 'depending on the season' = 季節によって.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "について",
+       "why": "について = about (a topic); 'the menu changes about the season' is meaningless."
+      },
+      {
+       "label": "2",
+       "text": "によって",
+       "correct": true,
+       "why": "Variation (変わる) depending on the season. Correct."
+      },
+      {
+       "label": "3",
+       "text": "として",
+       "why": "として = as (a role): 'changes as a season' doesn't make sense."
+      },
+      {
+       "label": "4",
+       "text": "に対して",
+       "why": "に対して = towards / in contrast to; nothing is directed at the season."
+      }
+     ]
+    },
+    {
+     "slug": "g-niyotte-depend-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the sentence mean?",
+     "prompt": "{人|ひと}[[によって]]{考|かんが}え{方|かた}が{違|ちが}う。",
+     "hint": "Ways of thinking differ from person to person.",
+     "clue": "によって + 違う: variation, so 'depending on the person'.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "Ways of thinking differ from person to person.",
+       "correct": true,
+       "why": "Variation by person. Correct."
+      },
+      {
+       "label": "2",
+       "text": "Someone changed people's way of thinking.",
+       "why": "Nothing is done to anyone; 違う just means 'differ'."
+      },
+      {
+       "label": "3",
+       "text": "Thanks to people, ways of thinking differ.",
+       "why": "'Thanks to' would be おかげで."
+      },
+      {
+       "label": "4",
+       "text": "Because of one person, ideas changed.",
+       "why": "No cause or change is described; 違う is a state."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "によって（原因）",
+   "pattern": "〜によって（原因）",
+   "pattern_reading": "",
+   "order": 240,
+   "meaning_en": "because of; due to; caused by (formal)",
+   "formation": "Noun + によって (+ result)\nNoun + による + noun (事故による遅れ)",
+   "nuance": "Formal or written, typical of news, notices and reports, often about damage or delays: 台風によって, 事故による遅れ. In everyday speech you'd say 〜で or 〜のせいで.",
+   "contrast_note": "によって + a variation word (違う, 変わる) means 'depending on'. Here the second part is an event or result, so it's the cause.",
+   "memory_cue": "Picture a news report: 'X によって Y happened' = X caused Y.",
+   "examples": [
+    {
+     "ja": "{台風|たいふう}[[によって]]、{多|おお}くの{家|いえ}が{被害|ひがい}を{受|う}けた。",
+     "en": "Many houses were damaged by the typhoon."
+    },
+    {
+     "ja": "{事故|じこ}[[による]]{遅|おく}れで、{会議|かいぎ}に{間|ま}に{合|あ}わなかった。",
+     "en": "Because of a delay caused by an accident, I didn't make it to the meeting."
+    },
+    {
+     "ja": "{大雨|おおあめ}[[によって]]、{川|かわ}の{水|みず}が{増|ふ}えている。",
+     "en": "The river is rising because of the heavy rain."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-niyotte-cause-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{昨夜|さくや}の{地震|じしん}（　）、{駅|えき}の{近|ちか}くの{古|ふる}い{建物|たてもの}が{倒|たお}れた。",
+     "hint": "Because of last night's earthquake, an old building near the station collapsed.",
+     "clue": "The second part is an event (a building collapsed) and the earthquake is its cause, in news-like style: 地震によって.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "によって",
+       "correct": true,
+       "why": "The cause of the collapse, in formal style. Correct."
+      },
+      {
+       "label": "2",
+       "text": "について",
+       "why": "について marks a topic of talk; the earthquake isn't being discussed."
+      },
+      {
+       "label": "3",
+       "text": "にとって",
+       "why": "にとって = from someone's point of view; an earthquake has no point of view."
+      },
+      {
+       "label": "4",
+       "text": "に関して",
+       "why": "に関して = regarding; again a topic, not a cause."
+      }
+     ]
+    },
+    {
+     "slug": "g-niyotte-cause-vs-depend-1",
+     "kind": "distinguish",
+     "instruction": "In which sentence does によって mean “because of”?",
+     "prompt": "Choose the sentence.",
+     "hint": "",
+     "clue": "When によって is followed by a result (倒れた), it gives the cause. Followed by 違う / 異なる / 変わる it means 'depending on'.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{人|ひと}によって{好|この}みが{違|ちが}う。",
+       "why": "違う → 'tastes differ from person to person'."
+      },
+      {
+       "label": "2",
+       "text": "{強|つよ}い{風|かぜ}によって、{木|き}が{倒|たお}れた。",
+       "correct": true,
+       "why": "A result (the tree fell) caused by the wind. Correct."
+      },
+      {
+       "label": "3",
+       "text": "{地域|ちいき}によって{言葉|ことば}が{少|すこ}し{異|こと}なる。",
+       "why": "異なる → 'language differs a little by region'."
+      },
+      {
+       "label": "4",
+       "text": "{曜日|ようび}によって{開店|かいてん}{時間|じかん}が{変|か}わる。",
+       "why": "変わる → 'opening times vary by day of the week'."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ばかり（だけ）",
+   "pattern": "〜ばかり（only）",
+   "pattern_reading": "",
+   "order": 250,
+   "meaning_en": "nothing but …; only … (too much of one thing)",
+   "formation": "Noun + ばかり (+ verb)\n肉ばかり食べる / 雨ばかりだ",
+   "nuance": "Suggests excess or a one-sided situation, often with criticism or complaint. ばかり sits right after the noun it limits.",
+   "contrast_note": "〜だけ is a neutral limit (水だけ飲んだ = I drank only water). 〜ばかり suggests 'too much of the same thing' (水ばかり飲んでいる = drinking nothing but water). たばかり (just did) and てばかりいる (keep doing) are different patterns.",
+   "memory_cue": "ばかり piles up: the same thing again and again.",
+   "examples": [
+    {
+     "ja": "{弟|おとうと}は{肉|にく}[[ばかり]]{食|た}べて、{野菜|やさい}を{全然|ぜんぜん}{食|た}べない。",
+     "en": "My younger brother eats nothing but meat and never eats vegetables."
+    },
+    {
+     "ja": "{最近|さいきん}、{雨|あめ}の{日|ひ}[[ばかり]]で{洗濯|せんたく}ができない。",
+     "en": "It's been nothing but rainy days lately, so I can't do the laundry."
+    },
+    {
+     "ja": "{彼|かれ}は{文句|もんく}[[ばかり]]{言|い}っている。",
+     "en": "He does nothing but complain."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-bakari-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{甘|あま}いもの（　）{食|た}べていると、{体|からだ}に{悪|わる}いよ。",
+     "hint": "If you eat nothing but sweets, it's bad for your health.",
+     "clue": "The warning (体に悪いよ) points to eating too much of one kind of food: 甘いものばかり.",
+     "alt_context_note": "だけ would also be grammatical, but sounds more neutral; it isn't offered.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "こそ",
+       "why": "こそ emphasises 'precisely this' in a positive way; it doesn't express excess."
+      },
+      {
+       "label": "2",
+       "text": "さえ",
+       "why": "さえ = even; 'even sweets' doesn't fit a warning about eating too many."
+      },
+      {
+       "label": "3",
+       "text": "ばかり",
+       "correct": true,
+       "why": "Nothing but sweets — excess, with a warning. Correct."
+      },
+      {
+       "label": "4",
+       "text": "ほど",
+       "why": "ほど marks degree or comparison; 甘いものほど食べている is not natural."
+      }
+     ]
+    },
+    {
+     "slug": "g-bakari-forms-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence means “I've just eaten”?",
+     "prompt": "Choose the sentence with that meaning.",
+     "hint": "",
+     "clue": "た-form + ばかり = just did. て-form + ばかりいる = keep doing. noun + ばかり = nothing but.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{食|た}べてばかりいる。",
+       "why": "て-form + ばかりいる = doing nothing but eating."
+      },
+      {
+       "label": "2",
+       "text": "{食|た}べ{物|もの}ばかりだ。",
+       "why": "Noun + ばかり = nothing but food."
+      },
+      {
+       "label": "3",
+       "text": "{食|た}べたばかりだ。",
+       "correct": true,
+       "why": "た-form + ばかり = I've just eaten. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{食|た}べるばかりだ。",
+       "why": "Dictionary form + ばかりだ = 'just keeps (eating)', a one-way trend."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "てばかりいる",
+   "pattern": "〜てばかりいる",
+   "pattern_reading": "",
+   "order": 260,
+   "meaning_en": "do nothing but …; keep …ing (and the speaker disapproves)",
+   "formation": "Verb て-form + ばかりいる\nて-form + ばかりいないで = stop just …ing",
+   "nuance": "A repeated or continuous action that the speaker sees as too much, often a complaint about someone else (or self-criticism).",
+   "contrast_note": "〜たばかり = have just done. noun + ばかり = nothing but (that thing). 〜てばかりいる = keep doing (an action) too much.",
+   "memory_cue": "て + ばかり + いる: stuck in the same action.",
+   "examples": [
+    {
+     "ja": "{弟|おとうと}は{毎日|まいにち}ゲームをして[[ばかりいる]]。",
+     "en": "My younger brother does nothing but play games every day."
+    },
+    {
+     "ja": "{寝|ね}て[[ばかりいない]]で、{少|すこ}しは{外|そと}に{出|で}なさい。",
+     "en": "Stop lying in bed all the time and go outside a bit."
+    },
+    {
+     "ja": "{泣|な}いて[[ばかりいて]]も、{何|なに}も{変|か}わらないよ。",
+     "en": "Crying all the time won't change anything."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-tebakari-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{兄|あに}は{休|やす}みの{日|ひ}、テレビを{見|み}て（　）いて、{全然|ぜんぜん}{手伝|てつだ}ってくれない。",
+     "hint": "On his days off my older brother does nothing but watch TV and never helps.",
+     "clue": "見て + ばかり + いて: he keeps watching TV, and 全然手伝ってくれない shows the speaker's complaint.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "ばかり",
+       "correct": true,
+       "why": "て-form + ばかりいる: doing nothing but that. Correct."
+      },
+      {
+       "label": "2",
+       "text": "だけ",
+       "why": "見てだけいて is ungrammatical; だけ would need a different structure (見ているだけで)."
+      },
+      {
+       "label": "3",
+       "text": "さえ",
+       "why": "さえ after a て-form needs ば/いれば (見てさえいれば); it doesn't fit before いて."
+      },
+      {
+       "label": "4",
+       "text": "こそ",
+       "why": "こそ emphasises positively; it doesn't fit a complaint, and 見てこそいて is unnatural."
+      }
+     ]
+    },
+    {
+     "slug": "g-tebakari-meaning-1",
+     "kind": "meaning",
+     "instruction": "What does the speaker mean?",
+     "prompt": "{寝|ね}て[[ばかりいない]]で、{少|すこ}しは{外|そと}に{出|で}なさい。",
+     "hint": "Stop lying in bed all the time and go outside a bit.",
+     "clue": "てばかりいないで = don't keep doing only that; the speaker tells the listener to change.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "Stop staying in bed all the time; go out a bit.",
+       "correct": true,
+       "why": "A complaint about doing only one thing. Correct."
+      },
+      {
+       "label": "2",
+       "text": "You've only just woken up, so go outside.",
+       "why": "'Just woke up' would be 起きたばかり."
+      },
+      {
+       "label": "3",
+       "text": "Sleep well before going out.",
+       "why": "The speaker wants less sleeping, not more."
+      },
+      {
+       "label": "4",
+       "text": "Don't go out while you're sleepy.",
+       "why": "The speaker is telling the listener to go out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "っぽい",
+   "pattern": "〜っぽい",
+   "pattern_reading": "",
+   "order": 270,
+   "meaning_en": "-ish; like …; tends to … (casual)",
+   "formation": "Noun + っぽい (子どもっぽい, 白っぽい)\nい-adj stem + っぽい (安っぽい)\nVerb ます-stem + っぽい (忘れっぽい, 怒りっぽい)\nConjugates like an い-adjective (っぽくない, っぽかった)",
+   "nuance": "Casual. With nouns or adjectives it means 'seems like / -ish', often negative (子どもっぽい = childish, 安っぽい = cheap-looking). With verb stems it means 'easily / tends to' (忘れっぽい = forgetful, 怒りっぽい = short-tempered).",
+   "contrast_note": "〜らしい after a noun means 'having the typical good qualities of' (学生らしい服 = clothes fitting for a student). 〜っぽい means 'seeming like X' — often someone who isn't X (子どもっぽい大人).",
+   "memory_cue": "っぽい = 'kind of X-ish' — casual and a little vague. Note the stem: 安っぽい, not 安いっぽい.",
+   "examples": [
+    {
+     "ja": "{大人|おとな}なのに、[[{子|こ}どもっぽい]]{服|ふく}を{着|き}ている。",
+     "en": "She's an adult, but she wears childish clothes."
+    },
+    {
+     "ja": "{祖父|そふ}は{最近|さいきん}、{忘|わす}れ[[っぽく]]なった。",
+     "en": "My grandfather has become forgetful lately."
+    },
+    {
+     "ja": "その{白|しろ}[[っぽい]]シャツ、よく{似合|にあ}うね。",
+     "en": "That whitish shirt really suits you."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-ppoi-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{彼|かれ}はちょっとしたことですぐ{怒|おこ}る。{本当|ほんとう}に{怒|おこ}り（　）{人|ひと}だ。",
+     "hint": "He gets angry at the smallest thing. He really is short-tempered.",
+     "clue": "怒り is a ます-stem; stem + っぽい = 'easily gets angry'. すぐ怒る is the clue.",
+     "alt_context_note": "怒りがちな人 would also describe a tendency, which is why がち isn't offered.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "らしい",
+       "why": "らしい attaches to nouns or plain forms, not to the stem 怒り."
+      },
+      {
+       "label": "2",
+       "text": "っぽい",
+       "correct": true,
+       "why": "Stem + っぽい = easily (gets angry). Correct."
+      },
+      {
+       "label": "3",
+       "text": "たて",
+       "why": "たて = freshly done (焼きたて); 'freshly angry person' makes no sense."
+      },
+      {
+       "label": "4",
+       "text": "次第",
+       "why": "次第 links to a following action; it can't describe a person."
+      }
+     ]
+    },
+    {
+     "slug": "g-ppoi-form-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence uses っぽい correctly?",
+     "prompt": "Choose the natural sentence.",
+     "hint": "",
+     "clue": "っぽい attaches to a noun, an い-adjective stem or a verb ます-stem — never to a full い-adjective or dictionary form.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{彼|かれ}は{大学生|だいがくせい}なのに、{話|はな}し{方|かた}が{子|こ}どもっぽい。",
+       "correct": true,
+       "why": "Noun + っぽい: childish. Correct."
+      },
+      {
+       "label": "2",
+       "text": "{祖母|そぼ}は{最近|さいきん}{忘|わす}れるっぽい。",
+       "why": "Needs the ます-stem: 忘れっぽい."
+      },
+      {
+       "label": "3",
+       "text": "この{服|ふく}は{安|やす}いっぽい。",
+       "why": "Needs the stem: 安っぽい."
+      },
+      {
+       "label": "4",
+       "text": "{白|しろ}いっぽいシャツを{買|か}った。",
+       "why": "Needs the stem: 白っぽい."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "くせに",
+   "pattern": "〜くせに",
+   "pattern_reading": "",
+   "order": 280,
+   "meaning_en": "even though … (and I'm annoyed about it)",
+   "formation": "Plain form + くせに\nな-adj + な / noun + の + くせに",
+   "nuance": "Criticises a person: the speaker is irritated or contemptuous. Both clauses have the same person as subject, and it isn't used about yourself. Conversational.",
+   "contrast_note": "〜のに is a neutral 'although', possible for things and for yourself (雨なのに試合は続いた; 疲れていたのに仕事を続けた). 〜くせに adds blame aimed at someone (知っているくせに教えてくれない).",
+   "memory_cue": "癖 (くせ) = a (bad) habit: you're scolding someone for theirs.",
+   "examples": [
+    {
+     "ja": "{兄|あに}は{自分|じぶん}では{何|なに}もしない[[くせに]]、{文句|もんく}ばかり{言|い}う。",
+     "en": "My older brother never does anything himself, yet he complains all the time."
+    },
+    {
+     "ja": "{本当|ほんとう}は{知|し}っている[[くせに]]、{教|おし}えてくれない。",
+     "en": "He actually knows, but he won't tell me."
+    },
+    {
+     "ja": "{子|こ}どもの[[くせに]]、{生意気|なまいき}なことを{言|い}うな。",
+     "en": "You're only a kid — don't be so cheeky."
+    }
+   ],
+   "exercises": [
+    {
+     "slug": "g-kuseni-gap-1",
+     "kind": "gap",
+     "instruction": "Choose the best expression for （　）.",
+     "prompt": "{彼|かれ}は{約束|やくそく}の{時間|じかん}に{遅|おく}れてきた（　）、{謝|あやま}りもしなかった。",
+     "hint": "He turned up late, and yet he didn't even apologise.",
+     "clue": "The speaker criticises the same person for two things (being late, not apologising): くせに.",
+     "alt_context_note": "のに would also be natural here, which is why it isn't offered.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "くせに",
+       "correct": true,
+       "why": "Criticism of one person's behaviour. Correct."
+      },
+      {
+       "label": "2",
+       "text": "おかげで",
+       "why": "おかげで credits a good result; not apologising isn't a good result."
+      },
+      {
+       "label": "3",
+       "text": "ついでに",
+       "why": "ついでに adds an extra deliberate action; not apologising isn't an errand."
+      },
+      {
+       "label": "4",
+       "text": "ように",
+       "why": "ように states a purpose; nobody was late in order to avoid apologising."
+      }
+     ]
+    },
+    {
+     "slug": "g-kuseni-vs-noni-1",
+     "kind": "distinguish",
+     "instruction": "Which sentence is natural?",
+     "prompt": "Choose the natural sentence.",
+     "hint": "",
+     "clue": "くせに criticises another person's behaviour. It isn't used about yourself, about things like the weather, or before a suggestion. のに has none of these limits.",
+     "choices": [
+      {
+       "label": "1",
+       "text": "{私|わたし}は{疲|つか}れているくせに、{仕事|しごと}を{続|つづ}けた。",
+       "why": "くせに isn't used about yourself; say 疲れていたのに."
+      },
+      {
+       "label": "2",
+       "text": "{雨|あめ}のくせに、{試合|しあい}は{続|つづ}けられた。",
+       "why": "Rain isn't a person you can blame; use 雨なのに."
+      },
+      {
+       "label": "3",
+       "text": "{雨|あめ}なのに、{試合|しあい}は{続|つづ}けられた。",
+       "correct": true,
+       "why": "Neutral のに about a situation. Correct."
+      },
+      {
+       "label": "4",
+       "text": "{天気|てんき}がいいくせに、{洗濯|せんたく}をしよう。",
+       "why": "くせに can't be followed by a suggestion, and the weather isn't being criticised."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
