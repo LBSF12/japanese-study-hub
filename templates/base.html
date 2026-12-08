@@ -14,7 +14,7 @@
     })();
   </script>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/css/bootstrap.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=10">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=11">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2453d'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E学%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -26,10 +26,15 @@
       <div class="d-flex align-items-center justify-content-between">
         <a href="{% url 'study:today' %}" class="brand" id="sidebar-title">
           <span class="brand-mark" aria-hidden="true">学</span>
-          <span class="brand-text">N3 revision<br><strong>Study Hub</strong></span>
+          <span class="brand-text">{{ study_level }} revision<br><strong>Study Hub</strong></span>
         </a>
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
       </div>
+      <form method="post" action="{% url 'core:set_level' %}" class="level-switch" aria-label="Level you are studying">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <span class="level-switch-label">Level</span>
+        {% for lv in study_levels %}<button type="submit" name="level" value="{{ lv }}" {% if lv == study_level %}aria-pressed="true" class="active"{% else %}aria-pressed="false"{% endif %} title="Study {{ lv }}">{{ lv }}</button>{% endfor %}
+      </form>
       <nav aria-label="Main">
         <ul class="nav-list nav-main">
           {% with u=current_url_name %}

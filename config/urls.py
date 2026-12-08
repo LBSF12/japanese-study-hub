@@ -7,5 +7,6 @@ admin.site.site_title = "Japanese Study Hub admin"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("vocab/", include("vocab.urls")),
+    path("", include("core.urls")),
     path("", include("study.urls")),
 ]

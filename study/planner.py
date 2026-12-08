@@ -10,6 +10,7 @@ import math
 from django.db.models import Q
 from django.utils import timezone
 
+from core.levels import current_level
 from vocab.models import Vocabulary
 
 from .models import Card, DaySession, Exercise, GrammarPoint, ReadingPassage, StudySettings
@@ -19,18 +20,29 @@ MINUTES = {"grammar": 0.75, "vocab": 0.4, "exercise": 1.0, "learn_grammar": 3.0,
 CHECK_GAP = 3
 
 
-def seen_cards():
-    return Card.objects.filter(last_reviewed_at__isnull=False).exclude(exercise__status="draft")
+def level_q(level, prefix=""):
+    """Cards (or rows linking to a card via `prefix`) that belong to one JLPT level."""
+    return (Q(**{f"{prefix}grammar_point__level": level}) | Q(**{f"{prefix}vocabulary__level": level})
+            | Q(**{f"{prefix}exercise__level": level}))
 
 
-def due_cards(now=None):
+def seen_cards(level=None):
+    """Cards already studied. level=None: the level chosen in the sidebar; level="": every level."""
+    qs = Card.objects.filter(last_reviewed_at__isnull=False).exclude(exercise__status="draft")
+    level = current_level() if level is None else level
+    return qs.filter(level_q(level)) if level else qs
+
+
+def due_cards(now=None, level=None):
     now = now or timezone.now()
-    return seen_cards().filter(due_at__lte=now).select_related("exercise").order_by("-mistake_open", "due_at", "pk")
+    return (seen_cards(level).filter(due_at__lte=now).select_related("exercise")
+            .order_by("-mistake_open", "due_at", "pk"))
 
 
-def prepared_points():
-    return [p for p in GrammarPoint.objects.prefetch_related("examples").exclude(meaning_en="").exclude(formation="")
-            if p.is_prepared]
+def prepared_points(level=None):
+    level = level or current_level()
+    return [p for p in GrammarPoint.objects.filter(level=level).prefetch_related("examples")
+            .exclude(meaning_en="").exclude(formation="") if p.is_prepared]
 
 
 def _card_minutes(card):
@@ -66,10 +78,11 @@ def _interleave(units, gap=CHECK_GAP):
     return sequence
 
 
-def next_passage(now=None):
+def next_passage(now=None, level=None):
     """A passage never practised, easiest first; otherwise the passage whose questions are most overdue."""
-    practised = set(seen_cards().filter(exercise__kind="reading").values_list("exercise__passage_id", flat=True))
-    for p in ReadingPassage.objects.filter(exercises__status="verified").distinct():
+    level = level or current_level()
+    practised = set(seen_cards(level).filter(exercise__kind="reading").values_list("exercise__passage_id", flat=True))
+    for p in ReadingPassage.objects.filter(level=level, exercises__status="verified").distinct():
         if p.pk not in practised:
             return p
     return None
@@ -83,12 +96,13 @@ def plan_today(now=None, settings=None, dry=False):
         return None if dry else get_card(kind, obj).id
 
     settings = settings or StudySettings.load()
+    level = current_level()
     budget = settings.daily_minutes
     notes = []
 
-    due = list(due_cards(now))
+    due = list(due_cards(now, level))
     n_due = len(due)
-    reading = next_passage(now) if settings.readings_per_day else None
+    reading = next_passage(now, level) if settings.readings_per_day else None
     due_reading_passages = {c.exercise.passage_id for c in due if c.kind == "exercise" and c.exercise
                             and c.exercise.kind == "reading"}
     reserve = MINUTES["reading"] if (reading or due_reading_passages) else 0
@@ -114,7 +128,8 @@ def plan_today(now=None, settings=None, dry=False):
 
     units = []
     new_g = 0
-    for point in prepared_points():
+    points = prepared_points(level)
+    for point in points:
         if new_g >= want_g:
             break
         card = point.cards.filter(kind="grammar").first()
@@ -131,7 +146,7 @@ def plan_today(now=None, settings=None, dry=False):
         new_g += 1
 
     new_v = 0
-    words = (Vocabulary.objects.filter(level="N3").exclude(cards__last_reviewed_at__isnull=False)
+    words = (Vocabulary.objects.filter(level=level).exclude(cards__last_reviewed_at__isnull=False)
              .exclude(mark__known=True)  # marked "Know it" on the word grid: not taught again
              .distinct().select_related("mark").prefetch_related("tags"))
 
@@ -180,19 +195,19 @@ def plan_today(now=None, settings=None, dry=False):
                      "(they stay due).")
     notes.append(f"New: {new_g} grammar point{'s' if new_g != 1 else ''}, {new_v} word{'s' if new_v != 1 else ''}"
                  + (f" ({why})." if why else "."))
-    if not prepared_points() or (want_g and new_g < want_g):
+    if not points or (want_g and new_g < want_g):
         notes.append("Fewer new grammar points than planned: no more prepared points, or not enough time.")
     if reading:
         notes.append(f"Reading: {reading.title}.")
     elif not due_reading_passages:
         notes.append("No unread passage left; reading questions return when they're due.")
     return {"queue": queue, "notes": notes, "estimate": round(est), "n_due": n_due, "new_grammar": new_g,
-            "new_vocab": new_v, "reading": reading, "budget": budget}
+            "new_vocab": new_v, "reading": reading, "budget": budget, "level": level}
 
 
 def start_today(now=None):
     plan = plan_today(now)
-    return DaySession.objects.create(kind="today", title="Today", queue=plan["queue"],
+    return DaySession.objects.create(kind="today", title=f"Today ({plan['level']})", queue=plan["queue"],
                                      plan_note=" ".join(plan["notes"]), budget_minutes=plan["budget"])
 
 
@@ -209,12 +224,13 @@ def start_passage(passage):
 
 def start_words(now=None, limit=20):
     now = now or timezone.now()
-    cards = list(due_cards(now).filter(Q(kind="vocab") | Q(exercise__vocabulary__isnull=False))[:limit])
+    level = current_level()
+    cards = list(due_cards(now, level).filter(Q(kind="vocab") | Q(exercise__vocabulary__isnull=False))[:limit])
     queue = _items_for_cards(cards)
     if not queue:
-        for word in Vocabulary.objects.filter(level="N3").exclude(cards__last_reviewed_at__isnull=False)[:10]:
+        for word in Vocabulary.objects.filter(level=level).exclude(mark__known=True).exclude(cards__last_reviewed_at__isnull=False)[:10]:
             queue += [{"t": "learn_vocab", "id": word.id}, {"t": "card", "id": get_card("vocab", word).id}]
-    return DaySession.objects.create(kind="topic", title="Words & kanji", queue=queue)
+    return DaySession.objects.create(kind="topic", title=f"Words & kanji ({level})", queue=queue)
 
 
 def start_mistakes(limit=30):
@@ -226,11 +242,12 @@ def start_drill(now=None, settings=None):
     """Short timed drill: questions only (no reading passages, no hints), deadline stored in the database."""
     now = now or timezone.now()
     settings = settings or StudySettings.load()
-    pool = Exercise.objects.filter(status="verified").exclude(kind="reading")
+    level = current_level()
+    pool = Exercise.objects.filter(status="verified", level=level).exclude(kind="reading")
     chosen = []
-    for card in due_cards(now).filter(kind="exercise").exclude(exercise__kind="reading"):
+    for card in due_cards(now, level).filter(kind="exercise").exclude(exercise__kind="reading"):
         chosen.append(card)
-    for card in seen_cards().filter(kind="exercise", mistake_open=True).exclude(exercise__kind="reading"):
+    for card in seen_cards(level).filter(kind="exercise", mistake_open=True).exclude(exercise__kind="reading"):
         if card not in chosen:
             chosen.append(card)
     for ex in pool.order_by("?"):
@@ -240,6 +257,6 @@ def start_drill(now=None, settings=None):
         if card not in chosen:
             chosen.append(card)
     chosen = chosen[: settings.drill_size]
-    return DaySession.objects.create(kind="drill", title=f"Timed drill ({len(chosen)} questions)",
+    return DaySession.objects.create(kind="drill", title=f"Timed drill {level} ({len(chosen)} questions)",
                                      queue=[{"t": "card", "id": c.id} for c in chosen],
                                      deadline_at=DaySession.deadline_for(now, settings.drill_minutes))

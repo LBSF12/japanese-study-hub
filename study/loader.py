@@ -1,6 +1,8 @@
 """Load prepared content (study/content/*.json) idempotently, with validation.
 
-* Grammar points are matched by key, passages/exercises by slug, words by (level, word, reading).
+* Two levels: N3 content in study/content/*.json, N2 content in study/content/n2/*.json
+  (personal word lists: private_data/content/wordlist.json and wordlist_n2.json).
+* Grammar points are matched by (level, key), passages/exercises by slug, words by (level, word, reading).
 * Exercise choices are updated in place by label, so past answers keep their link.
 * Anything failing validation is saved as status=draft (hidden) and reported — never published.
 * Review progress (Card, ReviewEvent) is never read or changed here.
@@ -70,7 +72,7 @@ def validate_exercise(spec, passage_text=None):
     return problems
 
 
-def _upsert_exercise(spec, report, *, point=None, word=None, passage=None, order=0):
+def _upsert_exercise(spec, report, *, point=None, word=None, passage=None, order=0, level="N3"):
     problems = validate_exercise(spec, passage.text_ja if passage else None)
     status = "draft" if problems or spec.get("status") == "draft" else "verified"
     if problems:
@@ -81,7 +83,7 @@ def _upsert_exercise(spec, report, *, point=None, word=None, passage=None, order
         "clue": spec.get("clue", ""), "alt_context_note": spec.get("alt_context_note", ""),
         "full_sentence": spec.get("full_sentence", ""), "evidence": spec.get("evidence", ""),
         "strategy": spec.get("strategy", ""), "provenance": spec.get("provenance", "original"),
-        "source_ref": spec.get("source_ref", ""), "status": status, "order": order,
+        "source_ref": spec.get("source_ref", ""), "status": status, "order": order, "level": level,
     })
     labels = []
     for c in spec.get("choices", []):
@@ -93,11 +95,12 @@ def _upsert_exercise(spec, report, *, point=None, word=None, passage=None, order
     return ex
 
 
-def load_grammar(data, report):
+def load_grammar(data, report, level="N3"):
     for spec in data["points"]:
-        point, created = GrammarPoint.objects.get_or_create(key=spec["key"], defaults={"pattern": spec["pattern"]})
+        point, created = GrammarPoint.objects.get_or_create(level=level, key=spec["key"],
+                                                            defaults={"pattern": spec["pattern"]})
         if created:
-            report["warnings"].append(f"{spec['key']}: not in the supplied lists (created as a new point)")
+            report["warnings"].append(f"{level} {spec['key']}: not in the supplied lists (created as a new point)")
         for field in ("pattern", "pattern_reading", "meaning_en", "formation", "nuance", "contrast_note",
                       "memory_cue", "order"):
             setattr(point, field, spec.get(field, getattr(point, field)))
@@ -110,14 +113,14 @@ def load_grammar(data, report):
             GrammarExample.objects.create(point=point, order=i, ja=ex["ja"], en=ex["en"])
         report["points"] += 1
         for j, ex in enumerate(spec.get("exercises", [])):
-            _upsert_exercise(ex, report, point=point, order=point.order * 10 + j)
+            _upsert_exercise(ex, report, point=point, order=point.order * 10 + j, level=level)
     for spec in data["points"]:
         if spec.get("contrast_key"):
-            GrammarPoint.objects.filter(key=spec["key"]).update(
-                contrast_with=GrammarPoint.objects.filter(key=spec["contrast_key"]).first())
+            GrammarPoint.objects.filter(level=level, key=spec["key"]).update(
+                contrast_with=GrammarPoint.objects.filter(level=level, key=spec["contrast_key"]).first())
 
 
-def load_vocab(data, report):
+def load_vocab(data, report, level="N3"):
     exam_tag, _ = Tag.objects.get_or_create(name="exam-2024-12")
     words = {}
     for spec in data["words"]:
@@ -145,31 +148,39 @@ def load_vocab(data, report):
 
 WORDLIST_MARK = f"{SEED_MARK} (word list)"
 PART_NAMES = {"V": "vocabulary", "G": "grammar", "R": "reading", "L": "listening"}
+# Tags per level: in the past papers / in 3+ papers / on a personal list.
+WORDLIST_TAGS = {"N3": ("exam-n3", "exam-3plus", "tango"), "N2": ("exam-n2", "exam-n2-3plus", "book-n2")}
+LIST_NAMES = {"N3": "on my Tango list", "N2": "in the index of my N2 vocabulary book (新完全マスター語彙 N2)"}
 
 
-def wordlist_note(spec):
+def wordlist_note(spec, level="N3"):
     parts = []
     if spec.get("sessions"):
         n = len(spec["sessions"])
         where = ", ".join(PART_NAMES[p] for p in "VGRL" if p in spec.get("parts", ""))
-        parts.append(f"seen in {n} JLPT N3 past paper{'s' if n != 1 else ''} ({', '.join(spec['sessions'])}; {where})")
-    if spec.get("tango"):
-        parts.append("on my Tango list")
-    return f"{WORDLIST_MARK}: {'; '.join(parts)}. Meaning{' and example are' if spec.get('example_ja') else ' is'} original."
+        parts.append(f"seen in {n} JLPT {level} past paper{'s' if n != 1 else ''} ({', '.join(spec['sessions'])}; {where})")
+    if spec.get("tango") or spec.get("book"):
+        parts.append(LIST_NAMES[level])
+    return (f"{WORDLIST_MARK} {level}: {'; '.join(parts)}. "
+            f"Meaning{' and example are' if spec.get('example_ja') else ' is'} original.")
 
 
-def load_wordlist(data, report):
-    """Exam + Tango word list. Matches existing words by spelling so nothing is duplicated;
-    words added or edited by hand are only tagged (and get a meaning if they had none)."""
-    tags = {name: Tag.objects.get_or_create(name=name)[0] for name in ("exam-n3", "exam-3plus", "tango")}
+def load_wordlist(data, report, level="N3"):
+    """Exam + personal word list. Matches existing words by spelling so nothing is duplicated: a word already
+    in the library at another level (e.g. an N2 exam word you have at N3) is only tagged. Words added or
+    edited by hand are only tagged too (and get a meaning if they had none)."""
+    exam_tag, frequent_tag, list_tag = (Tag.objects.get_or_create(name=n)[0] for n in WORDLIST_TAGS[level])
     for spec in data["words"]:
-        note = wordlist_note(spec)
+        note = wordlist_note(spec, level)
         same = Vocabulary.objects.filter(word=spec["word"])  # any level: never add a second copy of a word
-        word = same.filter(level="N3").first() or same.first()
+        word = same.filter(level=level).first() or same.first()
         created = word is None
         if created:
-            word = Vocabulary(level="N3", word=spec["word"], reading=spec["reading"])
-        managed = created or word.source_note.startswith(WORDLIST_MARK)
+            word = Vocabulary(level=level, word=spec["word"], reading=spec["reading"])
+        # Only words this loader created at this level are rewritten ("WORDLIST_MARK" alone = older N3 notes).
+        own_note = word.source_note.startswith(f"{WORDLIST_MARK} {level}:") or (
+            level == "N3" and word.source_note.startswith(f"{WORDLIST_MARK}:"))
+        managed = created or (word.level == level and own_note)
         if managed:
             word.reading, word.meaning_en, word.source_note = spec["reading"], spec["meaning_en"], note
             word.notes = spec.get("note", "") or word.notes
@@ -179,40 +190,46 @@ def load_wordlist(data, report):
             word.example_ja, word.example_en = spec["example_ja"], spec.get("example_en", "")
         word.save()
         if spec.get("sessions"):
-            word.tags.add(tags["exam-n3"])
+            word.tags.add(exam_tag)
             if len(spec["sessions"]) >= 3:
-                word.tags.add(tags["exam-3plus"])
-        if spec.get("tango"):
-            word.tags.add(tags["tango"])
-        report["words_created" if created else "words_updated"] += 1
+                word.tags.add(frequent_tag)
+        if spec.get("tango") or spec.get("book"):
+            word.tags.add(list_tag)
+        counter = "words_created" if created else ("words_updated" if word.level == level else "words_other_level")
+        report[counter] = report.get(counter, 0) + 1
 
 
-def load_reading(data, report):
+def load_reading(data, report, level="N3"):
     for spec in data["passages"]:
-        passage, _ = ReadingPassage.objects.update_or_create(slug=spec["slug"], defaults={
+        passage, _ = ReadingPassage.objects.update_or_create(slug=spec["slug"], defaults={"level": level,
             "title": spec["title"], "kind": spec.get("kind", "essay"), "difficulty": spec.get("difficulty", 1),
             "text_ja": spec["text_ja"], "translation_en": spec.get("translation_en", ""),
             "provenance": spec.get("provenance", "original"), "source_ref": spec.get("source_ref", ""),
             "order": spec.get("order", 0)})
         report["passages"] += 1
         for j, q in enumerate(spec.get("questions", [])):
-            _upsert_exercise({**q, "kind": "reading"}, report, passage=passage, order=j)
+            _upsert_exercise({**q, "kind": "reading"}, report, passage=passage, order=j, level=level)
+
+
+LEVEL_DIRS = {"N3": "", "N2": "n2"}  # sub-folder of study/content (and suffix of the private word list)
 
 
 @transaction.atomic
-def load_all(directory=None):
-    default = directory is None
-    directory = Path(directory) if directory else CONTENT_DIR
-    report = {"points": 0, "passages": 0, "words_created": 0, "words_updated": 0, "exercises_created": 0,
-              "exercises_updated": 0, "drafts": [], "warnings": []}
+def load_all(directory=None, levels=("N3", "N2")):
+    """directory: load one folder as N3 content (used by tests). Default: every level's folder."""
+    report = {"points": 0, "passages": 0, "words_created": 0, "words_updated": 0, "words_other_level": 0,
+              "exercises_created": 0, "exercises_updated": 0, "drafts": [], "warnings": []}
     loaders = {"grammar.json": load_grammar, "vocab.json": load_vocab, "reading.json": load_reading,
                "wordlist.json": load_wordlist}
-    for name, fn in loaders.items():
-        path = directory / name
-        if default and name == "wordlist.json":
-            path = PRIVATE_CONTENT_DIR / name  # personal list: kept out of Git
-        if path.is_file():
-            fn(json.loads(path.read_text(encoding="utf-8")), report)
+    jobs = [(Path(directory), "N3", False)] if directory else [
+        (CONTENT_DIR / LEVEL_DIRS[lv], lv, True) for lv in levels]
+    for folder, level, default in jobs:
+        for name, fn in loaders.items():
+            path = folder / name
+            if default and name == "wordlist.json":  # personal lists: kept out of Git
+                path = PRIVATE_CONTENT_DIR / ("wordlist.json" if level == "N3" else f"wordlist_{level.lower()}.json")
+            if path.is_file():
+                fn(json.loads(path.read_text(encoding="utf-8")), report, level)
     return report
 
 

@@ -1,0 +1,143 @@
+{
+ "note": "Original N2-level passages, questions and explanations written for Japanese Study Hub (not past-exam passages). Evidence lines are exact text from each passage.",
+ "passages": [
+  {
+   "slug": "n2-r-maintenance-notice", "title": "給水設備点検のお知らせ", "kind": "notice", "difficulty": 1, "order": 1,
+   "text_ja": "{入居者|にゅうきょしゃ}の{皆様|みなさま}へ\n\n{給水設備|きゅうすいせつび}{点検|てんけん}のお{知|し}らせ\n\n{下記|かき}の{日程|にってい}で、マンションの{給水設備|きゅうすいせつび}の{点検|てんけん}を{行|おこな}います。{点検|てんけん}の{間|あいだ}は{水道|すいどう}が{使|つか}えませんので、ご{協力|きょうりょく}をお{願|ねが}いいたします。\n\n・{日時|にちじ}：6{月|がつ}12{日|にち}（{水|すい}）{午前|ごぜん}10{時|じ}～{午後|ごご}2{時|じ}\n・{雨天|うてん}の{場合|ばあい}も{実施|じっし}します。\n\n{点検|てんけん}の{前|まえ}に、{飲|の}み{水|みず}や{料理|りょうり}に{使|つか}う{水|みず}をご{用意|ようい}ください。{点検後|てんけんご}、{水|みず}が{濁|にご}ることがあります。その{場合|ばあい}は、しばらく{水|みず}を{出|だ}したままにしてください。30{分|ぷん}{以上|いじょう}たっても{濁|にご}りが{取|と}れない{場合|ばあい}は、{管理室|かんりしつ}までご{連絡|れんらく}ください。\n\nなお、{各部屋|かくへや}への{立|た}ち{入|い}りはありません。\n\n{管理室|かんりしつ}（{電話|でんわ}：03-1234-5678　{平日|へいじつ}9{時|じ}～17{時|じ}）",
+   "translation_en": "To all residents. Notice of water-supply inspection. We will inspect the building's water-supply equipment on the date below. Water will not be available during the inspection; thank you for your cooperation. Date: Wednesday 12 June, 10 a.m.–2 p.m. It will go ahead even if it rains. Before the inspection, please keep some water ready for drinking and cooking. After the inspection the water may be cloudy. If so, leave the tap running for a while. If it is still cloudy after 30 minutes or more, please contact the management office. Note: no one will need to enter individual flats. Management office (tel. 03-1234-5678, weekdays 9:00–17:00).",
+   "questions": [
+    {"slug": "n2-r-notice-q1", "instruction": "Choose the best answer.",
+     "prompt": "{点検|てんけん}の{後|あと}、{水|みず}が{濁|にご}っていたら、まず{何|なに}をしなければならないか。",
+     "evidence": "その{場合|ばあい}は、しばらく{水|みず}を{出|だ}したままにしてください。",
+     "clue": "The notice gives two steps: first leave the water running; only if it is still cloudy after 30 minutes, contact the office. The question asks what to do first.",
+     "strategy": "Notices often give steps in order. Check words like まず, その場合, 〜ても〜場合は to see which step comes first.",
+     "choices": [
+      {"label": "1", "text": "すぐに{管理室|かんりしつ}に{電話|でんわ}する。", "why": "Calling is the second step, only if it is still cloudy after 30 minutes."},
+      {"label": "2", "text": "しばらく{水|みず}を{出|だ}し{続|つづ}ける。", "correct": true, "why": "This is the first thing the notice asks you to do. Correct."},
+      {"label": "3", "text": "{次|つぎ}の{日|ひ}まで{水|みず}を{使|つか}わないで{待|ま}つ。", "why": "The notice never says to wait until the next day."},
+      {"label": "4", "text": "{管理室|かんりしつ}に{部屋|へや}の{点検|てんけん}を{頼|たの}む。", "why": "The notice is about the building's equipment; it says no one will enter the flats."}
+     ]},
+    {"slug": "n2-r-notice-q2", "instruction": "Choose the best answer.",
+     "prompt": "このお{知|し}らせの{内容|ないよう}と{合|あ}っているものはどれか。",
+     "evidence": "・{雨天|うてん}の{場合|ばあい}も{実施|じっし}します。",
+     "clue": "雨天の場合も実施します = it goes ahead even in rain, which matches choice 3.",
+     "strategy": "For 'which matches the text' questions, check each choice against one specific line. Watch for small details: days, times, and words like なお (note) and も (also).",
+     "choices": [
+      {"label": "1", "text": "{点検|てんけん}の{日|ひ}は、{係|かかり}の{人|ひと}が{各部屋|かくへや}に{入|はい}る。", "why": "The notice says the opposite: 各部屋への立ち入りはありません."},
+      {"label": "2", "text": "{点検中|てんけんちゅう}も、{水道|すいどう}を{少|すこ}しだけ{使|つか}うことができる。", "why": "During the inspection the water can't be used at all (水道が使えません)."},
+      {"label": "3", "text": "{雨|あめ}が{降|ふ}っても、{点検|てんけん}は{予定|よてい}どおり{行|おこな}われる。", "correct": true, "why": "雨天の場合も実施します. Correct."},
+      {"label": "4", "text": "{管理室|かんりしつ}には、{土曜日|どようび}も{電話|でんわ}で{連絡|れんらく}できる。", "why": "The office takes calls on weekdays only (平日9時～17時)."}
+     ]}
+   ]
+  },
+  {
+   "slug": "n2-r-small-talk", "title": "雑談の力", "kind": "essay", "difficulty": 2, "order": 2,
+   "text_ja": "{在宅勤務|ざいたくきんむ}が{広|ひろ}がり、{会社|かいしゃ}に{行|い}かなくても{仕事|しごと}ができるようになった。{通勤|つうきん}の{時間|じかん}がなくなり、{集中|しゅうちゅう}して{作業|さぎょう}できると{喜|よろこ}ぶ{人|ひと}も{多|おお}い。\n\nしかし、ある{調査|ちょうさ}によると、{在宅勤務|ざいたくきんむ}を{続|つづ}けている{人|ひと}の{半数近|はんすうちか}くが「{新|あたら}しいアイデアが{出|で}にくくなった」と{感|かん}じているという。その{理由|りゆう}として{挙|あ}げられているのが、{雑談|ざつだん}の{減少|げんしょう}である。\n\n{会社|かいしゃ}にいれば、コピー{機|き}の{前|まえ}や{休憩室|きゅうけいしつ}で、{同僚|どうりょう}と{何気|なにげ}ない{会話|かいわ}をする。{仕事|しごと}とは{関係|かんけい}のない{話|はなし}から、{思|おも}いがけないヒントが{生|う}まれることも{少|すく}なくない。オンラインの{会議|かいぎ}では、{話|はな}すことが{決|き}まっているため、こうした{偶然|ぐうぜん}の{出会|であ}いが{起|お}こりにくいのだ。\n\n{雑談|ざつだん}は{時間|じかん}の{無駄|むだ}だと{考|かんが}えられがちだが、{実|じつ}は{仕事|しごと}を{支|ささ}える{大切|たいせつ}な{役割|やくわり}を{果|は}たしているのかもしれない。",
+   "translation_en": "Working from home has spread, and people can now work without going to the office. Many are pleased that there's no commute and that they can concentrate on their work. However, according to one survey, nearly half of those who keep working from home feel that 'it has become harder to come up with new ideas'. The reason given is that there is less small talk. At the office you have casual conversations with colleagues in front of the copier or in the break room, and unexpected hints often come out of talk that has nothing to do with work. In online meetings, what to talk about is decided in advance, so chance encounters like these rarely happen. Small talk tends to be seen as a waste of time, but it may actually play an important role in supporting our work.",
+   "questions": [
+    {"slug": "n2-r-smalltalk-q1", "instruction": "Choose the best answer.",
+     "prompt": "「{新|あたら}しいアイデアが{出|で}にくくなった」{理由|りゆう}として、{挙|あ}げられているのはどれか。",
+     "evidence": "その{理由|りゆう}として{挙|あ}げられているのが、{雑談|ざつだん}の{減少|げんしょう}である。",
+     "clue": "The sentence right after the survey result names the reason: 雑談の減少 (less small talk). Choice 2 says the same thing in other words.",
+     "strategy": "Reason questions: look for 理由, ため, から near the quoted words. The answer usually paraphrases the text (雑談の減少 → 気軽に話す機会が減った).",
+     "choices": [
+      {"label": "1", "text": "{通勤|つうきん}の{時間|じかん}がなくなったから。", "why": "No commute is mentioned as a good point, not as the reason for fewer ideas."},
+      {"label": "2", "text": "{同僚|どうりょう}と{気軽|きがる}に{話|はな}す{機会|きかい}が{減|へ}ったから。", "correct": true, "why": "A paraphrase of 雑談の減少. Correct."},
+      {"label": "3", "text": "{一人|ひとり}で{集中|しゅうちゅう}できる{時間|じかん}が{減|へ}ったから。", "why": "The text says people can concentrate more at home, not less."},
+      {"label": "4", "text": "オンラインの{会議|かいぎ}が{長|なが}くなったから。", "why": "The length of meetings is never mentioned."}
+     ]},
+    {"slug": "n2-r-smalltalk-q2", "instruction": "Choose the best answer.",
+     "prompt": "「こうした{偶然|ぐうぜん}の{出会|であ}い」とは、どのようなことか。",
+     "evidence": "{仕事|しごと}とは{関係|かんけい}のない{話|はなし}から、{思|おも}いがけないヒントが{生|う}まれることも{少|すく}なくない。",
+     "clue": "こうした points back to the sentence just before: unexpected hints born from talk unrelated to work. 偶然 (by chance) matches 思いがけない (unexpected).",
+     "strategy": "こうした / このような refer to the content just before. Find the sentence that explains it and match the key ideas.",
+     "choices": [
+      {"label": "1", "text": "{会議|かいぎ}で{初|はじ}めて{会|あ}う{人|ひと}と{知|し}り{合|あ}うこと", "why": "The passage is about chance ideas from chats, not meeting new people in meetings."},
+      {"label": "2", "text": "{休憩室|きゅうけいしつ}で{偶然|ぐうぜん}{上司|じょうし}に{会|あ}うこと", "why": "Meeting a boss is not mentioned; the point is what comes out of the conversation."},
+      {"label": "3", "text": "{仕事|しごと}と{関係|かんけい}のない{会話|かいわ}から、ヒントが{得|え}られること", "correct": true, "why": "Exactly what the previous sentence describes. Correct."},
+      {"label": "4", "text": "{話|はな}すことが{前|まえ}もって{決|き}まっていること", "why": "That describes online meetings — the reason such encounters don't happen."}
+     ]},
+    {"slug": "n2-r-smalltalk-q3", "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}の{考|かんが}えに{最|もっと}も{近|ちか}いものはどれか。",
+     "evidence": "{実|じつ}は{仕事|しごと}を{支|ささ}える{大切|たいせつ}な{役割|やくわり}を{果|は}たしているのかもしれない。",
+     "clue": "The last sentence gives the writer's view: small talk may play an important role in work. のかもしれない keeps it cautious, matching 可能性がある.",
+     "strategy": "The writer's opinion is usually in the last paragraph, often after が / しかし. Watch the strength: かもしれない = possibly, not 'must'.",
+     "choices": [
+      {"label": "1", "text": "{在宅勤務|ざいたくきんむ}はやめて、{会社|かいしゃ}で{働|はたら}くべきだ。", "why": "The writer never says working from home should stop."},
+      {"label": "2", "text": "{雑談|ざつだん}は、{仕事|しごと}にとって{意味|いみ}のあるものかもしれない。", "correct": true, "why": "Matches the last sentence, including its cautious tone. Correct."},
+      {"label": "3", "text": "オンライン{会議|かいぎ}では、{必|かなら}ず{雑談|ざつだん}の{時間|じかん}を{作|つく}るべきだ。", "why": "No such rule is proposed; 必ず〜べきだ is too strong."},
+      {"label": "4", "text": "{雑談|ざつだん}は{時間|じかん}の{無駄|むだ}なので、{減|へ}らした{方|ほう}がいい。", "why": "That's the common view the writer argues against (〜がちだが)."}
+     ]}
+   ]
+  },
+  {
+   "slug": "n2-r-map-app", "title": "地図アプリと考える力", "kind": "essay", "difficulty": 3, "order": 3,
+   "text_ja": "{先日|せんじつ}、{初|はじ}めて{訪|おとず}れた{町|まち}で、スマートフォンの{電池|でんち}が{切|き}れてしまった。{地図|ちず}アプリに{頼|たよ}りきっていた{私|わたし}は、{駅|えき}への{道|みち}さえわからず、{途方|とほう}に{暮|く}れた。\n\n{思|おも}えば、アプリを{使|つか}い{始|はじ}めてから、{私|わたし}は{周|まわ}りの{景色|けしき}をほとんど{見|み}なくなっていた。{画面|がめん}の{矢印|やじるし}に{従|したが}って{歩|ある}けば{目的地|もくてきち}に{着|つ}くので、{自分|じぶん}がどこを{歩|ある}いているのかを{考|かんが}える{必要|ひつよう}がなかったのだ。\n\nもちろん、{便利|べんり}な{道具|どうぐ}を{使|つか}うこと{自体|じたい}が{悪|わる}いわけではない。{問題|もんだい}は、{道具|どうぐ}に{任|まか}せきりにすることで、{本来|ほんらい}{自分|じぶん}が{持|も}っているはずの{力|ちから}が{使|つか}われなくなることだ。{使|つか}わない{力|ちから}は、{少|すこ}しずつ{衰|おとろ}えていく。\n\nそれ{以来|いらい}、{私|わたし}は{時々|ときどき}、アプリを{見|み}ずに{歩|ある}くようにしている。{遠回|とおまわ}りをすることもあるが、{知|し}らなかった{店|みせ}や{道|みち}を{見|み}つける{楽|たの}しみも{生|う}まれた。",
+   "translation_en": "The other day, in a town I was visiting for the first time, my smartphone battery died. I had been relying completely on a map app, so I couldn't even find the way to the station, and I was at a loss. Thinking back, since I started using the app I had almost stopped looking at my surroundings. If I followed the arrow on the screen I reached my destination, so I never needed to think about where I was walking. Of course, using convenient tools is not bad in itself. The problem is that by leaving everything to a tool, we stop using abilities we should naturally have — and abilities we don't use slowly weaken. Since then I sometimes walk without looking at the app. I occasionally take the long way round, but I've also found the pleasure of discovering shops and streets I didn't know.",
+   "questions": [
+    {"slug": "n2-r-mapapp-q1", "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}が「{途方|とほう}に{暮|く}れた」のはなぜか。",
+     "evidence": "{地図|ちず}アプリに{頼|たよ}りきっていた{私|わたし}は、{駅|えき}への{道|みち}さえわからず、",
+     "clue": "頼りきっていた = relied on it completely; 駅への道さえわからず = couldn't even find the station. Without the app, the writer had no idea of the way.",
+     "strategy": "When a set phrase like 途方に暮れる appears, the reason is usually right before it in the same sentence (〜ず、〜て).",
+     "choices": [
+      {"label": "1", "text": "{初|はじ}めての{町|まち}で、{知|し}り{合|あ}いが{一人|ひとり}もいなかったから。", "why": "Acquaintances are never mentioned."},
+      {"label": "2", "text": "アプリがないと、{駅|えき}への{道|みち}も{全|まった}くわからなかったから。", "correct": true, "why": "Matches 頼りきっていた + 駅への道さえわからず. Correct."},
+      {"label": "3", "text": "{駅|えき}が{遠|とお}すぎて、{歩|ある}いて{行|い}けなかったから。", "why": "The problem was not distance but not knowing the way."},
+      {"label": "4", "text": "スマートフォンをどこかに{落|お}としてしまったから。", "why": "The phone's battery died; it wasn't lost."}
+     ]},
+    {"slug": "n2-r-mapapp-q2", "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}の{言|い}う「{問題|もんだい}」とは{何|なに}か。",
+     "evidence": "{問題|もんだい}は、{道具|どうぐ}に{任|まか}せきりにすることで、{本来|ほんらい}{自分|じぶん}が{持|も}っているはずの{力|ちから}が{使|つか}われなくなることだ。",
+     "clue": "The writer first says using tools is not bad in itself (〜わけではない), then defines the problem: leaving everything to tools, so our own abilities go unused.",
+     "strategy": "〜わけではない。問題は〜 is a common pattern: the writer rejects one idea, then states the real point. The answer is the part after 問題は.",
+     "choices": [
+      {"label": "1", "text": "{便利|べんり}な{道具|どうぐ}を{使|つか}うこと", "why": "The writer explicitly says this is not bad in itself."},
+      {"label": "2", "text": "{地図|ちず}アプリの{情報|じょうほう}が{正|ただ}しくないこと", "why": "The app's accuracy is never questioned."},
+      {"label": "3", "text": "{道具|どうぐ}に{頼|たよ}りすぎて、{自分|じぶん}の{能力|のうりょく}を{使|つか}わなくなること", "correct": true, "why": "A paraphrase of the 問題は sentence. Correct."},
+      {"label": "4", "text": "{遠回|とおまわ}りをして、{時間|じかん}がかかること", "why": "The writer accepts taking the long way and even enjoys it."}
+     ]},
+    {"slug": "n2-r-mapapp-q3", "instruction": "Choose the best answer.",
+     "prompt": "{筆者|ひっしゃ}は{今|いま}、どのようにしているか。",
+     "evidence": "{私|わたし}は{時々|ときどき}、アプリを{見|み}ずに{歩|ある}くようにしている。",
+     "clue": "時々 (sometimes) + アプリを見ずに歩くようにしている (make a point of walking without the app). The writer still uses the app at other times.",
+     "strategy": "Check frequency words: 時々 is not いつも or 完全に. Choices that overstate (全く, 必ず) are often wrong.",
+     "choices": [
+      {"label": "1", "text": "{地図|ちず}アプリを{使|つか}うのを{完全|かんぜん}にやめた。", "why": "Too strong: the writer only sometimes walks without it."},
+      {"label": "2", "text": "{出|で}かけるときは{必|かなら}ず{紙|かみ}の{地図|ちず}を{持|も}っていく。", "why": "Paper maps are never mentioned."},
+      {"label": "3", "text": "{予備|よび}の{電池|でんち}をいつも{持|も}ち{歩|ある}いている。", "why": "A spare battery is not mentioned."},
+      {"label": "4", "text": "ときどき、アプリを{使|つか}わずに{歩|ある}いている。", "correct": true, "why": "Matches 時々、アプリを見ずに歩くようにしている. Correct."}
+     ]}
+   ]
+  },
+  {
+   "slug": "n2-r-homework-ab", "title": "夏休みの宿題（AとB）", "kind": "essay", "difficulty": 3, "order": 4,
+   "text_ja": "A\n{夏休|なつやす}みの{宿題|しゅくだい}は、{子|こ}どもにとって{必要|ひつよう}だと{思|おも}う。{一|いっ}か{月|げつ}{以上|いじょう}も{勉強|べんきょう}から{離|はな}れると、{学校|がっこう}で{習|なら}ったことを{忘|わす}れてしまう。{毎日|まいにち}{少|すこ}しずつでも{机|つくえ}に{向|む}かう{習慣|しゅうかん}を{保|たも}つことが{大切|たいせつ}だ。ただし、{量|りょう}が{多|おお}すぎると{子|こ}どもが{勉強|べんきょう}を{嫌|きら}いになりかねないので、{内容|ないよう}は{工夫|くふう}するべきだろう。\n\nB\n{夏休|なつやす}みは、{学校|がっこう}ではできない{経験|けいけん}をするための{時間|じかん}だ。{家族|かぞく}と{旅行|りょこう}したり、{自然|しぜん}の{中|なか}で{遊|あそ}んだりすることで、{子|こ}どもは{多|おお}くのことを{学|まな}ぶ。{宿題|しゅくだい}に{追|お}われて、そうした{機会|きかい}が{減|へ}ってしまうのはもったいない。{宿題|しゅくだい}を{出|だ}すなら、{自分|じぶん}でテーマを{決|き}めて{調|しら}べるような、{自由|じゆう}な{課題|かだい}にしてはどうだろうか。",
+   "translation_en": "A: I think summer homework is necessary for children. If they are away from study for more than a month, they forget what they learned at school. It's important to keep the habit of sitting at a desk every day, even for a little while. However, if there's too much, children may come to hate studying, so the content should be thought through. B: Summer holidays are a time for experiences you can't have at school. Children learn a great deal from travelling with their family or playing outdoors. It would be a waste if they had fewer such chances because they're swamped with homework. If homework is set, why not make it a free project where children choose a theme and research it themselves?",
+   "questions": [
+    {"slug": "n2-r-homework-q1", "instruction": "Choose the best answer.",
+     "prompt": "AとBのどちらにも{書|か}かれていることは{何|なに}か。",
+     "evidence": "{内容|ないよう}は{工夫|くふう}するべきだろう。\n{自分|じぶん}でテーマを{決|き}めて{調|しら}べるような、{自由|じゆう}な{課題|かだい}にしてはどうだろうか。",
+     "clue": "A ends with 内容は工夫するべき; B ends with a suggestion for a different kind of task (自由な課題). Both say: if there is homework, think about what it should be.",
+     "strategy": "A/B questions: first sum up each side in one line, then look for the overlap. The shared point is often in a ただし / 〜なら sentence near the end.",
+     "choices": [
+      {"label": "1", "text": "{夏休|なつやす}みの{宿題|しゅくだい}は、なくすべきだ。", "why": "A says homework is necessary, and B suggests a different kind, not none."},
+      {"label": "2", "text": "{宿題|しゅくだい}を{出|だ}すなら、その{内容|ないよう}をよく{考|かんが}えるべきだ。", "correct": true, "why": "A: 内容は工夫するべき; B: 自由な課題にしてはどうか. Correct."},
+      {"label": "3", "text": "{夏休|なつやす}みには、{家族|かぞく}で{旅行|りょこう}をするべきだ。", "why": "Only B mentions travel, and only as an example."},
+      {"label": "4", "text": "{宿題|しゅくだい}の{量|りょう}を、もっと{増|ふ}やすべきだ。", "why": "Neither says this; A even warns about too much homework."}
+     ]},
+    {"slug": "n2-r-homework-q2", "instruction": "Choose the best answer.",
+     "prompt": "{夏休|なつやす}みについて、AとBはどのように{考|かんが}えているか。",
+     "evidence": "{毎日|まいにち}{少|すこ}しずつでも{机|つくえ}に{向|む}かう{習慣|しゅうかん}を{保|たも}つことが{大切|たいせつ}だ。\n{夏休|なつやす}みは、{学校|がっこう}ではできない{経験|けいけん}をするための{時間|じかん}だ。",
+     "clue": "A values keeping a study habit; B sees the holiday as time for experiences outside school. Choice 3 states both correctly.",
+     "strategy": "Check each half of a two-part choice separately: one wrong half makes the whole choice wrong.",
+     "choices": [
+      {"label": "1", "text": "AもBも、{夏休|なつやす}みは{勉強|べんきょう}の{遅|おく}れを{取|と}り{戻|もど}す{時間|じかん}だと{考|かんが}えている。", "why": "B sees it as time for non-school experiences."},
+      {"label": "2", "text": "Aは{家族|かぞく}との{時間|じかん}を{大切|たいせつ}にしたいと{考|かんが}え、Bは{勉強|べんきょう}の{習慣|しゅうかん}を{大切|たいせつ}にしたいと{考|かんが}えている。", "why": "The two views are swapped."},
+      {"label": "3", "text": "Aは{勉強|べんきょう}の{習慣|しゅうかん}を{保|たも}つことを、Bは{学校|がっこう}{以外|いがい}での{経験|けいけん}を{大切|たいせつ}にしている。", "correct": true, "why": "Both halves match the text. Correct."},
+      {"label": "4", "text": "AもBも、{子|こ}どもは{夏休|なつやす}みに{何|なに}もしなくていいと{考|かんが}えている。", "why": "Neither says this."}
+     ]}
+   ]
+  }
+ ]
+}

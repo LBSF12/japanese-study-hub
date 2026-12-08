@@ -3,7 +3,7 @@
 {% block title %}Reading{% endblock %}
 {% block page_label %}Reading{% endblock %}
 {% block content %}
-<div class="page-header"><div><h1>Reading</h1><p>Short passages, easiest first. After you answer, the supporting sentence is highlighted and each choice is explained.</p></div></div>
+<div class="page-header"><div><h1>Reading <span class="level-pill">{{ study_level }}</span></h1><p>Short passages, easiest first. After you answer, the supporting sentence is highlighted and each choice is explained.</p></div></div>
 {% if passages %}
 <div class="section-grid">
   {% for p in passages %}
@@ -18,6 +18,6 @@
     {% endwith %}
   {% endfor %}
 </div>
-<p class="small text-muted mt-3">Only {{ passages|length }} passages so far — enough for a few days. The past-exam passages are scanned images, so they can't be used automatically.</p>
-{% else %}<div class="empty-state"><strong>No passages</strong>Run load_n3_content.</div>{% endif %}
+<p class="small text-muted mt-3">{{ passages|length }} {{ study_level }} passage{{ passages|length|pluralize }}. All are original practice passages, not past-exam passages.</p>
+{% else %}<div class="empty-state"><strong>No passages</strong>No {{ study_level }} passages yet. Run load_n3_content.</div>{% endif %}
 {% endblock %}

@@ -113,9 +113,9 @@ A listening question can't be marked reviewed without a track. Leave the transcr
 | Extraction note | What couldn't be extracted, e.g. “scanned PDF, would need OCR” |
 | Source file / page | Where the question itself is printed; set with *Use as source* on the review screen |
 
-# N3 revision content files (study/content/*.json)
+# Revision content files (study/content/*.json)
 
-Loaded with `manage.py load_n3_content`; re-running updates in place.
+N3 content is in `study/content/`, N2 content in `study/content/n2/` (same file names and formats). Loaded with `manage.py load_n3_content` (both levels; `--level N2` for one); re-running updates in place. Every item takes the level of its folder. Grammar `key`s are unique per level, so the same pattern can exist at N3 and N2. N2 slugs start `n2-` (`n2-g-…`, `n2-r-…`).
 
 **grammar.json** — `points`: `key` (matches the syllabus key, e.g. `に違いない`), `pattern`, `pattern_reading`, `meaning_en`, `formation`, `nuance`, `contrast_note`, `memory_cue`, `order`, `examples` (`ja` with `{漢字|かな}` and one `[[target]]`, `en`), `exercises`.
 
@@ -123,7 +123,9 @@ Loaded with `manage.py load_n3_content`; re-running updates in place.
 
 **vocab.json** — `words` (`word`, `reading`, `meaning_en`, `example_ja`, `example_en`, `kanji_note`, plus `q`/`page` for the source reference) and `exercises` (with `word`).
 
-**wordlist.json** (personal, in `private_data/content/`, not committed) — `words`: `word`, `reading`, `meaning_en`, `sessions` (past-paper sessions the word appears in, e.g. `2019-07`), `parts` (letters: `V` vocabulary, `G` grammar, `R` reading, `L` listening script), `tango` (true if on the personal Tango list), `note`, optional `example_ja` (furigana markup, one `[[target]]`) and `example_en`. An example is set on words this loader created, or on other words only if they have no example yet. Matched to existing words by spelling at any level; words not created by this loader are only tagged. List the most frequent words first: the planner teaches new words in that order.
+**wordlist.json** (personal, in `private_data/content/`, not committed) — `words`: `word`, `reading`, `meaning_en`, `sessions` (past-paper sessions the word appears in, e.g. `2019-07`), `parts` (letters: `V` vocabulary, `G` grammar, `R` reading, `L` listening script), `tango` (true if on the personal Tango list), `note`, optional `example_ja` (furigana markup, one `[[target]]`) and `example_en`. An example is set on words this loader created, or on other words only if they have no example yet. Matched to existing words by spelling, same level first, then any level; words not created by this loader for this level are only tagged. List the most frequent words first: the planner teaches new words in that order.
+
+**wordlist_n2.json** (personal, in `private_data/content/`, not committed) — same fields; `book: true` marks words from the N2 vocabulary book (tag `book-n2`). `sessions` adds `exam-n2` / `exam-n2-3plus` once the N2 papers are read.
 
 **reading.json** — `passages` (`slug`, `title`, `kind`, `difficulty`, `text_ja`, `translation_en`, `questions`).
 

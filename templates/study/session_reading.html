@@ -61,7 +61,7 @@
         <div class="save-words mt-3">
           <h3 class="h6">Save unfamiliar words</h3>
           <form method="get" action="{% url 'vocab:lookup' %}" target="_blank" class="d-flex gap-2" role="search">
-            <input type="hidden" name="level" value="N3"><input type="hidden" name="source" value="Saved while reading: {{ passage.title }}">
+            <input type="hidden" name="level" value="{{ passage.level }}"><input type="hidden" name="source" value="Saved while reading: {{ passage.title }}">
             <label class="visually-hidden" for="save-q">Word</label>
             <input class="form-control form-control-sm" id="save-q" name="q" lang="ja" placeholder="Type or paste a word from the passage" maxlength="40">
             <button class="btn btn-sm btn-outline-primary" type="submit">Look up / save</button>

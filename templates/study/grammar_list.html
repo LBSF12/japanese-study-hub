@@ -3,8 +3,8 @@
 {% block page_label %}Grammar{% endblock %}
 {% block content %}
 <div class="page-header">
-  <div><h1>Grammar</h1>
-    <p>Syllabus from your two N3 lists: {{ coverage.grammar_listed }} points · {{ coverage.grammar_prepared }} prepared · {{ coverage.grammar_practised }} practised · {{ coverage.grammar_not_prepared }} not prepared yet.</p></div>
+  <div><h1>Grammar <span class="level-pill">{{ coverage.level }}</span></h1>
+    <p>{{ coverage.level }} syllabus from your grammar list{% if coverage.level == "N3" %}s{% endif %}: {{ coverage.grammar_listed }} points · {{ coverage.grammar_prepared }} prepared · {{ coverage.grammar_practised }} practised · {{ coverage.grammar_not_prepared }} not prepared yet.</p></div>
 </div>
 <nav class="btn-group mb-3" aria-label="Filter">
   <a class="btn btn-sm btn-outline-secondary {% if show == 'prepared' %}active{% endif %}" href="?show=prepared" {% if show == 'prepared' %}aria-current="true"{% endif %}>Prepared</a>

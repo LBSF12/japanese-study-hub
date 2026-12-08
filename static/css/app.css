@@ -92,6 +92,17 @@ body { background: var(--jsh-bg); color: var(--jsh-text); font-size: 1rem; }
   background: #c2453d; color: #fff; font-family: var(--jsh-font-ja-display); font-size: 1.45rem; font-weight: 700; }
 .brand-text { line-height: 1.1; font-size: .92rem; color: #b9c7cf; }
 .brand-text strong { color: #fff; font-size: 1.05rem; }
+.level-pill { display: inline-block; vertical-align: middle; font-size: .55em; font-weight: 700; letter-spacing: .03em;
+  padding: .2em .55em; border-radius: 999px; background: var(--jsh-accent, #c2453d); color: #fff; }
+[data-bs-theme="dark"] .level-pill { color: #1b1b1b; }
+.level-switch { display: flex; align-items: center; gap: .35rem; margin: 0 .5rem 1rem; padding: .3rem;
+  background: var(--jsh-ink-2); border-radius: 12px; }
+.level-switch-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: #8fa3ae; padding: 0 .4rem; }
+.level-switch button { flex: 1; border: 0; border-radius: 9px; padding: .35rem 0; font-weight: 700; font-size: .95rem;
+  background: transparent; color: #b9c7cf; }
+.level-switch button:hover { background: #24404f; color: #fff; }
+.level-switch button.active { background: #e0675d; color: #fff; }
+.level-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .nav-heading { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #8fa2ad; margin: 1.1rem .75rem .35rem; }
 .nav-list { list-style: none; padding: 0; margin: 0; }
 .nav-list a { display: flex; align-items: center; gap: .7rem; padding: .55rem .75rem; border-radius: 10px;

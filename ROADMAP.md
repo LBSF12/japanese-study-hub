@@ -16,7 +16,22 @@ Done:
 - Example sentences for every word in the library (2026-11-24): all 1,475 exam words (404 seen in 3+ papers, 387 in two, 666 in one; 18 already had one) and the 99 Tango-only words: one original sentence each, with furigana on every kanji and the word underlined, plus an English translation. Checked automatically (target spelling and reading, furigana on all kanji); not reviewed by a teacher.
 - Word grid (2026-11-24): all words on one page as large tiles, details in a panel without leaving the page, Know it / Don't know marks with reset, quiz mode, export by mark; Today skips known words and teaches Don't-know words first.
 
-Next small batches (in order):
+### N2 (started 2026-12-08)
+
+Done:
+- Level switch (N3 / N2) on every page; Today, Grammar, Words & Kanji, Reading, Mistakes and Anki exports follow it. Progress is per item, so nothing is lost when switching.
+- N2 grammar syllabus: 195 points from the N2 sheet of `exams\N2\JLPT Grammar.xlsx`.
+- First N2 grammar batch (original): 16 points — あげく, 末に, ばかりか, どころか, だけあって, かねない, かねる, からには, ことなく, ものの, に限らず, にわたって, に伴って, をめぐって, を問わず, ざるを得ない — each with 3 examples and 2 questions.
+- 4 original N2 reading passages (a notice, two essays, an A/B comparison) with 10 questions.
+- N2 word list from the index of the N2 vocabulary book (`exams\N2\0-0001-03-363200-1.pdf`): about 2,220 words with readings and English meanings, tag `book-n2`; 1,899 new at N2, words already at N3 only tagged.
+
+Next N2 batches (in order):
+1. Read the 31 scanned N2 past papers (2010-07 onwards) to tag words `exam-n2` / `exam-n2-3plus` and teach the most frequent first
+2. 8–10 more N2 grammar points per batch, as confusable pairs (next: に応じて/に応えて, に際して/にあたって, 上で/上は, わけにはいかない/ないわけにはいかない)
+3. Example sentences for the N2 words (most frequent first once exam tags exist)
+4. 2–3 more N2 reading passages per batch, including longer integrated and information-lookup texts
+
+### N3 next small batches (in order):
 1. 6–9 more grammar points per batch, chosen as confusable pairs from the "not prepared" list (next: ことはない/ないことはない, によって senses, ばかり senses, としたら/とすれば, っぽい, ないうちに, くせに)
 2. 2–3 more reading passages per batch (information lookup, opinion with contrast, longer essay)
 3. Kanji notes for the `exam-3plus` words

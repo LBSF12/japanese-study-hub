@@ -3,7 +3,7 @@
 {% block page_label %}Today{% endblock %}
 {% block content %}
 <section class="panel hero today-hero" aria-labelledby="today-title">
-  <h1 id="today-title" class="h3">今日の勉強 — today</h1>
+  <h1 id="today-title" class="h3">今日の勉強 — today <span class="level-pill">{{ plan.level }}</span></h1>
   <p class="mb-3">About {{ plan.estimate }} of your {{ settings.daily_minutes }} minutes: {{ plan.n_due }} due review{{ plan.n_due|pluralize }}, {{ plan.new_grammar }} new grammar point{{ plan.new_grammar|pluralize }}, {{ plan.new_vocab }} new word{{ plan.new_vocab|pluralize }}{% if plan.reading %} and one reading ({{ plan.reading.title }}){% endif %}.</p>
   <div class="d-flex flex-wrap gap-2 align-items-center">
     {% if open_session %}
@@ -18,6 +18,7 @@
       <button class="btn btn-ghost-light" type="submit"><svg class="icon"><use href="#i-timer"/></svg> {{ settings.drill_minutes }}-minute timed drill</button>
     </form>
   </div>
+  {% for o in other_levels %}<p class="small mt-3 mb-0 hero-note">{{ o.due }} {{ o.level }} review{{ o.due|pluralize }} also due — switch to {{ o.level }} in the sidebar to do them.</p>{% endfor %}
 </section>
 
 <div class="stat-grid my-3">
@@ -37,14 +38,14 @@
   <div class="coverage-grid">
     <div>
       <h3 class="h6">Grammar</h3>
-      <p class="mb-1"><strong>{{ c.grammar_listed }}</strong> points listed in your two N3 grammar files ({{ c.source_rows }} rows after merging duplicates).</p>
+      <p class="mb-1"><strong>{{ c.grammar_listed }}</strong> points listed in your {{ c.level }} grammar list{% if c.level == "N3" %}s{% endif %} ({{ c.source_rows }} rows after merging duplicates).</p>
       <p class="mb-1"><strong>{{ c.grammar_prepared }}</strong> prepared with explanations and questions · <strong>{{ c.grammar_practised }}</strong> practised · <strong>{{ c.grammar_not_prepared }}</strong> not prepared yet.</p>
       <div class="progress" role="progressbar" aria-label="Grammar points prepared" aria-valuenow="{{ c.grammar_prepared_listed }}" aria-valuemin="0" aria-valuemax="{{ c.grammar_listed }}"><div class="progress-bar" style="width: {% widthratio c.grammar_prepared_listed c.grammar_listed 100 %}%"></div></div>
     </div>
     <div>
       <h3 class="h6">Words &amp; kanji</h3>
-      <p class="mb-1"><strong>{{ c.words }}</strong> N3 words · <strong>{{ c.words_seen }}</strong> studied.</p>
-      <p class="small text-muted mb-0">No vocabulary or kanji list file was found in the project; the words come from the 2024-12 exam answer explanations, earlier demo entries and anything you import.</p>
+      <p class="mb-1"><strong>{{ c.words }}</strong> {{ c.level }} words · <strong>{{ c.words_seen }}</strong> studied.</p>
+      <p class="small text-muted mb-0">{% if c.level == "N2" %}From the N2 past papers, your N2 vocabulary book index, and anything you import. Words you already have at N3 stay in N3.{% else %}From the N3 past papers, your Tango list, and anything you import.{% endif %}</p>
     </div>
     <div>
       <h3 class="h6">Reading &amp; questions</h3>

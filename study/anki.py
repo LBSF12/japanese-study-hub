@@ -10,8 +10,10 @@ import re
 
 from django.utils import timezone
 
+from core.levels import current_level
 from vocab.export import anki_tag, clean_field
 
+from . import planner
 from .models import Card, Exercise, GrammarPoint
 from .templatetags.jtext import RUBY_RE, TARGET_RE, plain_text
 
@@ -32,19 +34,21 @@ def _tsv(columns, rows, notetype=None):
     return "\n".join(lines) + "\n"
 
 
-def _tags(*names):
-    return " ".join(dict.fromkeys(anki_tag(n) for n in ("japanese-study-hub", "N3") + names if n))
+def _tags(level, *names):
+    return " ".join(dict.fromkeys(anki_tag(n) for n in ("japanese-study-hub", level) + names if n))
 
 
-def grammar_recall_tsv():
+def grammar_recall_tsv(level=None):
+    """Grammar points of one level (default: the level being studied)."""
+    level = level or current_level()
     rows = []
-    for p in GrammarPoint.objects.prefetch_related("examples").order_by("order", "pattern"):
+    for p in GrammarPoint.objects.filter(level=level).prefetch_related("examples").order_by("order", "pattern"):
         if not p.is_prepared:
             continue
         ex = p.examples.first()
         rows.append([f"jsh-grammar-{p.pk}", p.pattern, p.pattern_reading, p.meaning_en, p.formation, p.nuance,
                      _furigana_text(ex.ja) if ex else "", ex.en if ex else "",
-                     p.contrast_note, "Explanation: original (Japanese Study Hub)", _tags("grammar")])
+                     p.contrast_note, "Explanation: original (Japanese Study Hub)", _tags(level, "grammar")])
     return _tsv(["GUID", "Pattern", "Reading", "Meaning", "Formation", "Nuance", "Example", "ExampleEn",
                  "Contrast", "Source", "Tags"], rows)
 
@@ -65,17 +69,18 @@ def _cloze_from_example(ex):
     return _cloze_safe(sentence).replace(_cloze_safe(target), "{{c1::" + _cloze_safe(target) + "}}", 1)
 
 
-def grammar_cloze_tsv():
+def grammar_cloze_tsv(level=None):
+    level = level or current_level()
     rows = []
-    for p in GrammarPoint.objects.prefetch_related("examples").order_by("order", "pattern"):
+    for p in GrammarPoint.objects.filter(level=level).prefetch_related("examples").order_by("order", "pattern"):
         if not p.is_prepared:
             continue
         for ex in p.examples.all():
             text = _cloze_from_example(ex)
             if text:
                 extra = f"{ex.en}\n{p.pattern} — {p.meaning_en}\n{_furigana_text(ex.ja)}"
-                rows.append([f"jsh-cloze-ex-{ex.pk}", text, extra, _tags("grammar", "cloze")])
-    for ex in Exercise.objects.filter(kind="gap", status="verified").select_related("grammar_point"):
+                rows.append([f"jsh-cloze-ex-{ex.pk}", text, extra, _tags(level, "grammar", "cloze")])
+    for ex in Exercise.objects.filter(kind="gap", status="verified", level=level).select_related("grammar_point"):
         correct = ex.correct_choice()
         prompt = plain_text(ex.prompt)
         if not correct or prompt.count(GAP) != 1:
@@ -83,7 +88,7 @@ def grammar_cloze_tsv():
         text = _cloze_safe(prompt).replace(GAP, "{{c1::" + _cloze_safe(plain_text(correct.text)) + "}}")
         extra = f"{ex.clue}\n{ex.hint}"
         rows.append([f"jsh-cloze-gap-{ex.pk}", text, extra,
-                     _tags("grammar", "cloze", ex.grammar_point.pattern if ex.grammar_point else "")])
+                     _tags(level, "grammar", "cloze", ex.grammar_point.pattern if ex.grammar_point else "")])
     return _tsv(["GUID", "Text", "Back Extra", "Tags"], rows, notetype="Cloze")
 
 
@@ -104,18 +109,20 @@ def _card_front_back(card):
     return front, back, ex.source_ref or ex.get_provenance_display()
 
 
-def mistakes_tsv():
+def mistakes_tsv(level=None):
+    level = level or current_level()
     rows = []
-    for card in (Card.objects.filter(mistake_open=True).select_related("vocabulary", "grammar_point", "exercise")
+    for card in (planner.seen_cards(level).filter(mistake_open=True).select_related("vocabulary", "grammar_point", "exercise")
                  .order_by("-last_lapse_at")):
         fb = _card_front_back(card)
         if fb:
-            rows.append([f"jsh-card-{card.pk}", fb[0], fb[1], fb[2], _tags("mistake", card.topic)])
+            rows.append([f"jsh-card-{card.pk}", fb[0], fb[1], fb[2], _tags(level, "mistake", card.topic)])
     return _tsv(["GUID", "Front", "Back", "Source", "Tags"], rows)
 
 
-def filename(kind):
-    return f"jsh-{kind}-{timezone.localdate():%Y%m%d}.tsv"
+def filename(kind, level=None):
+    level = (level or current_level()).lower()
+    return f"jsh-{level}-{kind}-{timezone.localdate():%Y%m%d}.tsv"
 
 
 def safe_tag(text):

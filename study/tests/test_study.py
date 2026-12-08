@@ -241,7 +241,7 @@ class PlannerTests(SeedMixin, TestCase):
         settings.backlog_limit = 4
         settings.save()
         past = timezone.now() - timedelta(days=1)
-        for ex in Exercise.objects.exclude(kind="reading")[:6]:
+        for ex in Exercise.objects.filter(level="N3").exclude(kind="reading")[:6]:
             card = srs.get_card("exercise", ex)
             srs.record(card, "good", correct=True, now=past - timedelta(days=3))
             Card.objects.filter(pk=card.pk).update(due_at=past)
@@ -379,3 +379,109 @@ class SyllabusTests(TestCase):
         self.assertEqual(syllabus.normalise("～さえ～ば"), "さえ〜ば")
         self.assertEqual(syllabus.normalise("によると /によれば"), "によると/によれば")
         self.assertEqual(syllabus.normalise("最中（に）"), "最中に")
+
+
+class LevelTests(SeedMixin, TestCase):
+    """N3 and N2 live side by side; the level switch decides what every page shows."""
+
+    def switch(self, level, nxt="/"):
+        return self.client.post(reverse("core:set_level"), {"level": level, "next": nxt})
+
+    def test_n2_content_loads_valid(self):
+        self.assertGreaterEqual(GrammarPoint.objects.filter(level="N2").count(), 16)
+        self.assertGreaterEqual(ReadingPassage.objects.filter(level="N2").count(), 4)
+        n2 = Exercise.objects.filter(level="N2")
+        self.assertGreater(n2.count(), 30)
+        self.assertEqual(n2.filter(status="draft").count(), 0)
+        # Exercises take the level of their grammar point or passage.
+        for ex in n2.select_related("grammar_point", "passage"):
+            parent = ex.grammar_point or ex.passage
+            self.assertEqual(parent.level, "N2", ex.slug)
+        prepared = [p for p in GrammarPoint.objects.filter(level="N2").prefetch_related("examples") if p.is_prepared]
+        self.assertGreaterEqual(len(prepared), 16)
+
+    def test_same_grammar_key_allowed_once_per_level(self):
+        from django.db import IntegrityError, transaction
+        key = GrammarPoint.objects.filter(level="N3").values_list("key", flat=True).first()
+        GrammarPoint.objects.create(level="N2", key=key, pattern=key)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            GrammarPoint.objects.create(level="N2", key=key, pattern=key)
+
+    def test_switch_is_post_only_validated_and_safe(self):
+        from core.levels import current_level
+        self.assertEqual(self.client.get(reverse("core:set_level")).status_code, 405)
+        self.assertEqual(current_level(), "N3")
+        r = self.switch("N2", "/grammar/")
+        self.assertRedirects(r, "/grammar/", fetch_redirect_response=False)
+        self.assertEqual(current_level(), "N2")
+        self.switch("N1")  # not a study level: ignored
+        self.assertEqual(current_level(), "N2")
+        r = self.switch("N3", "https://example.com/")
+        self.assertEqual(r["Location"], "/")
+        point = GrammarPoint.objects.filter(level="N3").first()
+        r = self.switch("N2", point.get_absolute_url())  # a detail page of the other level → its list
+        self.assertEqual(r["Location"], "/grammar/")
+
+    def test_pages_show_only_the_current_level(self):
+        n3_point = GrammarPoint.objects.get(level="N3", key="たとたん")
+        n2_point = GrammarPoint.objects.get(level="N2", key="あげく")
+        n2_passage = ReadingPassage.objects.filter(level="N2").first()
+        page = self.client.get(reverse("study:grammar")).content.decode()
+        self.assertIn(n3_point.get_absolute_url(), page)
+        self.assertNotIn(n2_point.get_absolute_url(), page)
+        self.switch("N2")
+        page = self.client.get(reverse("study:grammar")).content.decode()
+        self.assertIn(n2_point.get_absolute_url(), page)
+        self.assertNotIn(n3_point.get_absolute_url(), page)
+        self.assertContains(self.client.get(reverse("study:reading")), n2_passage.title)
+        self.assertContains(self.client.get(n2_point.get_absolute_url()), "Learning aid")
+        for name in ("study:today", "study:mistakes", "study:export", "vocab:list"):
+            r = self.client.get(reverse(name))
+            self.assertEqual(r.status_code, 200, name)
+            self.assertContains(r, "N2 revision")
+
+    def test_plan_and_reviews_follow_the_level(self):
+        self.switch("N2")
+        plan = planner.plan_today(dry=True)
+        self.assertEqual(plan["level"], "N2")
+        session = planner.start_today()
+        for item in session.queue:
+            if item["t"] == "learn_grammar":
+                self.assertEqual(GrammarPoint.objects.get(pk=item["id"]).level, "N2")
+            if item["t"] == "reading":
+                self.assertEqual(ReadingPassage.objects.get(pk=item["id"]).level, "N2")
+        # An N3 review that is due stays out of the N2 plan but is counted on Today.
+        past = timezone.now() - timedelta(days=1)
+        card = srs.get_card("exercise", Exercise.objects.filter(level="N3").exclude(kind="reading").first())
+        srs.record(card, "good", correct=True, now=past - timedelta(days=3))
+        Card.objects.filter(pk=card.pk).update(due_at=past)
+        self.assertEqual(planner.plan_today(dry=True)["n_due"], 0)
+        self.assertEqual(planner.due_cards(timezone.now(), "N3").count(), 1)
+        self.assertContains(self.client.get(reverse("study:today")), "N3")
+
+    def test_anki_exports_are_per_level(self):
+        self.switch("N2")
+        recall = anki.grammar_recall_tsv("N2")
+        self.assertIn("あげく", recall)
+        self.assertNotIn("たとたん", recall)
+        self.assertIn("N2", recall.split("\n")[-2].split("\t")[-1])
+        cloze = anki.grammar_cloze_tsv("N2")
+        self.assertGreater(len([l for l in cloze.split("\n") if l.startswith("jsh-")]), 16)
+        r = self.client.get(reverse("study:export_download", args=["grammar"]))
+        self.assertIn("jsh-n2-grammar-", r["Content-Disposition"])
+        self.assertIn("あげく", r.content.decode("utf-8"))
+
+    def test_word_list_keeps_other_level_words_and_tags_them(self):
+        n3 = Vocabulary.objects.create(level="N3", word="観察", reading="かんさつ", meaning_en="observation")
+        data = {"words": [{"word": "観察", "reading": "かんさつ", "book": True},
+                          {"word": "掲示", "reading": "けいじ", "meaning_en": "notice; posting", "book": True}]}
+        report = {"words_created": 0, "words_updated": 0}
+        for _ in range(2):
+            loader.load_wordlist(data, report, "N2")
+        n3.refresh_from_db()
+        self.assertEqual((n3.level, n3.meaning_en), ("N3", "observation"))
+        self.assertTrue(n3.tags.filter(name="book-n2").exists())
+        new = Vocabulary.objects.get(word="掲示")
+        self.assertEqual(new.level, "N2")
+        self.assertTrue(new.tags.filter(name="book-n2").exists())
+        self.assertEqual(Vocabulary.objects.filter(word="掲示").count(), 1)

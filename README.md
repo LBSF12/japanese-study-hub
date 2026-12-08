@@ -1,6 +1,8 @@
-# Japanese Study Hub — N3 revision
+# Japanese Study Hub — N3 and N2 revision
 
-A small local app for the last month before JLPT N3: grammar, vocabulary and kanji in context, and short reading passages, with one shared spaced-review queue. Django + SQLite, server-rendered pages, runs offline on your PC.
+A small local app for JLPT N3 and N2 revision: grammar, vocabulary and kanji in context, and short reading passages, with one shared spaced-review queue. Django + SQLite, server-rendered pages, runs offline on your PC.
+
+Pick your level with the **N3 / N2** switch at the top of every page. Everything — Today, Grammar, Words & Kanji, Reading, Mistakes and the Anki export — then shows that level only. Progress is kept per item, so switching back and forth loses nothing; Today mentions reviews that are due at the other level.
 
 Open it, press **Start today**, and work through a mix of due reviews, a few new grammar points and words, one reading passage, and earlier mistakes.
 
@@ -31,7 +33,7 @@ python -m venv .venv
 | Page | What it does |
 | --- | --- |
 | **Today** | One *Start today* button. Builds a session within your daily budget (default 45 min): due reviews first (open mistakes at the front), one reading passage, then up to 3 new grammar points and 10 new words. New items shrink when many reviews are due. Also an 8-minute timed drill and an honest coverage summary. |
-| **Grammar** | The syllabus from your two N3 lists, with counts of listed / prepared / practised / not-prepared points. Prepared points have meaning, formation, nuance, examples with furigana and translations, a contrast with a similar pattern, and a labelled memory aid. |
+| **Grammar** | The syllabus for the chosen level (N3: your two N3 lists; N2: the N2 sheet of `JLPT Grammar.xlsx`), with counts of listed / prepared / practised / not-prepared points. Prepared points have meaning, formation, nuance, examples with furigana and translations, a contrast with a similar pattern, and a labelled memory aid. |
 | **Words & Kanji** | Every matching word on one page as a large tile (Japanese only). Tap a tile to open its reading, meaning and an example in a panel on the same page, so you never lose your place. Mark each word **Know it** or **Don't know** (keys K / J, arrows to move); *To learn* hides the words you know. **Quiz me** hides the answer until you press Space. *Reset marks* clears the marks of the words in the current list. *Spaced review* runs due word cards and word questions. |
 | **Reading** | Short passages. You answer first; afterwards the supporting sentence is highlighted, the reasoning and a strategy are explained, and each wrong choice says why it fails. You can save unfamiliar words. |
 | **Mistakes** | Everything you got wrong, plus accuracy by topic and question type (unaided, with a hint, and timed shown separately). |
@@ -55,22 +57,24 @@ python -m venv .venv
 | Your progress (review cards, answer history, sessions, settings) and all content | `private_data\db.sqlite3` | No |
 | Small text caches (exam answer-key text, parsed grammar lists) | `private_data\cache\` | No |
 | Backups | `private_data\backups\` | No |
-| Original practice content (grammar explanations, questions, passages, word meanings) | `study\content\*.json` | Yes |
+| Original practice content (grammar explanations, questions, passages, word meanings) | `study\content\*.json` (N3) and `study\content\n2\*.json` (N2) | Yes |
 | Your exam + Tango word list (about 1,575 words with meanings) | `private_data\content\wordlist.json` | No |
+| Your N2 vocabulary-book word list (about 2,220 words with meanings) | `private_data\content\wordlist_n2.json` | No |
 | Your exam PDFs, MP3s and grammar lists | `exams\` (read only, never changed) | No |
 
 ## Adding content
 
 - **Words**: *More → Import words* takes a UTF-8 CSV/TSV (`level, word, reading, meaning_en, example_ja, example_en, tags`), shows a preview and duplicates, and never touches your progress. See `docs/content-format.md`.
-- **Grammar, questions, passages**: add them in *Edit content (admin)*, or add entries to `study\content\grammar.json`, `vocab.json` or `reading.json`, then run:
+- **Grammar, questions, passages**: add them in *Edit content (admin)*, or add entries to `study\content\grammar.json`, `vocab.json` or `reading.json` (N2: the same files in `study\content\n2\`), then run:
 
   ```powershell
   .\.venv\Scripts\python manage.py load_n3_content
   ```
 
-  The loader validates every question (exactly one correct choice, a reason for every choice, a （　） or ★ where needed, no furigana on a reading-test target, reading evidence found verbatim in the passage). Anything that fails is saved as a hidden draft and listed. Re-running updates entries in place, never duplicates them, and never changes progress.
+  It loads both levels; add `--level N2` (or `N3`) for one. The loader validates every question (exactly one correct choice, a reason for every choice, a （　） or ★ where needed, no furigana on a reading-test target, reading evidence found verbatim in the passage). Anything that fails is saved as a hidden draft and listed. Re-running updates entries in place, never duplicates them, and never changes progress.
 - **Exam + Tango word list**: `load_n3_content` also reads `private_data\content\wordlist.json` (kept out of Git). It adds each word once — a word already in your library, at any level, is only tagged — and never changes words you added or edited yourself. Tags: `exam-n3` (seen in the N3 past papers), `exam-3plus` (seen in 3 or more papers), `tango` (from your Tango list). *Today* teaches these first, most frequent first. To export one group to Anki, pick the tag on *Export to Anki → words*.
-- **Grammar lists**: `import_grammar_lists` re-reads `exams\N3\JLPT Grammar.xlsx` and `passjapanesetest.com_N3_Grammar.pdf`. Safe to re-run.
+- **N2 word list**: `load_n3_content` also reads `private_data\content\wordlist_n2.json` (kept out of Git), built from the index of the N2 vocabulary book in `exams\N2\` (about 2,220 words; English meanings written for the app). Tag `book-n2`. Words already in your library at N3 (about 320) stay at N3 and are only tagged, so the N2 *Words & Kanji* page shows the about 1,900 words that are new at N2.
+- **Grammar lists**: `import_grammar_lists` re-reads `exams\N3\JLPT Grammar.xlsx` and `passjapanesetest.com_N3_Grammar.pdf` for N3, and the N2 sheet of `exams\N2\JLPT Grammar.xlsx` for N2 (195 points). Add `--level N2` for one level. Safe to re-run.
 
 ## Words on your phone (offline)
 
@@ -84,7 +88,7 @@ The file contains your private word list: don't upload it anywhere public.
 
 ## Anki export
 
-*More → Export to Anki* offers four UTF-8 TSV files: **words & kanji**, **grammar recall**, **grammar cloze**, and **mistakes only**.
+*More → Export to Anki* offers four UTF-8 TSV files for the level you are studying (file names start `jsh-n3-` or `jsh-n2-`; cards are tagged `N3` or `N2`): **words & kanji**, **grammar recall**, **grammar cloze**, and **mistakes only**.
 
 1. In Anki: *File → Import* and choose a file.
 2. Basic files (words, grammar, mistakes): note type *Basic* (or your own). Map the first content column (Word / Pattern / Front) to *Front* and the rest to *Back* or to your own fields. The last column is *Tags*.
@@ -111,4 +115,4 @@ That writes `private_data\backups\db-YYYYMMDD-HHMMSS.sqlite3`. Copy it somewhere
 
 ## Not in this sprint
 
-Listening practice (your MP3s are untouched), PDF/OCR import, past-exam questions (the papers are scanned images), handwriting and stroke order. Old tables from earlier versions (practice attempts, listening references, the 2024-12 drafts) are kept in the database but no longer have screens. See `ROADMAP.md`.
+Listening practice (your MP3s are untouched), PDF/OCR import, past-exam questions (the papers are scanned images), exam-frequency tags for N2 words (`exam-n2`; needs a read of the 31 scanned N2 papers), handwriting and stroke order. Old tables from earlier versions (practice attempts, listening references, the 2024-12 drafts) are kept in the database but no longer have screens. See `ROADMAP.md`.

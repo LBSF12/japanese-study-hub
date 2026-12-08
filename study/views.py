@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from core.levels import STUDY_LEVEL_CODES, current_level
 from vocab.models import Vocabulary
 
 from . import planner, srs
@@ -34,24 +35,26 @@ RESOURCES = [
 
 # --- Today ------------------------------------------------------------------------------
 
-def coverage():
-    points = GrammarPoint.objects.annotate(n_sources=Count("source_entries")).prefetch_related("examples")
+def coverage(level=None):
+    level = level or current_level()
+    points = GrammarPoint.objects.filter(level=level).annotate(n_sources=Count("source_entries")).prefetch_related("examples")
     listed = [p for p in points if p.n_sources]
     prepared = [p for p in points if p.is_prepared]
-    practised = set(ReviewEvent.objects.filter(Q(card__grammar_point__isnull=False) |
-                                               Q(card__exercise__grammar_point__isnull=False))
+    practised = set(ReviewEvent.objects.filter(Q(card__grammar_point__level=level) |
+                                               Q(card__exercise__grammar_point__level=level))
                     .values_list("card__grammar_point_id", "card__exercise__grammar_point_id"))
     practised_ids = {x for pair in practised for x in pair if x}
-    words = Vocabulary.objects.filter(level="N3")
+    words = Vocabulary.objects.filter(level=level)
     return {
+        "level": level,
         "grammar_listed": len(listed), "grammar_prepared": len(prepared),
         "grammar_prepared_listed": sum(1 for p in prepared if p.n_sources),
         "grammar_practised": len(practised_ids), "grammar_not_prepared": len([p for p in listed if not p.is_prepared]),
-        "source_rows": GrammarSourceEntry.objects.count(),
+        "source_rows": GrammarSourceEntry.objects.filter(points__level=level).distinct().count(),
         "words": words.count(), "words_seen": words.filter(cards__last_reviewed_at__isnull=False).distinct().count(),
-        "passages": ReadingPassage.objects.count(),
-        "exercises": Exercise.objects.filter(status="verified").count(),
-        "drafts": Exercise.objects.filter(status="draft").count(),
+        "passages": ReadingPassage.objects.filter(level=level).count(),
+        "exercises": Exercise.objects.filter(status="verified", level=level).count(),
+        "drafts": Exercise.objects.filter(status="draft", level=level).count(),
     }
 
 
@@ -63,10 +66,13 @@ def today(request):
     if open_session and open_session.position >= len(open_session.queue):
         open_session = None
     events_today = ReviewEvent.objects.filter(at__date=timezone.localdate())
+    level = plan["level"]
+    others = [{"level": lv, "due": planner.due_cards(now, lv).count()} for lv in STUDY_LEVEL_CODES if lv != level]
     return render(request, "study/today.html", {
-        "plan": plan, "settings": settings, "open_session": open_session, "coverage": coverage(),
+        "plan": plan, "settings": settings, "open_session": open_session, "coverage": coverage(level),
         "done_today": events_today.count(),
-        "mistakes": planner.seen_cards().filter(mistake_open=True).count(),
+        "mistakes": planner.seen_cards(level).filter(mistake_open=True).count(),
+        "other_levels": [o for o in others if o["due"]],
     })
 
 
@@ -282,7 +288,7 @@ def _summary(request, session):
 
 def grammar_list(request):
     show = request.GET.get("show", "prepared")
-    points = (GrammarPoint.objects.annotate(n_sources=Count("source_entries", distinct=True),
+    points = (GrammarPoint.objects.filter(level=current_level()).annotate(n_sources=Count("source_entries", distinct=True),
                                             n_ex=Count("exercises", filter=Q(exercises__status="verified"), distinct=True))
               .prefetch_related("examples", "cards", "source_entries").order_by("order", "pattern"))
     rows = []
@@ -325,7 +331,7 @@ def words_practice(request):
 
 
 def reading_list(request):
-    passages = ReadingPassage.objects.annotate(n=Count("exercises", filter=Q(exercises__status="verified"))).order_by("difficulty", "order", "slug")
+    passages = ReadingPassage.objects.filter(level=current_level()).annotate(n=Count("exercises", filter=Q(exercises__status="verified"))).order_by("difficulty", "order", "slug")
     done = defaultdict(lambda: [0, 0])
     for e in ReviewEvent.objects.filter(card__exercise__kind="reading", correct__isnull=False):
         pid = e.card.exercise.passage_id
@@ -340,15 +346,16 @@ def reading_practice(request, pk):
 
 
 def mistakes(request):
-    cards = (planner.seen_cards().filter(mistake_open=True)
+    level = current_level()
+    cards = (planner.seen_cards(level).filter(mistake_open=True)
              .select_related("grammar_point", "vocabulary", "exercise__passage").order_by("-last_lapse_at"))
-    stats = (ReviewEvent.objects.filter(correct__isnull=False).values("topic", "qtype", "hinted", "timed")
+    stats = (ReviewEvent.objects.filter(planner.level_q(level, "card__"), correct__isnull=False).values("topic", "qtype", "hinted", "timed")
              .annotate(n=Count("pk"), right=Count("pk", filter=Q(correct=True))).order_by("topic", "qtype", "hinted"))
     kinds = dict(Exercise.KIND_CHOICES)
     for s in stats:
         s["label"] = kinds.get(s["qtype"], s["qtype"])
         s["pct"] = round(100 * s["right"] / s["n"]) if s["n"] else None
-    return render(request, "study/mistakes.html", {"cards": cards, "stats": stats})
+    return render(request, "study/mistakes.html", {"cards": cards, "stats": stats, "level": level})
 
 
 @require_POST
@@ -400,11 +407,13 @@ def raise_404(request):
 def export_page(request):
     from . import anki
 
+    level = current_level()
     counts = {
-        "grammar": sum(1 for p in GrammarPoint.objects.prefetch_related("examples") if p.is_prepared),
-        "cloze": anki.grammar_cloze_tsv().count("\n") - 6,
-        "mistakes": Card.objects.filter(mistake_open=True).count(),
-        "words": Vocabulary.objects.count(),
+        "grammar": sum(1 for p in GrammarPoint.objects.filter(level=level).prefetch_related("examples")
+                       if p.is_prepared),
+        "cloze": anki.grammar_cloze_tsv(level).count("\n") - 6,
+        "mistakes": planner.seen_cards(level).filter(mistake_open=True).count(),
+        "words": Vocabulary.objects.filter(level=level).count(),
     }
     return render(request, "study/export.html", {"counts": counts})
 
@@ -417,6 +426,7 @@ def export_download(request, kind):
     builders = {"grammar": anki.grammar_recall_tsv, "cloze": anki.grammar_cloze_tsv, "mistakes": anki.mistakes_tsv}
     if kind not in builders:
         raise Http404
-    response = HttpResponse(builders[kind](), content_type="text/tab-separated-values; charset=utf-8")
-    response["Content-Disposition"] = f'attachment; filename="{anki.filename(kind)}"'
+    level = current_level()
+    response = HttpResponse(builders[kind](level), content_type="text/tab-separated-values; charset=utf-8")
+    response["Content-Disposition"] = f'attachment; filename="{anki.filename(kind, level)}"'
     return response

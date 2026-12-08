@@ -1,4 +1,4 @@
-"""N3 revision: syllabus, prepared content, exercises, and one shared review queue.
+"""JLPT revision (N3, N2): syllabus, prepared content, exercises, and one shared review queue.
 
 Content (replaceable by `load_n3_content` / `import_grammar_lists`):
     GrammarPoint, GrammarExample, GrammarSourceEntry, ReadingPassage, Exercise, ExerciseChoice
@@ -18,6 +18,7 @@ PROVENANCE_CHOICES = [
     ("draft", "Unverified extracted draft"),
 ]
 STABLE_DAYS = 3
+STUDY_LEVELS = [("N3", "N3"), ("N2", "N2")]  # levels with prepared content; switch in the sidebar
 STABLE_INTERVAL = 14
 
 
@@ -45,7 +46,8 @@ class StudySettings(models.Model):
 
 
 class GrammarPoint(models.Model):
-    key = models.CharField(max_length=80, unique=True, help_text="Canonical pattern key used to merge list entries.")
+    level = models.CharField(max_length=2, choices=STUDY_LEVELS, default="N3", db_index=True)
+    key = models.CharField(max_length=80, help_text="Canonical pattern key used to merge list entries (unique per level).")
     pattern = models.CharField(max_length=80)
     pattern_reading = models.CharField(max_length=80, blank=True, help_text="Kana, only if the pattern has kanji.")
     meaning_en = models.CharField(max_length=200, blank=True)
@@ -60,6 +62,7 @@ class GrammarPoint(models.Model):
 
     class Meta:
         ordering = ["order", "pattern"]
+        constraints = [models.UniqueConstraint(fields=["level", "key"], name="unique_grammar_key_per_level")]
 
     def __str__(self):
         return self.pattern
@@ -105,6 +108,7 @@ class GrammarSourceEntry(models.Model):
 class ReadingPassage(models.Model):
     KIND_CHOICES = [("notice", "Notice / information"), ("essay", "Short essay"), ("email", "Email / letter"),
                     ("dialogue", "Conversation")]
+    level = models.CharField(max_length=2, choices=STUDY_LEVELS, default="N3", db_index=True)
     slug = models.SlugField(max_length=80, unique=True)
     title = models.CharField(max_length=200)
     kind = models.CharField(max_length=20, choices=KIND_CHOICES, default="essay")
@@ -132,6 +136,7 @@ class Exercise(models.Model):
     ]
     STATUS_CHOICES = [("draft", "Draft (hidden)"), ("verified", "Verified")]
 
+    level = models.CharField(max_length=2, choices=STUDY_LEVELS, default="N3", db_index=True)
     slug = models.SlugField(max_length=80, unique=True)
     kind = models.CharField(max_length=20, choices=KIND_CHOICES)
     grammar_point = models.ForeignKey(GrammarPoint, null=True, blank=True, on_delete=models.SET_NULL,

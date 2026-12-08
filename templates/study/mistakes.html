@@ -4,7 +4,7 @@
 {% block page_label %}Mistakes{% endblock %}
 {% block content %}
 <div class="page-header">
-  <div><h1>Mistakes</h1><p>Items you got wrong. Each one closes after you get it right on a <em>later day</em>, not just a few minutes later.</p></div>
+  <div><h1>Mistakes <span class="level-pill">{{ level }}</span></h1><p>Items you got wrong. Each one closes after you get it right on a <em>later day</em>, not just a few minutes later.</p></div>
   {% if cards %}<form method="post" action="{% url 'study:mistakes_practice' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">Retry mistakes ({{ cards|length }})</button></form>{% endif %}
 </div>
 {% if cards %}

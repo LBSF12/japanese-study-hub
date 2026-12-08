@@ -1,8 +1,9 @@
-"""Build the N3 grammar syllabus from the two supplied lists.
+"""Build the grammar syllabus (N3, N2) from the supplied lists.
 
 Sources (read only; private; never copied into Git):
   exams/N3/JLPT Grammar.xlsx                       sheet "N3" (credits jlptsensei.com)
-  exams/N3/passjapanesetest.com_N3_Grammar.pdf      5 pages with a text layer
+  exams/N3/passjapanesetest.com_N3_Grammar.pdf      5 pages with a text layer (N3 only)
+  exams/N2/JLPT Grammar.xlsx                       sheet "N2" (same workbook)
 
 Every row becomes a GrammarSourceEntry with its exact location. Rows are merged
 into one GrammarPoint only when their normalised key is identical, or when an
@@ -102,18 +103,18 @@ def normalise(raw):
     return s.strip("〜")
 
 
-def source_dir():
-    return Path(settings.JSH_SOURCE_DIR) / "exams" / "N3"
+def source_dir(level="N3"):
+    return Path(settings.JSH_SOURCE_DIR) / "exams" / level
 
 
-def read_xlsx(path):
-    """Rows of the N3 sheet: [(row_number, pattern, meaning)] using only the standard library."""
+def read_xlsx(path, sheet="N3"):
+    """Rows of one level's sheet: [(row_number, pattern, meaning)] using only the standard library."""
     with zipfile.ZipFile(path) as z:
         shared = ["".join(t.text or "" for t in si.iter("{%s}t" % NS["m"]))
                   for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS)]
         workbook = ET.fromstring(z.read("xl/workbook.xml"))
         names = [s.get("name") for s in workbook.find("m:sheets", NS)]
-        sheet_no = names.index("N3") + 1
+        sheet_no = names.index(sheet) + 1
         root = ET.fromstring(z.read(f"xl/worksheets/sheet{sheet_no}.xml"))
     rows = []
     for r in root.find("m:sheetData", NS):
@@ -134,34 +135,38 @@ def read_pdf_pages(path):
     return {i + 1: re.sub(r"\s+", "", p.extract_text() or "") for i, p in enumerate(PdfReader(str(path)).pages)}
 
 
-def _point(key, pattern):
-    point, _ = GrammarPoint.objects.get_or_create(key=key, defaults={"pattern": pattern})
+def _point(key, pattern, level="N3"):
+    point, _ = GrammarPoint.objects.get_or_create(level=level, key=key, defaults={"pattern": pattern})
     return point
 
 
 @transaction.atomic
-def import_lists(base=None):
-    """Create/refresh source entries and listed grammar points. Never touches review progress."""
-    base = Path(base) if base else source_dir()
-    report = {"xlsx_rows": 0, "pdf_rows": 0, "pdf_unverified": [], "missing_files": [], "points_before": 0}
-    report["points_before"] = GrammarPoint.objects.count()
+def import_lists(base=None, level="N3"):
+    """Create/refresh source entries and listed grammar points of one level. Never touches review progress."""
+    base = Path(base) if base else source_dir(level)
+    aliases = ALIASES if level == "N3" else {}
+    report = {"xlsx_rows": 0, "pdf_rows": 0, "pdf_unverified": [], "missing_files": [], "points_before": 0,
+              "level": level}
+    report["points_before"] = GrammarPoint.objects.filter(level=level).count()
     cache = {"xlsx": [], "pdf": []}
 
     xlsx = base / XLSX_NAME
     if xlsx.is_file():
-        for row, pattern, meaning in read_xlsx(xlsx):
-            keys = ALIASES.get(normalise(pattern), [normalise(pattern)])
+        for row, pattern, meaning in read_xlsx(xlsx, level):
+            keys = aliases.get(normalise(pattern), [normalise(pattern)])
             entry, _ = GrammarSourceEntry.objects.update_or_create(
-                source="jlptsensei_xlsx", location=f"{XLSX_NAME} › N3 › row {row}",
+                source="jlptsensei_xlsx", location=f"{XLSX_NAME} › {level} › row {row}",
                 defaults={"raw_pattern": pattern, "raw_meaning": meaning})
-            entry.points.set([_point(k, pattern if len(keys) == 1 else k) for k in keys])
+            entry.points.set([_point(k, pattern if len(keys) == 1 else k, level) for k in keys])
             report["xlsx_rows"] += 1
             cache["xlsx"].append({"row": row, "pattern": pattern, "meaning": meaning, "keys": keys})
     else:
         report["missing_files"].append(str(xlsx))
 
     pdf = base / PDF_NAME
-    if pdf.is_file():
+    if level != "N3":
+        pass
+    elif pdf.is_file():
         pages = read_pdf_pages(pdf)
         for page, label, key, needle in PDF_ENTRIES:
             if re.sub(r"\s+", "", needle) not in pages.get(page, ""):
@@ -176,9 +181,10 @@ def import_lists(base=None):
     else:
         report["missing_files"].append(str(pdf))
 
-    report["points_after"] = GrammarPoint.objects.count()
-    report["listed_points"] = GrammarPoint.objects.filter(source_entries__isnull=False).distinct().count()
-    out = Path(settings.DATA_DIR) / "cache" / "grammar_syllabus.json"
+    report["points_after"] = GrammarPoint.objects.filter(level=level).count()
+    report["listed_points"] = GrammarPoint.objects.filter(level=level, source_entries__isnull=False).distinct().count()
+    out = Path(settings.DATA_DIR) / "cache" / ("grammar_syllabus.json" if level == "N3" else
+                                               f"grammar_syllabus_{level.lower()}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"note": "Derived from supplied lists; private; not in Git.", **cache},
                               ensure_ascii=False, indent=1), encoding="utf-8")

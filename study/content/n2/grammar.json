@@ -1,0 +1,598 @@
+{
+ "note": "Original N2 practice content written for Japanese Study Hub (explanations, examples, questions). Patterns are taken from the N2 sheet of the supplied JLPT Grammar.xlsx; nothing here is copied from it or from past papers.",
+ "points": [
+  {
+   "key": "あげく", "pattern": "〜あげく（に）", "pattern_reading": "", "order": 10,
+   "meaning_en": "after (a long, tiring process), in the end (usually a bad or disappointing result)",
+   "formation": "Verb た-form + あげく（に）\nNoun + の + あげく（に）",
+   "nuance": "Something went on for a long time (hesitating, arguing, trying) and the outcome was disappointing, unwanted or a nuisance. The speaker often sounds fed up. Not used for good results.",
+   "contrast_key": "末に",
+   "contrast_note": "〜末に also means 'after a long process' but is neutral and works for good results (努力の末に合格した). 〜あげく points to a bad or annoying result.",
+   "memory_cue": "'After all that... ugh!' — あげく comes with a sigh.",
+   "examples": [
+    {"ja": "{何時間|なんじかん}も{迷|まよ}った[[あげく]]、{何|なに}も{買|か}わずに{帰|かえ}ってきた。", "en": "After hesitating for hours, I ended up coming home without buying anything."},
+    {"ja": "{兄|あに}は{仕事|しごと}を{何度|なんど}も{変|か}えた[[あげく]]、{結局|けっきょく}{実家|じっか}に{戻|もど}ってきた。", "en": "After changing jobs again and again, my brother finally moved back home."},
+    {"ja": "{長|なが}い{話|はな}し{合|あ}いの[[あげく]]、{計画|けいかく}は{中止|ちゅうし}になった。", "en": "After long discussions, the plan was cancelled in the end."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-ageku-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "さんざん{待|ま}たされた（　）、{会議|かいぎ}は{来週|らいしゅう}に{延期|えんき}された。",
+     "hint": "After being kept waiting for ages, the meeting was postponed to next week.",
+     "clue": "A long, tiring process (さんざん待たされた) followed by an annoying result (延期された): the typical shape of あげく.",
+     "choices": [
+      {"label": "1", "text": "あげく", "correct": true, "why": "Long wait → disappointing outcome. Correct."},
+      {"label": "2", "text": "ついでに", "why": "ついでに means 'while you're at it'; the postponement wasn't done on the side."},
+      {"label": "3", "text": "とたん", "why": "〜たとたん is 'the instant that'; さんざん (for ages) is about a long time, not an instant."},
+      {"label": "4", "text": "うちに", "why": "うちに needs an ongoing state (〜ているうちに); 待たされた is a finished event."}
+     ]},
+    {"slug": "n2-g-ageku-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{彼|かれ}は ＿＿ ＿＿ ★ ＿＿ {会社|かいしゃ}を{辞|や}めてしまった。",
+     "full_sentence": "彼は 何度も 上司と けんかした あげく 会社を辞めてしまった。",
+     "hint": "After fighting with his boss again and again, he ended up quitting the company.",
+     "clue": "あげく follows a た-form verb, so けんかした comes just before it; 何度も and 上司と describe the fighting. ★ (third piece) is けんかした.",
+     "choices": [
+      {"label": "1", "text": "上司と", "why": "First or second piece: who he fought with."},
+      {"label": "2", "text": "あげく", "why": "Fourth piece: links the long story to the result 会社を辞めた."},
+      {"label": "3", "text": "けんかした", "correct": true, "why": "Third piece: the た-form verb that あげく needs. Correct."},
+      {"label": "4", "text": "何度も", "why": "First or second piece: how often he fought."}
+     ]}
+   ]
+  },
+  {
+   "key": "末に", "pattern": "〜末（に）", "pattern_reading": "すえ（に）", "order": 20,
+   "meaning_en": "after (a long process of ~), finally",
+   "formation": "Verb た-form + 末（に）\nNoun + の + 末（に）",
+   "nuance": "Stresses that a result came only after a lot of effort, thought or struggle. Neutral: the result can be good or bad. Written, slightly formal.",
+   "contrast_key": "あげく",
+   "contrast_note": "〜あげく is for an unwanted, annoying outcome. 〜末に is neutral and fits success stories (研究の末に、新しい薬ができた).",
+   "memory_cue": "末 = 'the end (of a long road)'. You only get there after walking all of it.",
+   "examples": [
+    {"ja": "{長|なが}い{間|あいだ}{悩|なや}んだ[[{末|すえ}に]]、{会社|かいしゃ}を{辞|や}めることにした。", "en": "After agonizing over it for a long time, I decided to quit my job."},
+    {"ja": "{話|はな}し{合|あ}いの[[{末|すえ}]]、{二人|ふたり}は{別|わか}れることになった。", "en": "After much discussion, the two of them decided to split up."},
+    {"ja": "{延長戦|えんちょうせん}の[[{末|すえ}]]、{日本|にほん}チームが{勝|か}った。", "en": "After extra time, the Japanese team won."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-sueni-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{何度|なんど}も{実験|じっけん}を{繰|く}り{返|かえ}した（　）、ついに{新|あたら}しい{薬|くすり}が{完成|かんせい}した。",
+     "hint": "After repeating the experiment many times, the new medicine was finally completed.",
+     "clue": "Long effort (何度も繰り返した) leading to a good result (ついに完成した). 末に is neutral and fits a happy ending.",
+     "alt_context_note": "あげく also means 'after a long time', but only with a bad or unwanted result, so it clashes with ついに完成した.",
+     "choices": [
+      {"label": "1", "text": "末に", "correct": true, "why": "Long process → result, and the result here is good. Correct."},
+      {"label": "2", "text": "あげく", "why": "あげく needs a disappointing result; completing the medicine is a success."},
+      {"label": "3", "text": "とたん", "why": "とたん is 'the moment that'; 何度も繰り返した describes a long process."},
+      {"label": "4", "text": "次第", "why": "Vます-stem + 次第 means 'as soon as'; it doesn't attach to the た-form."}
+     ]},
+    {"slug": "n2-g-sueni-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{色々|いろいろ}な{店|みせ}を ＿＿ ＿＿ ★ ＿＿ {決|き}めた。",
+     "full_sentence": "色々な店を 見て 回った 末に この服に 決めた。",
+     "hint": "After looking around lots of shops, I decided on this dress.",
+     "clue": "見て回る is one verb ('to look around'); its た-form 回った comes before 末に, and the decision この服に決めた follows. ★ (third) is 末に.",
+     "choices": [
+      {"label": "1", "text": "回った", "why": "Second piece: 見て回った = looked around."},
+      {"label": "2", "text": "この服に", "why": "Fourth piece: the object of 決めた."},
+      {"label": "3", "text": "見て", "why": "First piece: starts 見て回る."},
+      {"label": "4", "text": "末に", "correct": true, "why": "Third piece: follows the た-form 回った. Correct."}
+     ]}
+   ]
+  },
+  {
+   "key": "ばかりか", "pattern": "〜ばかりか", "pattern_reading": "", "order": 30,
+   "meaning_en": "not only ~ but also (even) ~",
+   "formation": "Plain form + ばかりか (な-adj: な / である; noun: as is)\nOften followed by 〜も / 〜まで / 〜さえ",
+   "nuance": "Adds a second, usually stronger or more surprising point in the same direction (good + good, bad + bad). Written or careful speech.",
+   "contrast_key": "どころか",
+   "contrast_note": "〜ばかりか adds something in the same direction (expensive and even rude). 〜どころか rejects the first idea and says the opposite is true (not cheap — in fact very expensive).",
+   "memory_cue": "ばかり 'only' + か: 'Only that? No — there's more!'",
+   "examples": [
+    {"ja": "{彼女|かのじょ}は{英語|えいご}[[ばかりか]]、フランス{語|ご}も{話|はな}せる。", "en": "She can speak not only English but French as well."},
+    {"ja": "この{薬|くすり}は{効|き}かない[[ばかりか]]、{副作用|ふくさよう}まである。", "en": "Not only does this medicine not work, it even has side effects."},
+    {"ja": "{雨|あめ}が{降|ふ}ってきた[[ばかりか]]、{風|かぜ}も{強|つよ}くなってきた。", "en": "Not only has it started raining, the wind has picked up too."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-bakarika-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{彼|かれ}は{約束|やくそく}に{遅|おく}れた（　）、{一言|ひとこと}も{謝|あやま}らなかった。",
+     "hint": "Not only was he late for our appointment, he didn't apologize at all.",
+     "clue": "Two bad points in the same direction, the second worse than the first (late → didn't even apologize). That is ばかりか.",
+     "choices": [
+      {"label": "1", "text": "ばかりか", "correct": true, "why": "Adds a second, worse point in the same direction. Correct."},
+      {"label": "2", "text": "ばかりに", "why": "ばかりに means 'just because (with a bad result)'; being late didn't cause him not to apologize."},
+      {"label": "3", "text": "どころか", "why": "どころか says the first idea is wrong; but he really was late."},
+      {"label": "4", "text": "だけに", "why": "だけに means 'precisely because ~, all the more'; there's no cause-and-effect here."}
+     ]},
+    {"slug": "n2-g-bakarika-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "この{店|みせ}は ＿＿ ＿＿ ★ ＿＿ {態度|たいど}も{悪|わる}い。",
+     "full_sentence": "この店は 料理が まずい ばかりか 店員の 態度も悪い。",
+     "hint": "Not only is the food bad at this restaurant, the staff are rude too.",
+     "clue": "料理がまずい is the first point, ばかりか links it to the second point 店員の態度も悪い. ★ (third) is ばかりか.",
+     "choices": [
+      {"label": "1", "text": "店員の", "why": "Fourth piece: modifies 態度."},
+      {"label": "2", "text": "料理が", "why": "First piece: subject of まずい."},
+      {"label": "3", "text": "ばかりか", "correct": true, "why": "Third piece: links the two bad points. Correct."},
+      {"label": "4", "text": "まずい", "why": "Second piece: the first bad point."}
+     ]}
+   ]
+  },
+  {
+   "key": "どころか", "pattern": "〜どころか", "pattern_reading": "", "order": 40,
+   "meaning_en": "far from ~; on the contrary; not even ~ (let alone)",
+   "formation": "Plain form + どころか (な-adj: な or as is; noun: as is)",
+   "nuance": "Two uses: (1) rejects what you might expect and says the opposite happened (better → worse); (2) 'A どころか B も〜ない' = not even B, let alone A.",
+   "contrast_key": "ばかりか",
+   "contrast_note": "〜ばかりか adds a stronger point in the same direction. 〜どころか denies the first idea: よくなるどころか悪くなった = it didn't get better at all; it got worse.",
+   "memory_cue": "どころ = 'the place for'. 'This is no place for A — it's the opposite!'",
+   "examples": [
+    {"ja": "{薬|くすり}を{飲|の}んだが、よくなる[[どころか]]、ますます{悪|わる}くなった。", "en": "I took the medicine, but far from getting better, I got worse."},
+    {"ja": "{貯金|ちょきん}[[どころか]]、{今月|こんげつ}の{生活費|せいかつひ}も{足|た}りない。", "en": "Savings? I don't even have enough to live on this month."},
+    {"ja": "{彼|かれ}は{漢字|かんじ}[[どころか]]、ひらがなもまだ{書|か}けない。", "en": "He can't even write hiragana yet, let alone kanji."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-dokoroka-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{週末|しゅうまつ}はゆっくり{休|やす}める（　）、{朝|あさ}から{晩|ばん}まで{働|はたら}かされた。",
+     "hint": "Far from being able to rest at the weekend, I was made to work from morning till night.",
+     "clue": "The expectation (resting) is denied and the opposite happened (working all day): どころか.",
+     "choices": [
+      {"label": "1", "text": "どころか", "correct": true, "why": "Rejects the expectation and gives the opposite. Correct."},
+      {"label": "2", "text": "ばかりか", "why": "ばかりか adds a point in the same direction; resting and working all day are opposites."},
+      {"label": "3", "text": "だけに", "why": "'Precisely because I could rest' makes no sense with being made to work."},
+      {"label": "4", "text": "うえに", "why": "うえに means 'on top of'; it would say I rested AND worked all day, a contradiction."}
+     ]},
+    {"slug": "n2-g-dokoroka-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{雨|あめ}は ＿＿ ＿＿ ★ ＿＿ なってきた。",
+     "full_sentence": "雨は 止む どころか ますます 激しく なってきた。",
+     "hint": "Far from stopping, the rain has become even heavier.",
+     "clue": "止むどころか = far from stopping; ますます modifies 激しくなる. ★ (third) is ますます.",
+     "choices": [
+      {"label": "1", "text": "激しく", "why": "Fourth piece: joins なってきた."},
+      {"label": "2", "text": "ますます", "correct": true, "why": "Third piece: 'more and more', before 激しく. Correct."},
+      {"label": "3", "text": "止む", "why": "First piece: the expected event that どころか denies."},
+      {"label": "4", "text": "どころか", "why": "Second piece: follows 止む."}
+     ]}
+   ]
+  },
+  {
+   "key": "だけあって", "pattern": "〜だけあって", "pattern_reading": "", "order": 50,
+   "meaning_en": "as you'd expect from ~; living up to (its name, reputation, cost)",
+   "formation": "Plain form + だけあって (な-adj: な; noun: as is)\nOften with さすが",
+   "nuance": "Praise: the result is just what the background (job, price, experience) would lead you to expect. Usually positive.",
+   "contrast_key": "にしては",
+   "contrast_note": "〜にしては is for a result that does NOT match expectations (for a professional, his work is sloppy). 〜だけあって is for a result that matches them.",
+   "memory_cue": "'Only (だけ) as much as it has (ある)' → it lives up to it.",
+   "examples": [
+    {"ja": "さすがプロの{料理人|りょうりにん}[[だけあって]]、{何|なに}を{作|つく}ってもおいしい。", "en": "As you'd expect from a professional chef, everything he makes is delicious."},
+    {"ja": "{十年|じゅうねん}もアメリカに{住|す}んでいた[[だけあって]]、{英語|えいご}が{上手|じょうず}だ。", "en": "She lived in the US for ten years, so naturally her English is good."},
+    {"ja": "この{旅館|りょかん}は{高|たか}い[[だけあって]]、サービスが{素晴|すば}らしい。", "en": "This inn is expensive, but the service lives up to it."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-dakeatte-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{有名|ゆうめい}な{観光地|かんこうち}（　）、{平日|へいじつ}でも{人|ひと}が{多|おお}い。",
+     "hint": "As you'd expect of a famous tourist spot, it's crowded even on weekdays.",
+     "clue": "Famous → crowded is exactly what you'd expect, so だけあって fits.",
+     "choices": [
+      {"label": "1", "text": "だけあって", "correct": true, "why": "The result matches the expectation (famous → crowded). Correct."},
+      {"label": "2", "text": "にしては", "why": "にしては needs a surprise ('crowded for a famous place' makes no sense)."},
+      {"label": "3", "text": "わりに", "why": "わりに also signals a mismatch with expectations."},
+      {"label": "4", "text": "くせに", "why": "くせに criticises a person ('even though he...'); it doesn't fit a place."}
+     ]},
+    {"slug": "n2-g-dakeatte-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "さすが ＿＿ ＿＿ ★ ＿＿、{説明|せつめい}がわかりやすい。",
+     "full_sentence": "さすが 長年 先生を している だけあって、説明がわかりやすい。",
+     "hint": "As you'd expect from someone who has been a teacher for many years, her explanations are easy to follow.",
+     "clue": "長年 modifies 先生をしている, and だけあって follows the plain form している. ★ (third) is している.",
+     "choices": [
+      {"label": "1", "text": "先生を", "why": "Second piece: object of している."},
+      {"label": "2", "text": "だけあって", "why": "Fourth piece: comes right before the result."},
+      {"label": "3", "text": "長年", "why": "First piece: 'for many years'."},
+      {"label": "4", "text": "している", "correct": true, "why": "Third piece: the plain form だけあって attaches to. Correct."}
+     ]}
+   ]
+  },
+  {
+   "key": "かねない", "pattern": "〜かねない", "pattern_reading": "", "order": 60,
+   "meaning_en": "might well (do something bad); there's a risk that",
+   "formation": "Verb ます-stem + かねない",
+   "nuance": "Warns that a bad result is quite possible. Only for negative outcomes. Looks negative but means 'could happen'.",
+   "contrast_key": "かねる",
+   "contrast_note": "〜かねる (without ない) means 'can't / find it hard to' (politely declining). 〜かねない means 'could well happen'. The ない flips it.",
+   "memory_cue": "かねない = 'cannot not happen' → it just might happen.",
+   "examples": [
+    {"ja": "そんなに{働|はたら}いたら、{体|からだ}を{壊|こわ}し[[かねない]]。", "en": "If you work that hard, you could ruin your health."},
+    {"ja": "{小|ちい}さなミスが、{大|おお}きな{事故|じこ}につながり[[かねない]]。", "en": "A small mistake could lead to a major accident."},
+    {"ja": "{彼|かれ}なら、{大事|だいじ}な{約束|やくそく}も{忘|わす}れ[[かねない]]。", "en": "Knowing him, he might well forget even an important appointment."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-kanenai-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "スマホを{見|み}ながら{歩|ある}くと、{事故|じこ}に{遭|あ}い（　）。",
+     "hint": "If you walk while looking at your phone, you could have an accident.",
+     "clue": "A warning about a possible bad result attached to a ます-stem (遭い): かねない.",
+     "choices": [
+      {"label": "1", "text": "かねない", "correct": true, "why": "A bad result could well happen. Correct."},
+      {"label": "2", "text": "かねる", "why": "かねる means 'can't bring oneself to'; 'can't have an accident' is the opposite of a warning."},
+      {"label": "3", "text": "ようがない", "why": "'There's no way to have an accident' contradicts the warning."},
+      {"label": "4", "text": "っこない", "why": "っこない means 'there's no chance of'; again the opposite of a warning."}
+     ]},
+    {"slug": "n2-g-kanenai-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{無理|むり}な{計画|けいかく}は ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "無理な計画は 会社に 大きな損害を 与え かねない。",
+     "hint": "An unreasonable plan could cause the company serious losses.",
+     "clue": "会社に (to whom) and 大きな損害を (what) come before the verb; かねない follows the ます-stem 与え. ★ (third) is 与え.",
+     "choices": [
+      {"label": "1", "text": "かねない", "why": "Fourth piece: ends the sentence."},
+      {"label": "2", "text": "大きな損害を", "why": "Second piece: object of 与える."},
+      {"label": "3", "text": "与え", "correct": true, "why": "Third piece: the ます-stem かねない needs. Correct."},
+      {"label": "4", "text": "会社に", "why": "First piece: who suffers the loss."}
+     ]}
+   ]
+  },
+  {
+   "key": "かねる", "pattern": "〜かねる", "pattern_reading": "", "order": 70,
+   "meaning_en": "cannot (do); find it hard to (polite refusal)",
+   "formation": "Verb ます-stem + かねる / かねます",
+   "nuance": "A polite, indirect 'no', common in business and shop language (お答えしかねます). Also 見るに見かねて = unable to just watch.",
+   "contrast_key": "かねない",
+   "contrast_note": "〜かねない means 'could well (happen)'. 〜かねる means 'can't'. Don't let the ない fool you.",
+   "memory_cue": "Shop staff say わかりかねます instead of わかりません — it's the polite 'no'.",
+   "examples": [
+    {"ja": "{申|もう}し{訳|わけ}ございませんが、そのご{質問|しつもん}にはお{答|こた}えし[[かねます]]。", "en": "I'm very sorry, but I'm unable to answer that question."},
+    {"ja": "{彼|かれ}の{意見|いけん}には{賛成|さんせい}し[[かねる]]。", "en": "I can't agree with his opinion."},
+    {"ja": "{困|こま}っている{様子|ようす}を{見|み}るに{見|み}[[かねて]]、{手|て}を{貸|か}した。", "en": "I couldn't bear to just watch her struggle, so I helped."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-kaneru-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{個人|こじん}{情報|じょうほう}ですので、お{教|おし}えし（　）。",
+     "hint": "It's personal information, so I'm afraid I can't tell you.",
+     "clue": "A polite refusal in business language: お教えしかねます.",
+     "choices": [
+      {"label": "1", "text": "かねます", "correct": true, "why": "Polite 'I cannot'. Correct."},
+      {"label": "2", "text": "かねません", "why": "かねません would mean 'I might well tell you', the opposite."},
+      {"label": "3", "text": "がちです", "why": "がち means 'tend to'; 'I tend to tell you' doesn't fit a refusal."},
+      {"label": "4", "text": "っぽいです", "why": "っぽい means '-ish, seems'; it doesn't follow a polite verb stem like this."}
+     ]},
+    {"slug": "n2-g-kaneru-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{大変|たいへん}{申|もう}し{訳|わけ}ございませんが、＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "大変申し訳ございませんが、電話では ご予約を お受けし かねます。",
+     "hint": "We're very sorry, but we can't take reservations by phone.",
+     "clue": "かねます follows the humble stem お受けし; 電話では and ご予約を come before the verb. ★ (third) is お受けし.",
+     "choices": [
+      {"label": "1", "text": "ご予約を", "why": "Second piece: what can't be accepted."},
+      {"label": "2", "text": "お受けし", "correct": true, "why": "Third piece: humble ます-stem before かねます. Correct."},
+      {"label": "3", "text": "かねます", "why": "Fourth piece: ends the sentence."},
+      {"label": "4", "text": "電話では", "why": "First piece: by what means."}
+     ]}
+   ]
+  },
+  {
+   "key": "からには", "pattern": "〜からには", "pattern_reading": "", "order": 80,
+   "meaning_en": "now that ~; since ~ (I'm determined to / should)",
+   "formation": "Plain form + からには (noun / な-adj: である)",
+   "nuance": "Since a situation is now a fact, the speaker draws a strong conclusion: determination (〜つもりだ, 〜たい), obligation (〜べきだ, 〜なければならない) or a command.",
+   "contrast_key": "からといって",
+   "contrast_note": "〜からといって means 'just because ~ (doesn't mean)'. 〜からには means 'now that ~, (I must / I will)'.",
+   "memory_cue": "'From (から) here on, there's no going back.'",
+   "examples": [
+    {"ja": "{引|ひ}き{受|う}けた[[からには]]、{最後|さいご}まで{責任|せきにん}を{持|も}ちます。", "en": "Now that I've taken it on, I'll see it through to the end."},
+    {"ja": "{試合|しあい}に{出|で}る[[からには]]、{優勝|ゆうしょう}を{目指|めざ}したい。", "en": "Since I'm entering the tournament, I want to aim for the title."},
+    {"ja": "{日本|にほん}に{住|す}んでいる[[からには]]、{日本|にほん}のルールを{守|まも}るべきだ。", "en": "As long as you live in Japan, you should follow Japanese rules."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-karaniha-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{約束|やくそく}した（　）、{必|かなら}ず{守|まも}ります。",
+     "hint": "Now that I've promised, I'll definitely keep my word.",
+     "clue": "A fact (I promised) leads to a firm resolution (必ず守ります): からには.",
+     "choices": [
+      {"label": "1", "text": "からには", "correct": true, "why": "Now that it's a fact → strong determination. Correct."},
+      {"label": "2", "text": "からといって", "why": "からといって leads to 'that doesn't mean ~', not to a resolution."},
+      {"label": "3", "text": "ものの", "why": "ものの means 'although'; 'although I promised, I'll keep it' is contradictory."},
+      {"label": "4", "text": "くせに", "why": "くせに criticises ('even though you promised'); it can't lead to 必ず守ります."}
+     ]},
+    {"slug": "n2-g-karaniha-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{留学|りゅうがく}する ＿＿ ＿＿ ★ ＿＿ {帰|かえ}りたくない。",
+     "full_sentence": "留学する からには 何かを 身につける まで 帰りたくない。",
+     "hint": "Since I'm going to study abroad, I don't want to come home until I've learned something.",
+     "clue": "からには follows 留学する; then 何かを身につける (learn something) + まで (until). ★ (third) is 身につける.",
+     "choices": [
+      {"label": "1", "text": "まで", "why": "Fourth piece: 'until', before 帰りたくない."},
+      {"label": "2", "text": "からには", "why": "First piece: follows 留学する."},
+      {"label": "3", "text": "身につける", "correct": true, "why": "Third piece: verb for 何かを. Correct."},
+      {"label": "4", "text": "何かを", "why": "Second piece: object of 身につける."}
+     ]}
+   ]
+  },
+  {
+   "key": "ことなく", "pattern": "〜ことなく", "pattern_reading": "", "order": 90,
+   "meaning_en": "without (doing)",
+   "formation": "Verb dictionary form + ことなく",
+   "nuance": "Written equivalent of 〜ないで / 〜ずに, often for something that would normally happen but didn't (休むことなく = without (even) resting). Sounds formal and emphatic.",
+   "contrast_key": "ずに済む",
+   "contrast_note": "〜ずに済む means 'manage to get away without having to'. 〜ことなく simply means 'without', often stressing persistence.",
+   "memory_cue": "こと (the act) + なく (absent): the act never happened.",
+   "examples": [
+    {"ja": "{彼|かれ}は{一日|いちにち}も{休|やす}む[[ことなく]]、{働|はたら}き{続|つづ}けた。", "en": "He kept working without taking a single day off."},
+    {"ja": "{諦|あきら}める[[ことなく]]{挑戦|ちょうせん}し{続|つづ}ければ、きっと{成功|せいこう}する。", "en": "If you keep trying without giving up, you'll surely succeed."},
+    {"ja": "{雨|あめ}は{夜|よる}まで{止|や}む[[ことなく]]{降|ふ}り{続|つづ}いた。", "en": "The rain kept falling without stopping until night."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-kotonaku-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{彼女|かのじょ}は{誰|だれ}にも{相談|そうだん}する（　）、{一人|ひとり}で{決|き}めてしまった。",
+     "hint": "She decided on her own without consulting anyone.",
+     "clue": "Dictionary form 相談する + 'without': ことなく.",
+     "choices": [
+      {"label": "1", "text": "ことなく", "correct": true, "why": "'Without consulting anyone'. Correct."},
+      {"label": "2", "text": "ことだから", "why": "ことだから follows a noun + の ('knowing her'); it doesn't follow a verb like this."},
+      {"label": "3", "text": "ことに", "why": "ことに follows emotion words (残念なことに); not 相談する."},
+      {"label": "4", "text": "ことか", "why": "〜ことか is an exclamation ('how much ~!'); it can't link two clauses."}
+     ]},
+    {"slug": "n2-g-kotonaku-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{彼|かれ}は ＿＿ ＿＿ ★ ＿＿ {努力|どりょく}を{続|つづ}けた。",
+     "full_sentence": "彼は 失敗を 恐れる ことなく 毎日 努力を続けた。",
+     "hint": "He kept making an effort every day without fearing failure.",
+     "clue": "失敗を恐れる is the verb phrase; ことなく follows its dictionary form; 毎日 modifies 努力を続けた. ★ (third) is ことなく.",
+     "choices": [
+      {"label": "1", "text": "毎日", "why": "Fourth piece: 'every day', before 努力を続けた."},
+      {"label": "2", "text": "ことなく", "correct": true, "why": "Third piece: follows the dictionary form 恐れる. Correct."},
+      {"label": "3", "text": "失敗を", "why": "First piece: object of 恐れる."},
+      {"label": "4", "text": "恐れる", "why": "Second piece: dictionary form before ことなく."}
+     ]}
+   ]
+  },
+  {
+   "key": "ものの", "pattern": "〜ものの", "pattern_reading": "", "order": 100,
+   "meaning_en": "although ~, (but)",
+   "formation": "Plain form + ものの (な-adj: な / である; noun: である)\nFixed: とはいうものの = that said",
+   "nuance": "Admits the first fact, then says the expected result didn't follow. Often the second half is a little disappointing (bought it, but haven't used it). Written or careful speech.",
+   "contrast_key": "ものだから",
+   "contrast_note": "〜ものだから gives a reason or excuse ('because'). 〜ものの is a contrast ('although').",
+   "memory_cue": "'I did the thing (もの)... but (の) nothing came of it.'",
+   "examples": [
+    {"ja": "{免許|めんきょ}は{取|と}った[[ものの]]、まだ{一度|いちど}も{運転|うんてん}していない。", "en": "Although I got my licence, I haven't driven even once."},
+    {"ja": "{頭|あたま}ではわかっている[[ものの]]、なかなかやめられない。", "en": "I know it in my head, but I just can't stop."},
+    {"ja": "{冬|ふゆ}とはいう[[ものの]]、{今日|きょう}はとても{暖|あたた}かい。", "en": "It may be winter, but today is very warm."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-monono-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "ギターを{買|か}った（　）、{忙|いそが}しくてほとんど{弾|ひ}いていない。",
+     "hint": "Although I bought a guitar, I've been too busy to play it much.",
+     "clue": "Fact (bought a guitar) + unexpected result (hardly played): 'although' = ものの.",
+     "choices": [
+      {"label": "1", "text": "ものの", "correct": true, "why": "'Although I bought it'. Correct."},
+      {"label": "2", "text": "ものだから", "why": "ものだから gives a reason; buying a guitar is not why I haven't played."},
+      {"label": "3", "text": "ものなら", "why": "ものなら is a hypothetical ('if I could...'); 買った is a past fact."},
+      {"label": "4", "text": "ものか", "why": "ものか is a strong denial at the end of a sentence ('as if I would!')."}
+     ]},
+    {"slug": "n2-g-monono-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{会議|かいぎ}の{資料|しりょう}は ＿＿ ＿＿ ★ ＿＿ まだ{確認|かくにん}していない。",
+     "full_sentence": "会議の資料は 一応 作った ものの 数字は まだ確認していない。",
+     "hint": "I've more or less made the meeting documents, but I haven't checked the figures yet.",
+     "clue": "一応 modifies 作った; ものの follows the plain form 作った; 数字は is the topic of the second half. ★ (third) is ものの.",
+     "choices": [
+      {"label": "1", "text": "数字は", "why": "Fourth piece: topic of まだ確認していない."},
+      {"label": "2", "text": "一応", "why": "First piece: 'for the time being, roughly'."},
+      {"label": "3", "text": "ものの", "correct": true, "why": "Third piece: follows 作った. Correct."},
+      {"label": "4", "text": "作った", "why": "Second piece: plain past before ものの."}
+     ]}
+   ]
+  },
+  {
+   "key": "に限らず", "pattern": "〜に限らず", "pattern_reading": "にかぎらず", "order": 110,
+   "meaning_en": "not only ~ (but also others); not limited to ~",
+   "formation": "Noun + に限らず",
+   "nuance": "Says something applies more widely than the noun mentioned. Often followed by も, どんな〜も, or 誰でも.",
+   "contrast_key": "に限って",
+   "contrast_note": "〜に限って means 'only ~ (of all times/people)' and often complains (急いでいる時に限って電車が遅れる). 〜に限らず means 'not only ~'.",
+   "memory_cue": "限る = limit; らず = not. 'Not limited to ~'.",
+   "examples": [
+    {"ja": "この{番組|ばんぐみ}は{子|こ}ども[[に{限|かぎ}らず]]、{大人|おとな}にも{人気|にんき}がある。", "en": "This programme is popular not only with children but also with adults."},
+    {"ja": "{週末|しゅうまつ}[[に{限|かぎ}らず]]、この{公園|こうえん}はいつも{混|こ}んでいる。", "en": "This park is always crowded, not just at weekends."},
+    {"ja": "{日本|にほん}[[に{限|かぎ}らず]]、{多|おお}くの{国|くに}で{高齢化|こうれいか}が{進|すす}んでいる。", "en": "Not only in Japan but in many countries, populations are ageing."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-nikagirazu-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "この{店|みせ}は{若者|わかもの}（　）、{幅広|はばひろ}い{世代|せだい}に{利用|りよう}されている。",
+     "hint": "This shop is used by people of all ages, not just young people.",
+     "clue": "幅広い世代 shows the statement goes beyond 若者: 'not only' = に限らず.",
+     "choices": [
+      {"label": "1", "text": "に限らず", "correct": true, "why": "'Not only young people'. Correct."},
+      {"label": "2", "text": "に限って", "why": "に限って singles out one case ('young people of all people'), the opposite of 幅広い世代."},
+      {"label": "3", "text": "に限り", "why": "に限り means 'only (limited to)', which contradicts 幅広い世代."},
+      {"label": "4", "text": "に限る", "why": "に限る ends a sentence ('~ is best'); it can't link to the next clause."}
+     ]},
+    {"slug": "n2-g-nikagirazu-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "＿＿ ＿＿ ★ ＿＿ {健康|けんこう}にいい。",
+     "full_sentence": "サッカーに 限らず どんな スポーツも 健康にいい。",
+     "hint": "Not just football — any sport is good for your health.",
+     "clue": "サッカーに限らず is one unit; どんな modifies スポーツも. ★ (third) is どんな.",
+     "choices": [
+      {"label": "1", "text": "スポーツも", "why": "Fourth piece: subject of 健康にいい."},
+      {"label": "2", "text": "限らず", "why": "Second piece: follows サッカーに."},
+      {"label": "3", "text": "どんな", "correct": true, "why": "Third piece: modifies スポーツも. Correct."},
+      {"label": "4", "text": "サッカーに", "why": "First piece: the example being widened."}
+     ]}
+   ]
+  },
+  {
+   "key": "にわたって", "pattern": "〜にわたって", "pattern_reading": "", "order": 120,
+   "meaning_en": "over (a period / an area); throughout",
+   "formation": "Noun (time, place, range) + にわたって / にわたり\nNoun + にわたる + noun",
+   "nuance": "Emphasises how long or how widely something extends: 三日間にわたって, 全国にわたって. Formal; common in news.",
+   "contrast_key": "を通じて",
+   "contrast_note": "〜を通じて also means 'throughout', but 〜にわたって stresses the large extent (long time, wide area) and often comes with a number.",
+   "memory_cue": "わたる = to cross over: the event stretches across the whole span.",
+   "examples": [
+    {"ja": "{会議|かいぎ}は{三日間|みっかかん}[[にわたって]]{行|おこな}われた。", "en": "The conference was held over three days."},
+    {"ja": "{台風|たいふう}の{影響|えいきょう}で、{広|ひろ}い{範囲|はんい}[[にわたって]]{停電|ていでん}が{起|お}きた。", "en": "Because of the typhoon, there were power cuts over a wide area."},
+    {"ja": "{十年|じゅうねん}[[にわたる]]{研究|けんきゅう}の{結果|けっか}が{発表|はっぴょう}された。", "en": "The results of ten years of research were announced."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-niwatatte-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{道路|どうろ}{工事|こうじ}は{半年|はんとし}（　）{続|つづ}く{予定|よてい}だ。",
+     "hint": "The roadworks are scheduled to continue for six months.",
+     "clue": "A length of time (半年) + 続く: 'over six months' = にわたって.",
+     "choices": [
+      {"label": "1", "text": "にわたって", "correct": true, "why": "Extends over a period. Correct."},
+      {"label": "2", "text": "にとって", "why": "にとって means 'for (someone)'; 半年 is not a person or viewpoint."},
+      {"label": "3", "text": "に対して", "why": "に対して means 'towards / against'; it doesn't express duration."},
+      {"label": "4", "text": "について", "why": "について means 'about'; the work isn't 'about six months'."}
+     ]},
+    {"slug": "n2-g-niwatatte-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "この{道路|どうろ}は ＿＿ ＿＿ ★ ＿＿ {通行止|つうこうど}めになる。",
+     "full_sentence": "この道路は 来月から 二週間 にわたって 夜間 通行止めになる。",
+     "hint": "This road will be closed at night for two weeks from next month.",
+     "clue": "来月から (from when), 二週間にわたって (for how long), 夜間 (at what time). ★ (third) is にわたって.",
+     "choices": [
+      {"label": "1", "text": "夜間", "why": "Fourth piece: at night, right before 通行止め."},
+      {"label": "2", "text": "来月から", "why": "First piece: the starting point."},
+      {"label": "3", "text": "にわたって", "correct": true, "why": "Third piece: follows 二週間. Correct."},
+      {"label": "4", "text": "二週間", "why": "Second piece: the length that にわたって needs."}
+     ]}
+   ]
+  },
+  {
+   "key": "に伴って", "pattern": "〜に伴って", "pattern_reading": "にともなって", "order": 130,
+   "meaning_en": "along with ~; as ~ (changes), ~ also changes",
+   "formation": "Noun + に伴って / に伴い\nVerb dictionary form + の / こと + に伴って",
+   "nuance": "One change brings another with it. Typical of news and formal notices (移転に伴い、電話番号が変わります).",
+   "contrast_key": "につれて",
+   "contrast_note": "〜につれて is about gradual, proportional change (年を取るにつれて). 〜に伴って is broader and more formal: any change that comes along with another, including one-off events like a move.",
+   "memory_cue": "伴う = to accompany: the second change comes along for the ride.",
+   "examples": [
+    {"ja": "{人口|じんこう}の{増加|ぞうか}[[に{伴|ともな}って]]、{住宅|じゅうたく}が{不足|ふそく}してきた。", "en": "As the population has grown, there has been a housing shortage."},
+    {"ja": "{技術|ぎじゅつ}の{進歩|しんぽ}[[に{伴|ともな}って]]、{生活|せいかつ}が{便利|べんり}になった。", "en": "With advances in technology, life has become more convenient."},
+    {"ja": "{事務所|じむしょ}の{移転|いてん}[[に{伴|ともな}い]]、{電話番号|でんわばんごう}が{変|か}わります。", "en": "With the move of our office, our phone number will change."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-nitomonatte-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{気温|きおん}の{上昇|じょうしょう}（　）、エアコンの{売|う}り{上|あ}げが{伸|の}びている。",
+     "hint": "As temperatures rise, air-conditioner sales are growing.",
+     "clue": "One change (rising temperature) brings another (rising sales): に伴って.",
+     "choices": [
+      {"label": "1", "text": "に伴って", "correct": true, "why": "One change accompanies another. Correct."},
+      {"label": "2", "text": "に反して", "why": "に反して means 'contrary to'; there's no contrast here."},
+      {"label": "3", "text": "に先立って", "why": "に先立って means 'before'; sales aren't rising before the temperature."},
+      {"label": "4", "text": "に代わって", "why": "に代わって means 'instead of'; sales don't replace temperature."}
+     ]},
+    {"slug": "n2-g-nitomonatte-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{高齢化|こうれいか}が ＿＿ ＿＿ ★ ＿＿ {増|ふ}えている。",
+     "full_sentence": "高齢化が 進む のに 伴って 医療費も 増えている。",
+     "hint": "As society ages, medical costs are rising too.",
+     "clue": "Verb + の + に伴って: 進む・のに・伴って, then 医療費も as the subject of 増えている. ★ (third) is 伴って.",
+     "choices": [
+      {"label": "1", "text": "のに", "why": "Second piece: turns 進む into a noun + に."},
+      {"label": "2", "text": "医療費も", "why": "Fourth piece: what is increasing."},
+      {"label": "3", "text": "進む", "why": "First piece: the first change."},
+      {"label": "4", "text": "伴って", "correct": true, "why": "Third piece: completes のに伴って. Correct."}
+     ]}
+   ]
+  },
+  {
+   "key": "をめぐって", "pattern": "〜をめぐって", "pattern_reading": "", "order": 140,
+   "meaning_en": "over ~, concerning ~ (an issue people argue about)",
+   "formation": "Noun + をめぐって / をめぐり\nNoun + をめぐる + noun",
+   "nuance": "The noun is the centre of a debate, conflict or competition: opinions are divided, people argue or compete. Common in news.",
+   "contrast_key": "について",
+   "contrast_note": "〜について is just 'about'. 〜をめぐって implies several people or sides around one issue (debate, dispute, rivalry).",
+   "memory_cue": "めぐる = go around: everyone is circling the same issue.",
+   "examples": [
+    {"ja": "{新|あたら}しい{空港|くうこう}の{建設|けんせつ}[[をめぐって]]、{住民|じゅうみん}の{意見|いけん}が{分|わ}かれている。", "en": "Residents are divided over the construction of the new airport."},
+    {"ja": "{親|おや}の{遺産|いさん}[[をめぐって]]、{兄弟|きょうだい}が{争|あらそ}った。", "en": "The brothers fought over their parents' estate."},
+    {"ja": "この{問題|もんだい}[[をめぐる]]{議論|ぎろん}は、まだ{続|つづ}いている。", "en": "The debate over this issue is still going on."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-womegutte-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{社長|しゃちょう}の{発言|はつげん}（　）、{社内|しゃない}で{様々|さまざま}な{意見|いけん}が{出|で}ている。",
+     "hint": "Various opinions are being voiced in the company over the president's remarks.",
+     "clue": "Many opinions circling one issue (the remarks): をめぐって.",
+     "choices": [
+      {"label": "1", "text": "をめぐって", "correct": true, "why": "Debate centred on one issue. Correct."},
+      {"label": "2", "text": "にとって", "why": "にとって means 'from the viewpoint of'; a remark has no viewpoint."},
+      {"label": "3", "text": "に比べて", "why": "に比べて compares two things; nothing is being compared."},
+      {"label": "4", "text": "にしたがって", "why": "にしたがって means 'in accordance with / as ~ increases'; it doesn't fit 様々な意見が出ている."}
+     ]},
+    {"slug": "n2-g-womegutte-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "＿＿ ＿＿ ★ ＿＿ {話|はな}し{合|あ}いが{続|つづ}いている。",
+     "full_sentence": "ごみ処理場の 建設を めぐって 市と住民の 話し合いが続いている。",
+     "hint": "Talks between the city and residents over building a waste plant are continuing.",
+     "clue": "ごみ処理場の建設 is the issue; をめぐって follows it; 市と住民の modifies 話し合い. ★ (third) is めぐって.",
+     "choices": [
+      {"label": "1", "text": "建設を", "why": "Second piece: the issue + を."},
+      {"label": "2", "text": "市と住民の", "why": "Fourth piece: whose talks."},
+      {"label": "3", "text": "ごみ処理場の", "why": "First piece: modifies 建設."},
+      {"label": "4", "text": "めぐって", "correct": true, "why": "Third piece: completes をめぐって. Correct."}
+     ]}
+   ]
+  },
+  {
+   "key": "を問わず", "pattern": "〜を問わず", "pattern_reading": "をとわず", "order": 150,
+   "meaning_en": "regardless of ~; no matter ~",
+   "formation": "Noun + を問わず (often pairs: 男女, 昼夜, 年齢, 経験の有無)\nか〜ないか / かどうか + を問わず",
+   "nuance": "The difference in the noun doesn't matter. Typical in job ads, notices and rules.",
+   "contrast_key": "に関わらず",
+   "contrast_note": "〜に関わらず (regardless of) is close and also takes pairs (晴雨に関わらず). を問わず is very common with 'kinds' of people (年齢・性別・経験を問わず).",
+   "memory_cue": "問う = to ask, question. 'We don't ask about ~.'",
+   "examples": [
+    {"ja": "この{仕事|しごと}は{経験|けいけん}[[を{問|と}わず]]、{誰|だれ}でも{応募|おうぼ}できる。", "en": "Anyone can apply for this job, regardless of experience."},
+    {"ja": "このゲームは{年齢|ねんれい}[[を{問|と}わず]]、{多|おお}くの{人|ひと}に{愛|あい}されている。", "en": "This game is loved by many people, whatever their age."},
+    {"ja": "この{店|みせ}は{昼夜|ちゅうや}[[を{問|と}わず]]{営業|えいぎょう}している。", "en": "This shop is open day and night."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-wotowazu-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "このマラソン{大会|たいかい}には、{国籍|こくせき}（　）{誰|だれ}でも{参加|さんか}できます。",
+     "hint": "Anyone can take part in this marathon, regardless of nationality.",
+     "clue": "誰でも shows that nationality makes no difference: を問わず.",
+     "choices": [
+      {"label": "1", "text": "を問わず", "correct": true, "why": "Nationality doesn't matter. Correct."},
+      {"label": "2", "text": "をはじめ", "why": "をはじめ means 'starting with (an example)'; 国籍 is not an example."},
+      {"label": "3", "text": "をもとに", "why": "をもとに means 'based on'; entry is not based on nationality."},
+      {"label": "4", "text": "を通して", "why": "を通して means 'through'; it doesn't express 'regardless of'."}
+     ]},
+    {"slug": "n2-g-wotowazu-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "この{図書館|としょかん}は ＿＿ ＿＿ ★ ＿＿ {利用|りよう}できる。",
+     "full_sentence": "この図書館は 市民か どうか を問わず 誰でも 利用できる。",
+     "hint": "Anyone can use this library, whether or not they live in the city.",
+     "clue": "〜かどうか + を問わず: 市民か・どうか・を問わず, then 誰でも利用できる. ★ (third) is を問わず.",
+     "choices": [
+      {"label": "1", "text": "誰でも", "why": "Fourth piece: who can use it."},
+      {"label": "2", "text": "どうか", "why": "Second piece: completes 市民かどうか."},
+      {"label": "3", "text": "市民か", "why": "First piece: the question that doesn't matter."},
+      {"label": "4", "text": "を問わず", "correct": true, "why": "Third piece: follows かどうか. Correct."}
+     ]}
+   ]
+  },
+  {
+   "key": "ざるを得ない", "pattern": "〜ざるを得ない", "pattern_reading": "ざるをえない", "order": 160,
+   "meaning_en": "have no choice but to ~; can't help ~ing",
+   "formation": "Verb ない-form without ない + ざるを得ない\nする → せざるを得ない; 来る → 来（こ）ざるを得ない",
+   "nuance": "The speaker doesn't want to, but circumstances leave no other option. Formal; stronger and more reluctant than 〜しかない.",
+   "contrast_key": "ずにはいられない",
+   "contrast_note": "〜ずにはいられない is an emotional urge ('I can't help laughing'). 〜ざるを得ない is a forced decision ('I have to cancel').",
+   "memory_cue": "ざる (not doing) を得ない (can't get): you can't get 'not doing' → you must do it.",
+   "examples": [
+    {"ja": "{台風|たいふう}が{近|ちか}づいているので、{旅行|りょこう}を{中止|ちゅうし}せ[[ざるを{得|え}ない]]。", "en": "A typhoon is approaching, so we have no choice but to cancel the trip."},
+    {"ja": "{上司|じょうし}の{命令|めいれい}だから、やら[[ざるを{得|え}ない]]。", "en": "It's my boss's order, so I have to do it."},
+    {"ja": "これだけ{証拠|しょうこ}があれば、{彼|かれ}も{認|みと}め[[ざるを{得|え}ない]]だろう。", "en": "With this much evidence, even he will have to admit it."}
+   ],
+   "exercises": [
+    {"slug": "n2-g-zaruwoenai-gap-1", "kind": "gap", "instruction": "Choose the best expression for （　）.",
+     "prompt": "{熱|ねつ}が{下|さ}がらないので、{明日|あした}の{試合|しあい}は{休|やす}ま（　）。",
+     "hint": "My fever won't go down, so I'll have to miss tomorrow's match.",
+     "clue": "A reason that leaves no option (fever) + 休ま (ない-stem): ざるを得ない.",
+     "choices": [
+      {"label": "1", "text": "ざるを得ない", "correct": true, "why": "No choice but to miss it. Correct."},
+      {"label": "2", "text": "ずにはいられない", "why": "That is an emotional urge ('can't help resting'); missing a match because of fever isn't an urge."},
+      {"label": "3", "text": "なくてもいい", "why": "'Don't have to miss it' contradicts the reason (fever)."},
+      {"label": "4", "text": "ないことはない", "why": "'It's not that I won't miss it' is too weak and doesn't follow from the fever."}
+     ]},
+    {"slug": "n2-g-zaruwoenai-order-1", "kind": "order", "instruction": "Put the four pieces in order. Which piece goes in ★?",
+     "prompt": "{電車|でんしゃ}が{止|と}まって ＿＿ ＿＿ ★ ＿＿。",
+     "full_sentence": "電車が止まって しまったので タクシーで 行か ざるを得ない。",
+     "hint": "The trains have stopped, so I have no choice but to go by taxi.",
+     "clue": "止まってしまったので gives the reason; タクシーで 行か + ざるを得ない. ★ (third) is 行か.",
+     "choices": [
+      {"label": "1", "text": "タクシーで", "why": "Second piece: by what means."},
+      {"label": "2", "text": "行か", "correct": true, "why": "Third piece: ない-stem of 行く before ざるを得ない. Correct."},
+      {"label": "3", "text": "しまったので", "why": "First piece: completes 止まってしまったので."},
+      {"label": "4", "text": "ざるを得ない", "why": "Fourth piece: ends the sentence."}
+     ]}
+   ]
+  }
+ ]
+}
