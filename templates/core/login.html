@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in · Japanese Study Hub</title>
+  <script>try{var t=localStorage.getItem("jsh-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-bs-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=14">
+</head>
+<body class="login-page">
+<main class="login-card panel" id="main">
+  <div class="d-flex align-items-center gap-2 mb-3"><span class="brand-seal" aria-hidden="true">学</span><strong>日本語 Study Hub</strong></div>
+  <h1 class="h4 mb-1">Enter the password</h1>
+  <p class="text-body-secondary small mb-3">This study app is private.</p>
+  {% if error %}<div class="alert alert-danger py-2" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/login/">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <label class="form-label" for="pw">Password</label>
+    <input class="form-control mb-3" type="password" id="pw" name="password" autocomplete="current-password" required autofocus>
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="remember" name="remember" value="1" checked>
+      <label class="form-check-label" for="remember">Keep me signed in on this device for 30 days</label></div>
+    <button class="btn btn-primary w-100" type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# How to run the app with Docker. Start:  docker compose up -d     Stop:  docker compose down
+# Logs:  docker compose logs -f     Status:  docker compose ps
+
+services:
+  app:
+    # Where the image comes from: built from this folder, and named like the one GitHub Actions publishes.
+    build: .
+    image: ghcr.io/lbsf12/japanese-study-hub:latest
+    container_name: japanese-study-hub
+
+    # Port on your PC : port in the container. 127.0.0.1 = reachable only from this PC (and the Cloudflare
+    # tunnel running on it), not from other devices on your Wi-Fi. 8080 so it doesn't clash with runserver on 8000.
+    ports:
+      - "127.0.0.1:8080:8000"
+
+    # Secrets and settings (copy docker.env.example to docker.env first).
+    env_file: docker.env
+
+    # Your data stays on your PC; the container only borrows these folders.
+    # Deleting or updating the container never touches them.
+    volumes:
+      - ./private_data:/app/private_data   # database, AI key, extracted exams, backups
+      - ./exams:/app/exams                 # your past papers (PDF/MP3); uploads are saved here too
+
+    # Start again automatically after a crash or when Docker Desktop starts (unless you stopped it yourself).
+    restart: unless-stopped

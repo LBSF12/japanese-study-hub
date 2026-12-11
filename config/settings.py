@@ -49,8 +49,24 @@ def _secret_key() -> str:
 SECRET_KEY = _secret_key()
 DEBUG = _env_bool("JSH_DEBUG", True)
 
-# Local use only. `runserver` binds to 127.0.0.1 by default; keep it that way.
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]"]
+def _env_list(name: str) -> list:
+    return [x.strip() for x in os.environ.get(name, "").split(",") if x.strip()]
+
+
+# Host names the app answers to. Add your tunnel's name, e.g. JSH_ALLOWED_HOSTS=study.example.com
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]"] + _env_list("JSH_ALLOWED_HOSTS")
+# Forms posted from these https:// addresses are accepted (CSRF), e.g. https://study.example.com
+CSRF_TRUSTED_ORIGINS = _env_list("JSH_CSRF_TRUSTED_ORIGINS")
+
+# --- Online use --------------------------------------------------------------------------------------
+# A shared password in front of every page (core/site_password.py). Empty = no password (local use).
+JSH_SITE_PASSWORD = os.environ.get("JSH_SITE_PASSWORD", "")
+# True when a proxy such as the Cloudflare tunnel sits in front: trust its https / visitor-address headers.
+JSH_BEHIND_PROXY = _env_bool("JSH_BEHIND_PROXY", False)
+if JSH_BEHIND_PROXY:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Send the sign-in cookie over https only (turn on when you only use the https tunnel address).
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = _env_bool("JSH_SECURE_COOKIES", False)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -70,7 +86,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # serves CSS/JS when DEBUG is off (in Docker)
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "core.site_password.SitePasswordMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -119,7 +137,8 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-STATIC_ROOT = DATA_DIR / "staticfiles"
+# Where `collectstatic` gathers CSS/JS for production. In Docker this is inside the image (/app/staticfiles).
+STATIC_ROOT = Path(os.environ.get("JSH_STATIC_ROOT", DATA_DIR / "staticfiles"))
 
 # Private uploads (never served from static/). Not exposed through a URL.
 MEDIA_ROOT = DATA_DIR / "media"
@@ -156,3 +175,10 @@ CSRF_COOKIE_SAMESITE = "Lax"
 X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
+
+LOGGING = {  # print to the console, so `docker logs` shows it
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"jsh.security": {"handlers": ["console"], "level": "INFO"}},
+}

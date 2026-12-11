@@ -1,0 +1,30 @@
+# Files Docker must NOT copy into the image.
+# Rule of thumb: secrets, personal data and big local files stay out; they are attached at run time instead.
+
+# Your private data: database, API key, secret key, backups, extracted exams
+private_data/
+.env
+docker.env
+*.sqlite3
+
+# Copyrighted / personal study material (mounted as a volume instead)
+exams/
+vocabulary/
+source_materials/
+reference_ui/
+*.pdf
+*.mp3
+screenshots/
+
+# Local tools and caches
+.venv/
+venv/
+.git/
+.github/
+.claude/
+**/__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+htmlcov/
+.coverage

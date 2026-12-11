@@ -1,3 +1,5 @@
+from django.conf import settings
+
 from ai import config as ai_config
 
 from .levels import STUDY_LEVEL_CODES, current_level
@@ -12,4 +14,5 @@ def study_hub(request):
         "study_levels": STUDY_LEVEL_CODES,
         "all_levels": ["N5", "N4", "N3", "N2", "N1"],
         "ai_ready": ai_config.is_configured(),
+        "site_password_on": bool(settings.JSH_SITE_PASSWORD),
     }

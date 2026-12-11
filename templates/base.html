@@ -106,6 +106,7 @@
         <li><a class="more-link" href="{% url 'study:export' %}" {% if u == 'study:export' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-download"/></svg><span>Export to Anki</span></a></li>
         <li><a class="more-link" href="{% url 'study:settings' %}" {% if u == 'study:settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-sliders"/></svg><span>Settings</span></a></li>
         <li><a class="more-link" href="{% url 'admin:index' %}"><svg class="icon"><use href="#i-sliders"/></svg><span>Edit content</span></a></li>
+        {% if site_password_on %}<li><form method="post" action="{% url 'core:logout' %}">{% csrf_token %}<button class="more-link btn btn-link text-start w-100" type="submit"><svg class="icon"><use href="#i-sliders"/></svg><span>Sign out</span></button></form></li>{% endif %}
       </ul>
     </div>
   </div>

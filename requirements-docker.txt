@@ -1,0 +1,3 @@
+# Extra packages only needed inside Docker (Linux).
+-r requirements.txt
+gunicorn==27.0.1
