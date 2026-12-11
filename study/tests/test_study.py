@@ -438,7 +438,7 @@ class LevelTests(SeedMixin, TestCase):
         for name in ("study:today", "study:mistakes", "study:export", "vocab:list"):
             r = self.client.get(reverse(name))
             self.assertEqual(r.status_code, 200, name)
-            self.assertContains(r, "N2 revision")
+            self.assertContains(r, 'value="N2" aria-pressed="true"')
 
     def test_plan_and_reviews_follow_the_level(self):
         self.switch("N2")

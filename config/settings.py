@@ -63,6 +63,9 @@ INSTALLED_APPS = [
     "vocab",
     "practice",
     "study",
+    "ai",
+    "mock",
+    "talk",
 ]
 
 MIDDLEWARE = [
@@ -121,6 +124,13 @@ STATIC_ROOT = DATA_DIR / "staticfiles"
 # Private uploads (never served from static/). Not exposed through a URL.
 MEDIA_ROOT = DATA_DIR / "media"
 BACKUP_DIR = DATA_DIR / "backups"
+
+# Past papers you own (PDF + MP3). Read in place, never copied, to save disk space.
+EXAMS_DIR = Path(os.environ.get("JSH_EXAMS_DIR", BASE_DIR / "exams")).resolve()
+# Extracted mock exams (one JSON per paper). Private: never committed.
+MOCK_DIR = DATA_DIR / "exams"
+# Tests and offline demos: answer AI calls with canned text instead of calling Google.
+JSH_AI_FAKE = _env_bool("JSH_AI_FAKE", False)
 
 # Folders the app may read audio from. Files are referenced in place (never
 # copied or modified) and are only served through a view that checks the

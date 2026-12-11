@@ -1,0 +1,64 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ section.get_kind_display }} · {{ exam.title }}</title>
+  <script>try{var t=localStorage.getItem("jsh-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-bs-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=13">
+</head>
+<body class="exam-body">
+{% include "includes/icons.html" %}
+<div class="exam-shell" id="exam" data-kind="{{ section.kind }}">
+  <main class="exam-main">
+    {% if audio_url %}
+    <div class="exam-audio" id="audiobar">
+      <audio id="audio" preload="metadata" src="{{ audio_url }}"></audio>
+      <button type="button" class="btn btn-primary qa-play" id="aplay" aria-label="Play this question">▶</button>
+      <input type="range" class="form-range qa-seek" id="aseek" min="0" max="100" step="0.1" value="0" aria-label="Position in this question">
+      <span class="qa-time" id="atime">0:00</span>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="aback" title="Back 5 seconds">−5s</button>
+      <select class="form-select form-select-sm qa-rate" id="arate" aria-label="Speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="aintro" hidden>Instructions</button>
+      {% if attempt.mode == 'practice' %}<button type="button" class="btn btn-sm btn-outline-secondary" id="ascript" aria-expanded="false">Transcript</button>{% endif %}
+      <label class="form-check form-switch small mb-0 ms-auto"><input class="form-check-input" type="checkbox" id="anext" checked> <span class="form-check-label">Auto-continue</span></label>
+    </div>
+    <div class="exam-transcript" id="transcript" lang="ja" hidden></div>
+    {% endif %}
+    <div class="exam-instruction" id="instruction" lang="ja"></div>
+    <div class="exam-body-scroll">
+      <div class="exam-passage" id="passage" lang="ja" hidden></div>
+      <div class="exam-question">
+        <div class="exam-qline"><span class="exam-qnum" id="qnum"></span><div id="prompt" lang="ja"></div></div>
+        <div class="exam-page-note" id="pagenote" hidden>
+          The choices are pictures. <button type="button" class="btn btn-sm btn-outline-secondary" id="showpage">Show the page</button>
+        </div>
+        <div class="exam-choices" id="choices" role="radiogroup" aria-label="Choices"></div>
+        <div class="exam-feedback" id="feedback" hidden aria-live="polite"></div>
+      </div>
+      <div class="exam-pdf" id="pdfbox" hidden><iframe id="pdf" title="Original page"></iframe></div>
+    </div>
+    <footer class="exam-bar">
+      <a class="btn btn-icon btn-outline-light" href="{% url 'mock:detail' exam.slug %}" title="Leave (progress is saved)" aria-label="Leave, progress is saved"><svg class="icon"><use href="#i-close"/></svg></a>
+      <div class="exam-arrows">
+        <button type="button" class="btn btn-outline-light" id="prev" aria-label="Previous question">←</button>
+        <button type="button" class="btn btn-outline-light" id="next" aria-label="Next question">→</button>
+      </div>
+      <button type="button" class="btn btn-light" id="finish">{% if attempt.mode == 'practice' %}Finish practice{% else %}Finish &amp; score{% endif %}</button>
+    </footer>
+  </main>
+  <aside class="exam-side" aria-label="Question list">
+    <div class="exam-side-head">
+      <div><h1 class="h6 mb-0" lang="ja">{{ section.title_ja }}</h1>
+      <span class="badge {% if attempt.mode == 'practice' %}text-bg-success{% else %}text-bg-dark{% endif %}">{{ attempt.get_mode_display }}</span>
+      <span class="small text-body-secondary" id="tally"></span></div>
+      <div class="exam-timer" id="timer" aria-live="off">--:--</div>
+    </div>
+    <div id="grid"></div>
+  </aside>
+</div>
+{{ data|json_script:"exam-data" }}
+{% csrf_token %}
+<script src="{% static 'js/mock.js' %}?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Past papers{% endblock %}
+{% block content %}
+<p class="eyebrow">📄 JLPT practice exams</p>
+<h1 class="display-title">Past papers, marked for you</h1>
+<p class="lead-muted">Tap an answer for each question. In <strong>Practice</strong> mode you see right away if it is right; in <strong>Test</strong> mode you answer everything against the clock, then press <strong>Finish</strong>. Your best score for each section is kept.</p>
+
+<div class="level-cards" role="navigation" aria-label="Level">
+  {% for lv, n in counts.items %}
+  <a class="level-card {% if lv == level %}active{% endif %} {% if not n %}empty{% endif %}" href="?level={{ lv }}">
+    <span class="level-badge">{{ lv }}</span>
+    <span><strong>{% if n %}{{ n }} past paper{{ n|pluralize }}{% else %}No papers yet{% endif %}</strong><small>{% if lv == level %}Showing{% elif n %}Open{% else %}Import to add{% endif %}</small></span>
+  </a>
+  {% endfor %}
+  <a class="level-card {% if level == 'ALL' %}active{% endif %}" href="?level=ALL"><span class="level-badge level-badge-all">All</span><span><strong>Every level</strong><small>{{ cards|length|default:"" }}</small></span></a>
+</div>
+
+{% if not cards %}
+  <div class="panel empty-state mt-3">
+    <h2 class="h5">No {{ level }} past papers yet</h2>
+    {% if papers_found %}
+      <p>{{ papers_found }} {{ level }} past paper{{ papers_found|pluralize }} found in your exams folder. Import them once (Gemini reads the scanned pages; a few minutes each) and they appear here.</p>
+      <a class="btn btn-primary" href="{% url 'mock:import' %}?level={{ level }}">Import {{ level }} papers</a>
+    {% else %}
+      <p>Put your past papers (PDF + MP3, one folder per session such as <code>2023.12</code>) under the exams folder, then <a href="{% url 'mock:import' %}">import them</a>.</p>
+    {% endif %}
+  </div>
+{% else %}
+<div class="paper-list">
+  {% for c in cards %}
+  <a class="paper-row" href="{% url 'mock:detail' c.exam.slug %}">
+    <span class="level-badge">{{ c.exam.level }}</span>
+    <span class="paper-main">
+      <strong>JLPT {{ c.exam.level }} · {{ c.exam.year }}年{{ c.exam.month }}月</strong>
+      <small>{{ c.exam.total_questions }} questions · {{ c.chips|length }} sections</small>
+      <span class="paper-chips">{% for x in c.chips %}<span class="chip {% if x.pct is not None %}{% if x.pct >= 60 %}chip-ok{% else %}chip-low{% endif %}{% endif %}">{{ x.s.get_kind_display }}: {% if x.pct is not None %}{{ x.pct }}%{% else %}–{% endif %}</span>{% endfor %}</span>
+    </span>
+    <span class="paper-go">{% if c.started %}Continue{% else %}Start{% endif %} →</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+<p class="small mt-3"><a href="{% url 'mock:import' %}?level={% if level == 'ALL' %}N3{% else %}{{ level }}{% endif %}">Import more papers</a></p>
+{% endblock %}

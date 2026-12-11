@@ -58,6 +58,21 @@ def coverage(level=None):
     }
 
 
+def _sakura(done, daily_minutes):
+    """Daily goal flower: about one answer per minute of the daily budget; a petal opens per fifth."""
+    import math
+
+    goal = max(10, daily_minutes or 0)
+    on = min(5, done * 5 // goal)
+    petals = []
+    for i in range(5):
+        a = math.radians(-90 + i * 72)
+        petals.append({"x": round(56 + 27 * math.cos(a), 1), "y": round(56 + 27 * math.sin(a), 1),
+                       "rot": -90 + i * 72 + 90, "on": i < on})
+    return {"goal": goal, "done": done, "petals": petals, "full": done >= goal,
+            "left": max(0, goal - done)}
+
+
 def today(request):
     now = timezone.now()
     settings = StudySettings.load()
@@ -71,6 +86,7 @@ def today(request):
     return render(request, "study/today.html", {
         "plan": plan, "settings": settings, "open_session": open_session, "coverage": coverage(level),
         "done_today": events_today.count(),
+        "sakura": _sakura(events_today.count(), settings.daily_minutes),
         "mistakes": planner.seen_cards(level).filter(mistake_open=True).count(),
         "other_levels": [o for o in others if o["due"]],
     })

@@ -14,60 +14,49 @@
     })();
   </script>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/css/bootstrap.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=11">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2453d'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif'%3E学%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 {% include "includes/icons.html" %}
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="app-shell">
-  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebar-title">
-    <div class="sidebar-inner">
-      <div class="d-flex align-items-center justify-content-between">
-        <a href="{% url 'study:today' %}" class="brand" id="sidebar-title">
-          <span class="brand-mark" aria-hidden="true">学</span>
-          <span class="brand-text">{{ study_level }} revision<br><strong>Study Hub</strong></span>
-        </a>
-        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
-      </div>
-      <form method="post" action="{% url 'core:set_level' %}" class="level-switch" aria-label="Level you are studying">
-        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <span class="level-switch-label">Level</span>
-        {% for lv in study_levels %}<button type="submit" name="level" value="{{ lv }}" {% if lv == study_level %}aria-pressed="true" class="active"{% else %}aria-pressed="false"{% endif %} title="Study {{ lv }}">{{ lv }}</button>{% endfor %}
-      </form>
-      <nav aria-label="Main">
-        <ul class="nav-list nav-main">
-          {% with u=current_url_name %}
-          <li><a href="{% url 'study:today' %}" {% if u == 'study:today' or u == 'study:session' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-home"/></svg>Today</a></li>
-          <li><a href="{% url 'study:grammar' %}" {% if 'study:grammar' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-book"/></svg>Grammar</a></li>
-          <li><a href="{% url 'vocab:list' %}" {% if u == 'vocab:list' or u == 'vocab:detail' or u == 'vocab:saved' or u == 'vocab:lookup' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-cards"/></svg>Words &amp; Kanji</a></li>
-          <li><a href="{% url 'study:reading' %}" {% if 'study:reading' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-doc"/></svg>Reading</a></li>
-          <li><a href="{% url 'study:mistakes' %}" {% if 'study:mistakes' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-alert"/></svg>Mistakes</a></li>
-          {% endwith %}
-        </ul>
-        <details class="nav-more">
-          <summary class="nav-heading">More</summary>
-          <ul class="nav-list nav-list-muted">
-            <li><a href="{% url 'study:export' %}"><svg class="icon"><use href="#i-download"/></svg>Export to Anki</a></li>
-            <li><a href="{% url 'vocab:import_upload' %}"><svg class="icon"><use href="#i-upload"/></svg>Import words</a></li>
-            <li><a href="{% url 'study:settings' %}"><svg class="icon"><use href="#i-sliders"/></svg>Settings</a></li>
-            <li><a href="{% url 'study:resources' %}"><svg class="icon"><use href="#i-external"/></svg>Online practice</a></li>
-            <li><a href="{% url 'admin:index' %}"><svg class="icon"><use href="#i-sliders"/></svg>Edit content (admin)</a></li>
-          </ul>
-        </details>
-      </nav>
-    </div>
-  </aside>
+  {% with u=current_url_name %}
+  <nav class="rail" aria-label="Main">
+    <a class="rail-brand" href="{% url 'study:today' %}" aria-label="Study Hub home"><span class="brand-seal" lang="ja">学</span><span>Study Hub</span></a>
+    <ul class="rail-list">
+        <li><a class="rail-link" title="Today" aria-label="Today" href="{% url 'study:today' %}" {% if u == 'study:today' or u == 'study:session' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-home"/></svg><span aria-hidden="true">Today</span></a></li>
+        <li><a class="rail-link" title="Grammar" aria-label="Grammar" href="{% url 'study:grammar' %}" {% if 'study:grammar' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-book"/></svg><span aria-hidden="true">Grammar</span></a></li>
+        <li><a class="rail-link" title="Words & Kanji" aria-label="Words & Kanji" href="{% url 'vocab:list' %}" {% if u == 'vocab:list' or u == 'vocab:detail' or u == 'vocab:saved' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-cards"/></svg><span aria-hidden="true">Words &amp; Kanji</span></a></li>
+        <li><a class="rail-link" title="Reading" aria-label="Reading" href="{% url 'study:reading' %}" {% if 'study:reading' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-doc"/></svg><span aria-hidden="true">Reading</span></a></li>
+        <li><a class="rail-link" title="Past papers" aria-label="Past papers" href="{% url 'mock:list' %}" {% if 'mock:' in u and u != 'mock:import' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-exam"/></svg><span aria-hidden="true">Past papers</span></a></li>
+        <li><a class="rail-link" title="Talk" aria-label="Talk" href="{% url 'talk:home' %}" {% if 'talk:' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-chat"/></svg><span aria-hidden="true">Talk</span></a></li>
+        <li><a class="rail-link" title="Mistakes" aria-label="Mistakes" href="{% url 'study:mistakes' %}" {% if 'study:mistakes' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-alert"/></svg><span aria-hidden="true">Mistakes</span></a></li>
+        <li><a class="rail-link" title="Dictionary" aria-label="Dictionary" href="{% url 'vocab:lookup' %}" {% if u == 'vocab:lookup' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-search"/></svg><span aria-hidden="true">Dictionary</span></a></li>
+    </ul>
+    <ul class="rail-list rail-tools">
+        <li><a class="rail-link" title="AI assistant" aria-label="AI assistant" href="{% url 'ai:settings' %}" {% if u == 'ai:settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-spark"/></svg><span aria-hidden="true">AI assistant</span></a></li>
+        <li><a class="rail-link" title="Import papers" aria-label="Import papers" href="{% url 'mock:import' %}" {% if u == 'mock:import' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-upload"/></svg><span aria-hidden="true">Import papers</span></a></li>
+        <li><a class="rail-link" title="Import words" aria-label="Import words" href="{% url 'vocab:import_upload' %}" {% if 'vocab:import' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-upload"/></svg><span aria-hidden="true">Import words</span></a></li>
+        <li><a class="rail-link" title="Export to Anki" aria-label="Export to Anki" href="{% url 'study:export' %}" {% if u == 'study:export' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-download"/></svg><span aria-hidden="true">Export to Anki</span></a></li>
+        <li><a class="rail-link" title="Settings" aria-label="Settings" href="{% url 'study:settings' %}" {% if u == 'study:settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-sliders"/></svg><span aria-hidden="true">Settings</span></a></li>
+    </ul>
+  </nav>
 
   <div class="app-main">
-    <header class="topbar">
-      <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
-        <svg class="icon"><use href="#i-menu"/></svg>
-      </button>
-      <div class="topbar-title">{% block page_label %}{% endblock %}</div>
-      <button type="button" class="btn btn-icon" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
-        <svg class="icon icon-moon"><use href="#i-moon"/></svg><svg class="icon icon-sun"><use href="#i-sun"/></svg>
-      </button>
+    <header class="topbar-a">
+      <a class="topbar-brand" href="{% url 'study:today' %}"><span class="brand-seal" lang="ja">学</span><span class="topbar-name"><span lang="ja">日本語</span> Study Hub</span></a>
+      <form method="post" action="{% url 'core:set_level' %}" class="level-seg" aria-label="Level you are studying">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% for lv in all_levels %}{% if lv in study_levels %}<button type="submit" name="level" value="{{ lv }}" {% if lv == study_level %}aria-pressed="true" class="active"{% else %}aria-pressed="false"{% endif %} title="Study {{ lv }}">{{ lv }}</button>{% else %}<span class="disabled" title="{{ lv }}: no study content yet">{{ lv }}</span>{% endif %}{% endfor %}
+      </form>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm d-none d-md-inline-flex" href="{% url 'talk:home' %}"><svg class="icon"><use href="#i-mic"/></svg> Start a call</a>
+        <button type="button" class="btn btn-icon" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon icon-moon"><use href="#i-moon"/></svg><svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        </button>
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#more-menu" aria-controls="more-menu" aria-label="All pages"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
     </header>
 
     <main id="main" tabindex="-1" class="content">
@@ -84,12 +73,65 @@
       {% block content %}{% endblock %}
     </main>
     <footer class="app-footer">
-      Japanese Study Hub · personal, local study tool · works offline · not affiliated with JLPT, Bunpro, Jisho or Anki
+      Japanese Study Hub · personal study tool · not affiliated with JLPT, Bunpro, Jisho or Anki
     </footer>
   </div>
+
+  <nav class="tabbar" aria-label="Main (phone)">
+    <ul>
+    <li><a class="tab-link" href="{% url 'study:today' %}" {% if u == 'study:today' or u == 'study:session' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-home"/></svg><span>Today</span></a></li>
+    <li><a class="tab-link" href="{% url 'study:grammar' %}" {% if 'study:grammar' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-book"/></svg><span>Grammar</span></a></li>
+    <li><a class="tab-link" href="{% url 'vocab:list' %}" {% if u == 'vocab:list' or u == 'vocab:detail' or u == 'vocab:saved' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-cards"/></svg><span>Words &amp; Kanji</span></a></li>
+    <li><a class="tab-link" href="{% url 'mock:list' %}" {% if 'mock:' in u and u != 'mock:import' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-exam"/></svg><span>Past papers</span></a></li>
+    <li><a class="tab-link" href="{% url 'talk:home' %}" {% if 'talk:' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-chat"/></svg><span>Talk</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="offcanvas offcanvas-end more-menu" tabindex="-1" id="more-menu" aria-labelledby="more-title">
+    <div class="offcanvas-header"><h2 class="h5 mb-0" id="more-title">All pages</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body">
+      <ul class="more-list">
+        <li><a class="more-link" href="{% url 'study:today' %}" {% if u == 'study:today' or u == 'study:session' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-home"/></svg><span>Today</span></a></li>
+        <li><a class="more-link" href="{% url 'study:grammar' %}" {% if 'study:grammar' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-book"/></svg><span>Grammar</span></a></li>
+        <li><a class="more-link" href="{% url 'vocab:list' %}" {% if u == 'vocab:list' or u == 'vocab:detail' or u == 'vocab:saved' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-cards"/></svg><span>Words &amp; Kanji</span></a></li>
+        <li><a class="more-link" href="{% url 'study:reading' %}" {% if 'study:reading' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-doc"/></svg><span>Reading</span></a></li>
+        <li><a class="more-link" href="{% url 'mock:list' %}" {% if 'mock:' in u and u != 'mock:import' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-exam"/></svg><span>Past papers</span></a></li>
+        <li><a class="more-link" href="{% url 'talk:home' %}" {% if 'talk:' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-chat"/></svg><span>Talk</span></a></li>
+        <li><a class="more-link" href="{% url 'study:mistakes' %}" {% if 'study:mistakes' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-alert"/></svg><span>Mistakes</span></a></li>
+        <li><a class="more-link" href="{% url 'vocab:lookup' %}" {% if u == 'vocab:lookup' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-search"/></svg><span>Dictionary</span></a></li>
+        <li><a class="more-link" href="{% url 'ai:settings' %}" {% if u == 'ai:settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-spark"/></svg><span>AI assistant</span></a></li>
+        <li><a class="more-link" href="{% url 'mock:import' %}" {% if u == 'mock:import' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-upload"/></svg><span>Import papers</span></a></li>
+        <li><a class="more-link" href="{% url 'vocab:import_upload' %}" {% if 'vocab:import' in u %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-upload"/></svg><span>Import words</span></a></li>
+        <li><a class="more-link" href="{% url 'study:export' %}" {% if u == 'study:export' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-download"/></svg><span>Export to Anki</span></a></li>
+        <li><a class="more-link" href="{% url 'study:settings' %}" {% if u == 'study:settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-sliders"/></svg><span>Settings</span></a></li>
+        <li><a class="more-link" href="{% url 'admin:index' %}"><svg class="icon"><use href="#i-sliders"/></svg><span>Edit content</span></a></li>
+      </ul>
+    </div>
+  </div>
+  {% endwith %}
 </div>
+
+{% if ai_ready %}
+<div class="ai-dock" id="ai-dock" data-url="{% url 'ai:chat' %}" data-level="{{ study_level }}">
+  <section class="ai-dock-panel" id="ai-dock-panel" hidden aria-label="Ask AI">
+    <header><strong>Ask AI</strong> <span class="small text-body-secondary">Japanese questions, any time</span>
+      <button type="button" class="btn-close ms-auto" id="ai-dock-close" aria-label="Close"></button></header>
+    <div class="ai-dock-log" id="ai-dock-log" aria-live="polite">
+      <div class="ai-dock-msg bot">Ask me anything: “What's the difference between は and が?”, “Explain ～わけではない”, “Is this sentence natural?”</div>
+    </div>
+    <form id="ai-dock-form" autocomplete="off">
+      <textarea class="form-control" id="ai-dock-text" rows="1" placeholder="Ask a question… (Enter to send)" aria-label="Your question"></textarea>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+    <button type="button" class="btn btn-link btn-sm" id="ai-dock-clear">New chat</button>
+  </section>
+  <button type="button" class="ai-dock-btn" id="ai-dock-btn" aria-expanded="false" aria-controls="ai-dock-panel" aria-label="Ask AI"><svg class="icon"><use href="#i-spark"/></svg><span>Ask AI</span></button>
+</div>
+{% endif %}
 <script src="{% static 'vendor/bootstrap-5.3.8/js/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static 'js/app.js' %}?v=9"></script>
+{% if ai_ready %}<script src="{% static 'js/assistant.js' %}?v=1"></script>{% endif %}
 {% block scripts %}{% endblock %}
 </body>
 </html>

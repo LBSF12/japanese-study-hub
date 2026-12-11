@@ -24,12 +24,20 @@ Done:
 - First N2 grammar batch (original): 16 points — あげく, 末に, ばかりか, どころか, だけあって, かねない, かねる, からには, ことなく, ものの, に限らず, にわたって, に伴って, をめぐって, を問わず, ざるを得ない — each with 3 examples and 2 questions.
 - 4 original N2 reading passages (a notice, two essays, an A/B comparison) with 10 questions.
 - N2 word list from the index of the N2 vocabulary book (`exams\N2\0-0001-03-363200-1.pdf`): about 2,220 words with readings and English meanings, tag `book-n2`; 1,899 new at N2, words already at N3 only tagged.
+- Example sentences (original, with furigana and English) for all 1,899 N2 words, kept in the private word list.
+- All 195 N2 grammar points prepared: the other 179 now have meaning, formation, nuance, a contrast note, a memory aid, 3 examples and 1 gap question each (orders 170–1950).
+
+### Platform (2026-12-09)
+- New structure: Learn (Today, Grammar, Words) and Practise (Reading, Mock exams, Speaking, Mistakes); see docs/architecture.md.
+- AI assistant (Google Gemini free tier): Ask AI why on app questions and mock-exam questions, cached.
+- Mock exams: importer for the 58 N2/N3 past papers (Gemini reads the scans), Bunpro-style timed runner, results with key, transcript and AI explanations.
+- Speaking practice with an AI partner: voice or text, transcript toggle, four modes incl. level check, feedback with estimated level.
+- Next: run the import for all papers; per-question audio timestamps for listening review; feed mock-exam mistakes into Mistakes / spaced review.
 
 Next N2 batches (in order):
 1. Read the 31 scanned N2 past papers (2010-07 onwards) to tag words `exam-n2` / `exam-n2-3plus` and teach the most frequent first
-2. 8–10 more N2 grammar points per batch, as confusable pairs (next: に応じて/に応えて, に際して/にあたって, 上で/上は, わけにはいかない/ないわけにはいかない)
-3. Example sentences for the N2 words (most frequent first once exam tags exist)
-4. 2–3 more N2 reading passages per batch, including longer integrated and information-lookup texts
+2. A second question for each of the 179 newer grammar points, focused on confusable pairs (に応じて/に応えて, に際して/にあたって, 以上は/上は/からには)
+3. 2–3 more N2 reading passages per batch, including longer integrated and information-lookup texts
 
 ### N3 next small batches (in order):
 1. 6–9 more grammar points per batch, chosen as confusable pairs from the "not prepared" list (next: ことはない/ないことはない, によって senses, ばかり senses, としたら/とすれば, っぽい, ないうちに, くせに)

@@ -33,10 +33,13 @@ python -m venv .venv
 | Page | What it does |
 | --- | --- |
 | **Today** | One *Start today* button. Builds a session within your daily budget (default 45 min): due reviews first (open mistakes at the front), one reading passage, then up to 3 new grammar points and 10 new words. New items shrink when many reviews are due. Also an 8-minute timed drill and an honest coverage summary. |
-| **Grammar** | The syllabus for the chosen level (N3: your two N3 lists; N2: the N2 sheet of `JLPT Grammar.xlsx`), with counts of listed / prepared / practised / not-prepared points. Prepared points have meaning, formation, nuance, examples with furigana and translations, a contrast with a similar pattern, and a labelled memory aid. |
+| **Grammar** | The syllabus for the chosen level (N3: your two N3 lists; N2: the N2 sheet of `JLPT Grammar.xlsx`), with counts of listed / prepared / practised / not-prepared points. Prepared points have meaning, formation, nuance, examples with furigana and translations, a contrast with a similar pattern, and a labelled memory aid. All 195 N2 points are prepared. |
 | **Words & Kanji** | Every matching word on one page as a large tile (Japanese only). Tap a tile to open its reading, meaning and an example in a panel on the same page, so you never lose your place. Mark each word **Know it** or **Don't know** (keys K / J, arrows to move); *To learn* hides the words you know. **Quiz me** hides the answer until you press Space. *Reset marks* clears the marks of the words in the current list. *Spaced review* runs due word cards and word questions. |
 | **Reading** | Short passages. You answer first; afterwards the supporting sentence is highlighted, the reasoning and a strategy are explained, and each wrong choice says why it fails. You can save unfamiliar words. |
 | **Mistakes** | Everything you got wrong, plus accuracy by topic and question type (unaided, with a hint, and timed shown separately). |
+| **Past papers** | Your own JLPT past papers in four parts (Vocabulary · Grammar · Reading · Listening with the original audio). *Practice* marks each answer at once; *Test* is timed. Estimated JLPT score per section with the pass marks. Answer key, transcript and *Ask AI why* on every question. Import once under *Tools → Import past papers*. |
+| **Talk practice** | A real-time voice call with あおい (Gemini Live): talk naturally, interrupt any time, or type instead. Live transcript (can be hidden), hints, readings and English per line. *End & review* gives corrections, useful phrases and an estimated JLPT level. |
+| **Ask AI** | The chat button on every page: ask any Japanese question. |
 
 *More* (sidebar): Export to Anki, Import words, Settings (daily limits), Online practice links, Edit content (admin).
 
@@ -49,6 +52,10 @@ python -m venv .venv
 - Word marks are separate from spaced review: words marked *Know it* are not taught again as new words in *Today*, and words marked *Don't know* are taught first. *Export to Anki → words* can export by mark (for example only *Don't know*).
 - Examples: a word's own example is shown; otherwise up to two sentences from the app's own grammar examples and passages that use the word, labelled with where they come from. Many exam words have no example yet.
 - Timed drill: the deadline is stored in the database, so refreshing doesn't reset it. Answers after the deadline aren't accepted. No hints; explanations at the end. Results are raw accuracy, not a JLPT score.
+
+## AI assistant (free)
+
+*Ask AI why*, Speaking and the past-paper importer use Google Gemini's free tier — nothing is installed. Create a key at aistudio.google.com/apikey and paste it in *More → AI assistant*; it is kept in `private_data\ai.json` (or set `GEMINI_API_KEY`). What you send is processed by Google. Voice input/output uses the browser's built-in speech (best in Edge or Chrome). Past papers are read in place from `exams\`; only the extracted text is saved, in `private_data\exams\` (never committed). Command line: `manage.py import_exams --list`, `manage.py import_exams --level N2`, `manage.py load_mock_exams`. See `docs/architecture.md`.
 
 ## Where things are stored
 
@@ -73,7 +80,7 @@ python -m venv .venv
 
   It loads both levels; add `--level N2` (or `N3`) for one. The loader validates every question (exactly one correct choice, a reason for every choice, a （　） or ★ where needed, no furigana on a reading-test target, reading evidence found verbatim in the passage). Anything that fails is saved as a hidden draft and listed. Re-running updates entries in place, never duplicates them, and never changes progress.
 - **Exam + Tango word list**: `load_n3_content` also reads `private_data\content\wordlist.json` (kept out of Git). It adds each word once — a word already in your library, at any level, is only tagged — and never changes words you added or edited yourself. Tags: `exam-n3` (seen in the N3 past papers), `exam-3plus` (seen in 3 or more papers), `tango` (from your Tango list). *Today* teaches these first, most frequent first. To export one group to Anki, pick the tag on *Export to Anki → words*.
-- **N2 word list**: `load_n3_content` also reads `private_data\content\wordlist_n2.json` (kept out of Git), built from the index of the N2 vocabulary book in `exams\N2\` (about 2,220 words; English meanings written for the app). Tag `book-n2`. Words already in your library at N3 (about 320) stay at N3 and are only tagged, so the N2 *Words & Kanji* page shows the about 1,900 words that are new at N2.
+- **N2 word list**: `load_n3_content` also reads `private_data\content\wordlist_n2.json` (kept out of Git), built from the index of the N2 vocabulary book in `exams\N2\` (about 2,220 words; English meanings and example sentences written for the app). Tag `book-n2`. Words already in your library at N3 (about 320) stay at N3 and are only tagged, so the N2 *Words & Kanji* page shows the about 1,900 words that are new at N2.
 - **Grammar lists**: `import_grammar_lists` re-reads `exams\N3\JLPT Grammar.xlsx` and `passjapanesetest.com_N3_Grammar.pdf` for N3, and the N2 sheet of `exams\N2\JLPT Grammar.xlsx` for N2 (195 points). Add `--level N2` for one level. Safe to re-run.
 
 ## Words on your phone (offline)
@@ -115,4 +122,4 @@ That writes `private_data\backups\db-YYYYMMDD-HHMMSS.sqlite3`. Copy it somewhere
 
 ## Not in this sprint
 
-Listening practice (your MP3s are untouched), PDF/OCR import, past-exam questions (the papers are scanned images), exam-frequency tags for N2 words (`exam-n2`; needs a read of the 31 scanned N2 papers), handwriting and stroke order. Old tables from earlier versions (practice attempts, listening references, the 2024-12 drafts) are kept in the database but no longer have screens. See `ROADMAP.md`.
+Exam-frequency tags for N2 words (`exam-n2`; needs a read of the 31 scanned N2 papers), handwriting and stroke order. Old tables from earlier versions (practice attempts, listening references, the 2024-12 drafts) are kept in the database but no longer have screens. See `ROADMAP.md`.

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Conversation feedback{% endblock %}
+{% block page_label %}Speaking practice · feedback{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-2"><a href="{% url 'talk:home' %}">← Speaking practice</a></nav>
+<div class="page-header">
+  <div><h1>How you did</h1><p>{{ conv.started_at|date:"M j, H:i" }} · {{ conv.get_mode_display }}{% if conv.topic %} · <span lang="ja">{{ conv.topic }}</span>{% endif %} · {{ conv.my_turns }} replies</p></div>
+  {% if fb.estimated_level %}<div class="score-big"><strong>{{ fb.estimated_level }}</strong><span>estimated speaking level</span></div>{% endif %}
+</div>
+
+<div class="row g-4">
+<div class="col-lg-7">
+  <div class="panel">
+    <p>{{ fb.summary }}</p>
+    {% if fb.level_reason %}<p class="small"><strong>Why {{ fb.estimated_level }}:</strong> {{ fb.level_reason }}</p>{% endif %}
+    {% if fb.scores %}<div class="mock-stats">{% for k, v in fb.scores.items %}<div class="mock-stat"><span>{{ k|capfirst }}</span><strong>{{ v }} / 5</strong></div>{% endfor %}</div>{% endif %}
+  </div>
+  {% if fb.corrections %}
+  <div class="panel">
+    <h2 class="h5">Corrections</h2>
+    <ol class="talk-corrections">
+      {% for c in fb.corrections %}<li>
+        <div class="text-decoration-line-through text-body-secondary" lang="ja">{{ c.you_said }}</div>
+        <div class="fw-semibold" lang="ja">→ {{ c.better }}</div>
+        <div class="small">{{ c.why }}</div>
+      </li>{% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+  {% if fb.useful_phrases %}
+  <div class="panel"><h2 class="h5">Useful phrases</h2>
+    <ul class="mb-0">{% for p in fb.useful_phrases %}<li><span lang="ja">{{ p.japanese }}</span>{% if p.reading %} <span class="small text-body-secondary" lang="ja">({{ p.reading }})</span>{% endif %} — {{ p.meaning }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <div class="panel">
+    {% if fb.strengths %}<h2 class="h6">What went well</h2><ul>{% for s in fb.strengths %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+    {% if fb.next_steps %}<h2 class="h6">Practise next</h2><ul class="mb-0">{% for s in fb.next_steps %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</div>
+<div class="col-lg-5">
+  <div class="panel">
+    <h2 class="h6">Transcript</h2>
+    <div class="talk-log talk-log-static">
+      {% for x in turns %}<div class="talk-msg {% if x.t.role == 'ai' %}from-ai{% else %}from-me{% endif %}"><div class="talk-bubble" lang="ja">{{ x.html|safe }}</div>{% if x.t.english %}<div class="talk-en small">{{ x.t.english }}</div>{% endif %}</div>{% endfor %}
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'talk:home' %}">New conversation</a>
+    <form method="post" action="{% url 'talk:delete' conv.pk %}" onsubmit="return confirm('Delete this conversation?')">{% csrf_token %}<button class="btn btn-outline-danger" type="submit">Delete</button></form>
+  </div>
+</div>
+</div>
+{% endblock %}

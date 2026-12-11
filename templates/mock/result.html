@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Result · {{ exam.title }}{% endblock %}
+{% block page_label %}Mock exams · result{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-2"><a href="{% url 'mock:detail' exam.slug %}">← {{ exam.level }}【{{ exam.year }}年{{ exam.month }}月】</a></nav>
+<div class="page-header">
+  <div><h1><span lang="ja">{{ section.title_ja }}</span></h1>
+  <p>{{ section.get_kind_display }} · {{ attempt.finished_at|date:"M j, H:i" }} · time used {% widthratio attempt.seconds_used 60 1 %} of {{ section.minutes }} min</p></div>
+  <div class="score-big"><strong>{{ attempt.score }}</strong> / {{ attempt.total }}<span>{{ attempt.percent }}%</span></div>
+</div>
+
+<div class="panel mb-3">
+  <div class="mock-stats">
+    {% for b in blocks %}<div class="mock-stat"><span lang="ja">もんだい{{ b.md.number }}</span><strong>{{ b.right }} / {{ b.rows|length }}</strong></div>{% endfor %}
+  </div>
+  <div class="d-flex gap-2 mt-3 flex-wrap">
+    <a class="btn btn-sm btn-outline-secondary" href="#" data-filter="wrong">Show wrong only</a>
+    <a class="btn btn-sm btn-outline-secondary" href="#" data-filter="all">Show all</a>
+    {% if not ai_ready %}<span class="small text-body-secondary align-self-center">Add a free Gemini key in <a href="{% url 'ai:settings' %}">Settings → AI assistant</a> to ask the AI why an answer is wrong.</span>{% endif %}
+  </div>
+</div>
+
+{% if audio_url %}<div class="panel mb-3"><audio controls preload="none" src="{{ audio_url }}" class="w-100" id="review-audio"></audio></div>{% endif %}
+
+{% for b in blocks %}
+<section class="panel review-block">
+  <h2 class="h6" lang="ja"><strong>もんだい{{ b.md.number }}</strong> {{ b.instruction|safe }}</h2>
+  {% for r in b.rows %}
+  <article class="review-q {% if r.ok %}is-right{% else %}is-wrong{% endif %}" data-ok="{{ r.ok|yesno:'1,0' }}">
+    {% ifchanged r.passage %}{% if r.passage %}<details class="review-passage"><summary>Passage</summary><div lang="ja">{{ r.passage|safe }}</div></details>{% endif %}{% endifchanged %}
+    <div class="review-qline"><span class="exam-qnum">{{ r.q.number|stringformat:"02d" }}</span><div lang="ja">{{ r.prompt|safe|default:"<span class='text-body-secondary'>(spoken question)</span>" }}</div>
+      <span class="ms-auto badge {% if r.ok %}text-bg-success{% elif r.mine %}text-bg-danger{% else %}text-bg-secondary{% endif %}">{% if r.ok %}✓{% elif r.mine %}✗{% elif not r.q.answer %}no key{% else %}blank{% endif %}</span></div>
+    <ol class="review-choices">
+      {% for i, c in r.choices %}<li class="{% if i == r.q.answer %}correct{% endif %} {% if i == r.mine and i != r.q.answer %}chosen{% endif %}" lang="ja"><span class="exam-choice-num">{{ i }}</span> {{ c|safe }}{% if i == r.q.answer %} <span class="visually-hidden">(correct)</span>{% endif %}{% if i == r.mine %} <small class="text-body-secondary">· your answer</small>{% endif %}</li>{% endfor %}
+      {% if not r.choices %}<li class="small text-body-secondary">Answer: {{ r.q.answer|default:"?" }}{% if r.mine %} · yours: {{ r.mine }}{% endif %}{% if r.q.image_choices %} (picture choices — see page {{ r.q.page }}){% endif %}</li>{% endif %}
+    </ol>
+    {% if r.q.explanation %}<p class="small mb-1"><strong>Answer book:</strong> {{ r.q.explanation }}</p>{% endif %}
+    {% if audio_url and r.q.audio_start is not None %}<button type="button" class="btn btn-sm btn-outline-secondary mb-1 play-q" data-start="{{ r.q.audio_start|stringformat:'s' }}" data-end="{{ r.q.audio_end|default_if_none:''|stringformat:'s' }}">▶ Play this question</button>{% endif %}
+    {% if r.q.script %}<details class="small"><summary>Transcript</summary><div lang="ja" class="review-script">{{ r.q.script|linebreaksbr }}</div></details>{% endif %}
+    {% if ai_ready %}<div class="ai-explain" data-url="{% url 'mock:explain' r.q.pk %}" data-chosen="{{ r.mine|default:'' }}">
+      <button type="button" class="btn btn-sm btn-outline-primary ai-explain-btn"><svg class="icon"><use href="#i-spark"/></svg> Ask AI why</button>
+    </div>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+{% csrf_token %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/explain.js' %}?v=1"></script>
+<script>
+(function () {
+  var a = document.getElementById("review-audio"), stopAt = null;
+  if (!a) return;
+  a.addEventListener("timeupdate", function () { if (stopAt != null && a.currentTime >= stopAt) { a.pause(); stopAt = null; } });
+  document.querySelectorAll(".play-q").forEach(function (b) {
+    b.addEventListener("click", function () {
+      a.currentTime = Math.max(0, parseFloat(b.dataset.start) - 0.4);
+      stopAt = b.dataset.end ? parseFloat(b.dataset.end) : null;
+      a.play();
+    });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll("[data-filter]").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    var wrong = a.dataset.filter === "wrong";
+    document.querySelectorAll(".review-q").forEach(function (q) { q.hidden = wrong && q.dataset.ok === "1"; });
+  });
+});
+</script>{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}AI assistant{% endblock %}
+{% block page_label %}Settings · AI assistant{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>AI assistant</h1>
+<p>Powers “Ask AI why”, the speaking partner and the exam importer. Uses Google Gemini's free tier — nothing is installed on your PC.</p></div></div>
+
+<div class="row g-4">
+<div class="col-lg-7">
+<form method="post" class="panel" autocomplete="off">{% csrf_token %}
+  <p class="mb-3">Key: {% if fake %}<span class="badge text-bg-warning">test mode (JSH_AI_FAKE)</span>{% elif masked %}<span class="badge text-bg-success">saved ({{ masked }})</span>{% if from_env %} <span class="text-body-secondary small">from GEMINI_API_KEY</span>{% endif %}{% else %}<span class="badge text-bg-secondary">not set</span>{% endif %}</p>
+  {% for field in form %}
+    <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{{ field.errors }}</div>
+  {% endfor %}
+  <datalist id="models">{% for m in models_list %}<option value="{{ m }}">{% endfor %}</datalist>
+  {% if models_list %}<div class="alert alert-light small">Models your key can use: {{ models_list|join:", " }}</div>{% endif %}
+  <div class="d-flex gap-2 flex-wrap">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <button class="btn btn-outline-primary" type="submit" name="check" value="1">Save and check key</button>
+    {% if masked and not from_env %}<button class="btn btn-outline-danger ms-auto" type="submit" name="forget" value="1">Remove key</button>{% endif %}
+  </div>
+</form>
+</div>
+<div class="col-lg-5">
+  <div class="panel">
+    <h2 class="h5">Get a free key (2 minutes)</h2>
+    <ol class="small mb-2">
+      <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with a Google account.</li>
+      <li>Click <strong>Create API key</strong> and copy it.</li>
+      <li>Paste it here and press <strong>Save and check key</strong>.</li>
+    </ol>
+    <p class="small text-body-secondary mb-0">Privacy: questions, conversations and exam pages you send are processed by Google. On the free tier Google may use them to improve its products, so don't type personal information in conversations. The key stays on this PC (private_data\ai.json, never in Git).</p>
+  </div>
+</div>
+</div>
+{% endblock %}

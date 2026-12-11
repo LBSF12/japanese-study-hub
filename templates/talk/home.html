@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Speaking practice{% endblock %}
+{% block page_label %}Speaking practice{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">🎙 Talk practice · <span lang="ja">会話練習</span></p><h1 class="display-title">Speaking practice</h1>
+<p>Talk with あおい, an AI partner who speaks natural Japanese. Speak or type; at the end you get corrections and an estimate of your level.</p></div></div>
+
+{% if not ai_ready %}<div class="alert alert-warning">This needs a free Gemini API key. <a href="{% url 'ai:settings' %}">Add it in Settings → AI assistant</a> (2 minutes).</div>{% endif %}
+
+<div class="row g-4">
+<div class="col-lg-7">
+<form method="post" action="{% url 'talk:start' %}" class="panel talk-setup">{% csrf_token %}
+  <fieldset class="mb-3">
+    <legend class="form-label fw-semibold">How should the conversation go?</legend>
+    {% for r in form.mode %}<div class="form-check">{{ r.tag }}<label class="form-check-label" for="{{ r.id_for_label }}">{{ r.choice_label }}</label></div>{% endfor %}
+  </fieldset>
+  <div class="mb-3" id="topic-box">
+    <label class="form-label" for="id_topic">Topic</label>
+    <input class="form-control" id="id_topic" name="topic" list="topics" maxlength="200" value="{{ form.topic.value|default:'' }}" placeholder="Pick one or type your own, e.g. 週末の予定" lang="ja">
+    <datalist id="topics">{% for ja, en in topics %}<option value="{{ ja }}">{{ en }}</option>{% endfor %}</datalist>
+    {{ form.topic.errors }}
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6"><label class="form-label" for="id_level">Partner speaks at</label>
+      <select class="form-select" id="id_level" name="level">{% for v, l in form.fields.level.choices %}<option value="{{ v }}" {% if form.level.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+      <div class="form-text">Ignored in the level check: the AI adapts.</div></div>
+    <div class="col-sm-6"><label class="form-label" for="id_style">Speech style</label>
+      <select class="form-select" id="id_style" name="style">{% for v, l in form.fields.style.choices %}<option value="{{ v }}" {% if form.style.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  </div>
+  <button class="btn btn-primary" type="submit" {% if not ai_ready %}disabled{% endif %}><svg class="icon"><use href="#i-mic"/></svg> Start talking</button>
+</form>
+</div>
+<div class="col-lg-5">
+  <div class="panel">
+    <h2 class="h6">Tips</h2>
+    <ul class="small mb-0">
+      <li>It's a real voice call (Gemini Live): press <strong>Start</strong>, allow the microphone in <strong>Edge or Chrome</strong>, and just talk. あおい answers when you pause, and you can interrupt her.</li>
+      <li>Use headphones so she doesn't hear herself. No microphone or a quiet place? Use <strong>Type instead</strong>.</li>
+      <li>Stuck? <strong>Hint</strong> suggests three things you could say. Hide the script to train your listening; tap a line to peek, or add readings and English.</li>
+      <li>Don't share personal details: conversations are processed by Google.</li>
+    </ul>
+  </div>
+  {% if past %}
+  <div class="panel">
+    <h2 class="h6">Past conversations</h2>
+    <ul class="list-unstyled small mb-0">
+      {% for c in past %}<li class="d-flex justify-content-between gap-2 py-1 border-bottom">
+        <a href="{% if c.ended_at %}{% url 'talk:feedback' c.pk %}{% else %}{% url 'talk:room' c.pk %}{% endif %}">{{ c.started_at|date:"M j" }} · <span lang="ja">{{ c.topic|default:c.get_mode_display }}</span></a>
+        <span>{% if c.estimated_level %}<span class="badge text-bg-primary">{{ c.estimated_level }}</span>{% elif not c.ended_at %}<span class="badge text-bg-light">open</span>{% endif %}</span>
+      </li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function () {
+  var box = document.getElementById("topic-box");
+  function sync() {
+    var m = document.querySelector("input[name=mode]:checked");
+    box.hidden = !m || m.value !== "topic";
+  }
+  document.querySelectorAll("input[name=mode]").forEach(function (r) { r.addEventListener("change", sync); r.classList.add("form-check-input"); });
+  sync();
+})();
+</script>{% endblock %}

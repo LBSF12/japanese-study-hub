@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="small mb-2"><a href="{% url 'mock:list' %}?level={{ exam.level }}">📄 JLPT exams</a> · JLPT {{ exam.level }} · {{ exam.year }}年{{ exam.month }}月</nav>
+<p class="eyebrow">JLPT {{ exam.level }} · {{ exam.total_questions }} questions</p>
+<h1 class="display-title">JLPT {{ exam.level }} · {{ exam.year }}年{{ exam.month }}月</h1>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+  <span class="lead-muted">Past paper from your own files, with its answer key{% if exam.audio %}, the listening audio{% endif %}{% if exam.script_pdf %} and its script{% endif %}.</span>
+  {% if exam.paper_pdf %}<a class="small" href="{% url 'mock:paper' exam.slug %}" target="_blank" rel="noopener">Open the original PDF</a>{% endif %}
+</div>
+<form method="post" action="{% url 'mock:reset' exam.slug %}" class="d-flex gap-2 align-items-center mb-4" onsubmit="return confirm('Clear all scores and unfinished answers for this exam?')">{% csrf_token %}
+  <button class="btn btn-outline-secondary btn-sm" type="submit">↺ Reset this exam</button>
+  <span class="small text-body-secondary">Clears your saved scores and any unfinished answers for all sections.</span>
+</form>
+
+<section class="panel score-panel">
+  <p class="eyebrow mb-1">📊 JLPT score · <span lang="ja">得点</span> (estimate)</p>
+  {% if report.complete %}
+    <h2 class="h4">{{ report.total }} / {{ report.max_total }} — {% if report.passed %}<span class="text-success">pass</span>{% else %}<span class="text-danger">not yet a pass</span>{% endif %}</h2>
+    <p class="text-body-secondary">Pass mark {{ report.pass_mark }}, and at least the minimum in every section.</p>
+  {% else %}
+    <h2 class="h4">Finish every section to get your score</h2>
+    <p class="text-body-secondary">{{ report.marked }} of {{ report.groups|length }} scoring sections done. The score so far is below; parts you have not done count as 0. Pass mark: {{ report.pass_mark }} / {{ report.max_total }}.</p>
+  {% endif %}
+  <div class="score-groups">
+    {% for g in report.groups %}
+    <div class="score-group">
+      <div class="score-head"><div><span lang="ja" class="fw-bold">{{ g.ja }}</span> <small class="text-body-secondary">{{ g.en }}</small></div>
+        <div class="score-big">{{ g.scaled }}<small> / {{ g.scale }}</small></div></div>
+      <div class="score-bar" aria-hidden="true"><span style="width: {{ g.pct }}%"></span><i style="left: {% widthratio g.minimum g.scale 100 %}%"></i></div>
+      <table class="table table-sm score-table">
+        <thead><tr><th lang="ja">問題</th><th>Pts</th><th>Right</th><th>Score</th><th>%</th></tr></thead>
+        <tbody>{% for r in g.rows %}<tr><td lang="ja">{{ r.label }}</td><td>{{ r.pts }}</td><td>{{ r.right }} / {{ r.count }}</td><td>{{ r.score }} / {{ r.max }}</td><td>{{ r.pct }}%</td></tr>{% empty %}<tr><td colspan="5" class="text-body-secondary">No questions with an answer key.</td></tr>{% endfor %}</tbody>
+        <tfoot><tr><th>Total</th><th></th><th>{{ g.right }} / {{ g.count }}</th><th>{{ g.raw }} / {{ g.max }}</th><th>{{ g.pct }}%</th></tr></tfoot>
+      </table>
+      <div class="small text-body-secondary">{{ g.raw }} ÷ {{ g.max }} × {{ g.scale }} = {{ g.scaled }} — needs {{ g.minimum }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% for x in sections %}
+<section class="exam-part">
+  <span class="exam-part-num">{{ forloop.counter }}</span>
+  <div class="flex-grow-1">
+    <h2 class="h4 mb-0" lang="ja">{{ x.s.title_ja }}</h2>
+    <div class="text-body-secondary">{{ x.s.get_kind_display }} · {{ x.s.question_count }} questions · {{ x.s.minutes }} min</div>
+    <div class="exam-part-types" lang="ja">{% for m in x.mondai %}<span>問題{{ m.number }}{% if m.type_label %} · {{ m.type_label }}{% endif %}</span>{% endfor %}</div>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <form method="post" action="{% url 'mock:start' exam.slug x.s.kind %}">{% csrf_token %}<input type="hidden" name="mode" value="practice">
+        <button class="btn btn-dark" type="submit">✏️ Practice</button></form>
+      <form method="post" action="{% url 'mock:start' exam.slug x.s.kind %}">{% csrf_token %}<input type="hidden" name="mode" value="test">
+        <button class="btn btn-outline-dark" type="submit">⏱ Test · {{ x.s.minutes }} min</button></form>
+      {% if x.open %}<span class="small text-body-secondary align-self-center">Unfinished {{ x.open.get_mode_display|lower }} saved — the button continues it.</span>{% endif %}
+    </div>
+    {% if x.attempts %}<ul class="list-inline small mt-2 mb-0">{% for a in x.attempts %}<li class="list-inline-item"><a href="{% url 'mock:result' a.pk %}">{{ a.started_at|date:"M j" }} {{ a.get_mode_display|lower }}: {{ a.score }}/{{ a.total }}</a></li>{% endfor %}</ul>{% endif %}
+  </div>
+</section>
+{% endfor %}
+
+{% if exam.warnings %}
+<details class="small mt-3"><summary>{{ exam.warnings|length }} note{{ exam.warnings|pluralize }} from the import</summary>
+  <ul>{% for w in exam.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  <p class="text-body-secondary">Questions without an answer in the key are shown but not scored. Fix them in <code>{{ exam.data_file }}</code> and run <code>manage.py load_mock_exams</code>.</p>
+</details>
+{% endif %}
+{% endblock %}

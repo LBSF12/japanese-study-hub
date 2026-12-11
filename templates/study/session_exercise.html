@@ -63,6 +63,9 @@
         <p class="small text-muted mb-0">{{ ex.get_provenance_display }}{% if ex.source_ref %} · {{ ex.source_ref }}{% endif %}
           {% if ex.grammar_point %} · <a href="{{ ex.grammar_point.get_absolute_url }}" target="_blank" rel="noopener">{{ ex.grammar_point.pattern }}</a>{% endif %}
           {% if ex.vocabulary %} · <a href="{{ ex.vocabulary.get_absolute_url }}" target="_blank" rel="noopener">{{ ex.vocabulary.word }}</a>{% endif %}</p>
+        {% if ai_ready %}<div class="ai-explain" data-url="{% url 'ai:explain_exercise' ex.pk %}" data-chosen="{{ chosen.label|default:'' }}">
+          <button type="button" class="btn btn-sm btn-outline-primary ai-explain-btn mt-2"><svg class="icon"><use href="#i-spark"/></svg> Still unclear? Ask AI why</button>
+        </div>{% endif %}
       </div>
       <form method="post" class="question-actions">{% csrf_token %}<input type="hidden" name="pos" value="{{ session.position }}">
         {% if pending.recorded %}
@@ -79,4 +82,4 @@
   </article>
 </div>
 {% endblock %}
-{% block scripts %}{% load static %}<script src="{% static 'js/study.js' %}?v=1"></script>{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/study.js' %}?v=1"></script><script src="{% static 'js/explain.js' %}?v=1"></script>{% endblock %}

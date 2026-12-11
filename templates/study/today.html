@@ -18,13 +18,21 @@
       <button class="btn btn-ghost-light" type="submit"><svg class="icon"><use href="#i-timer"/></svg> {{ settings.drill_minutes }}-minute timed drill</button>
     </form>
   </div>
-  {% for o in other_levels %}<p class="small mt-3 mb-0 hero-note">{{ o.due }} {{ o.level }} review{{ o.due|pluralize }} also due — switch to {{ o.level }} in the sidebar to do them.</p>{% endfor %}
+  {% for o in other_levels %}<p class="small mt-3 mb-0 hero-note">{{ o.due }} {{ o.level }} review{{ o.due|pluralize }} also due — switch to {{ o.level }} with the level switch at the top to do them.</p>{% endfor %}
 </section>
 
 <div class="stat-grid my-3">
   <div class="stat stat-accent"><div class="stat-label">Reviews due now</div><div class="stat-value">{{ plan.n_due }}</div><div class="stat-note">Due items come first, open mistakes at the front.</div></div>
   <div class="stat"><div class="stat-label">Open mistakes</div><div class="stat-value"><a class="text-reset" href="{% url 'study:mistakes' %}">{{ mistakes }}</a></div><div class="stat-note">Close once you get them right on a later day.</div></div>
-  <div class="stat"><div class="stat-label">Answers today</div><div class="stat-value">{{ done_today }}</div><div class="stat-note">Daily budget {{ settings.daily_minutes }} min · <a href="{% url 'study:settings' %}">change</a></div></div>
+  <div class="stat sakura" role="img" aria-label="Daily goal: {{ sakura.done }} of {{ sakura.goal }} answers">
+    <svg viewBox="0 0 112 112" aria-hidden="true">
+      {% for p in sakura.petals %}<ellipse class="petal{% if p.on %} on{% endif %}" cx="{{ p.x }}" cy="{{ p.y }}" rx="15" ry="24" transform="rotate({{ p.rot }} {{ p.x }} {{ p.y }})"/>{% endfor %}
+      <circle class="core" cx="56" cy="56" r="19"/><text x="56" y="61" text-anchor="middle">{{ sakura.done }}</text>
+    </svg>
+    <div><div class="stat-label">Daily goal</div>
+      <div class="stat-value">{{ sakura.done }}<small class="fs-6 text-body-secondary"> / {{ sakura.goal }}</small></div>
+      <div class="stat-note">{% if sakura.full %}満開 — full bloom! Goal reached.{% else %}{{ sakura.left }} answer{{ sakura.left|pluralize }} to full bloom · <a href="{% url 'study:settings' %}">change</a>{% endif %}</div></div>
+  </div>
 </div>
 
 <section class="panel" aria-labelledby="plan-title">

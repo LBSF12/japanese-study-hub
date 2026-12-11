@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Talking with あおい{% endblock %}
+{% block page_label %}Speaking practice{% endblock %}
+{% block content %}
+<p class="eyebrow">Talk practice · <span lang="ja">会話練習</span></p>
+<h1 class="display-title">Speak Japanese with あおい</h1>
+<p class="lead-muted">A real-time spoken conversation. Just talk: あおい answers when you pause, keeps the conversation going, and you can interrupt any time. Press <strong>End &amp; review</strong> for corrections, better grammar and useful words.</p>
+
+<div class="live-card">
+  <div class="live-left">
+    <div class="live-orb" id="orb" data-state="idle"><div class="live-orb-core"></div></div>
+    <div class="live-state" id="state">Press Start to begin</div>
+    <div class="live-device small text-body-secondary" id="device"></div>
+    <div class="live-meter"><span id="meter"></span></div>
+    <div class="live-meta small">
+      {% if conv.topic %}<span lang="ja">{{ conv.topic }}</span>{% else %}{{ conv.get_mode_display }}{% endif %} ·
+      {% if conv.mode == 'assess' %}adaptive level{% else %}{{ conv.level }}{% endif %} ·
+      <span id="engine">Gemini Live</span> · <span id="clock">0:00</span>
+    </div>
+
+    <div class="live-controls">
+      <button class="btn btn-primary btn-lg" type="button" id="start"><svg class="icon"><use href="#i-mic"/></svg> Start</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" id="pause" hidden>Pause</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" id="mute" hidden aria-pressed="false">Mute mic</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" id="hint">Hint</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" id="script" aria-pressed="true">Hide script</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" id="typeToggle">Type instead</button>
+    </div>
+    <div class="live-controls">
+      <button class="btn btn-outline-secondary" type="button" id="stop" hidden>Stop</button>
+      <form method="post" action="{% url 'talk:end' conv.pk %}" id="endform">{% csrf_token %}
+        <button class="btn btn-dark" type="submit">End &amp; review</button>
+      </form>
+    </div>
+    <div class="live-hints" id="hints" hidden></div>
+    <div class="small text-danger mt-2" id="status" role="status"></div>
+  </div>
+
+  <div class="live-right">
+    <div class="talk-log" id="log" aria-live="polite"></div>
+    <form class="talk-input" id="form" autocomplete="off" hidden>
+      <textarea class="form-control" id="text" rows="1" lang="ja" placeholder="日本語で入力… (Enter to send)" aria-label="Your reply"></textarea>
+      <button class="btn btn-primary" type="submit" id="send">Send</button>
+    </form>
+  </div>
+</div>
+<p class="small text-body-secondary mt-3">Use headphones if あおい hears herself. Works in Edge or Chrome; your voice goes to Google Gemini, not to this PC's disk. No microphone? Use <em>Type instead</em>.</p>
+{{ data|json_script:"talk-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/talk.js' %}?v=2"></script>{% endblock %}

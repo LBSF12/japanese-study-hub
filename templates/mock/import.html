@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Import past papers{% endblock %}
+{% block page_label %}Mock exams · import{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-2"><a href="{% url 'mock:list' %}?level={{ level }}">← Mock exams</a></nav>
+<div class="page-header">
+  <div><h1>Import past papers</h1>
+  <p>Gemini reads each scanned paper, its answer key and listening script, and the app builds a timed mock exam. PDFs and MP3s stay where they are; only the extracted text (a few hundred KB per paper) is saved, privately.</p></div>
+  <nav class="btn-group" aria-label="Level">
+    {% for lv in all_levels %}<a class="btn btn-sm {% if level == lv %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?level={{ lv }}">{{ lv }}</a>
+    {% endfor %}
+    <a class="btn btn-sm {% if level == 'ALL' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?level=ALL">All</a>
+  </nav>
+</div>
+
+{% if not ai_ready %}
+<div class="alert alert-warning">Importing needs a free Gemini API key. <a href="{% url 'ai:settings' %}">Add it in Settings → AI assistant</a>.</div>
+{% endif %}
+
+<details class="panel mb-3 upload-panel" id="upload" {% if not rows %}open{% endif %}>
+  <summary class="panel-title">⬆ Upload an exam from this computer</summary>
+  <form method="post" action="{% url 'mock:upload' %}" enctype="multipart/form-data" class="mt-3" id="upload-form">{% csrf_token %}
+    <div class="row g-3">
+      <div class="col-sm-4"><label class="form-label" for="up-level">Level</label>
+        <select class="form-select" id="up-level" name="level" required>
+          {% for lv in all_levels %}<option value="{{ lv }}" {% if lv == level %}selected{% endif %}>{{ lv }}</option>{% endfor %}
+        </select></div>
+      <div class="col-sm-4"><label class="form-label" for="up-year">Year</label>
+        <select class="form-select" id="up-year" name="year" required>{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></div>
+      <div class="col-sm-4"><label class="form-label" for="up-month">Session</label>
+        <select class="form-select" id="up-month" name="month" required><option value="7">7月 (July)</option><option value="12">12月 (December)</option></select></div>
+      <div class="col-md-6"><label class="form-label" for="up-paper">Exam paper <span class="text-danger" aria-hidden="true">*</span></label>
+        <input class="form-control" type="file" id="up-paper" name="paper" accept=".pdf,application/pdf" required>
+        <div class="form-text">The question booklet(s) as one PDF.</div></div>
+      <div class="col-md-6"><label class="form-label" for="up-audio">Listening audio</label>
+        <input class="form-control" type="file" id="up-audio" name="audio" accept=".mp3,audio/mpeg">
+        <div class="form-text">MP3, up to {{ audio_limit_mb }} MB.</div></div>
+      <div class="col-md-6"><label class="form-label" for="up-answers">Answer key</label>
+        <input class="form-control" type="file" id="up-answers" name="answers" accept=".pdf,.jpg,.jpeg,.png" multiple>
+        <div class="form-text">PDF or photos (答案 / 解析). Needed to check your answers.</div></div>
+      <div class="col-md-6"><label class="form-label" for="up-scripts">Listening transcript</label>
+        <input class="form-control" type="file" id="up-scripts" name="scripts" accept=".pdf" multiple>
+        <div class="form-text">The 听力原文 / スクリプト PDF, for the Transcript button.</div></div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="up-now" name="import_now" value="1" {% if ai_ready %}checked{% else %}disabled{% endif %}>
+        <label class="form-check-label" for="up-now">Import right after uploading</label></div>
+      <button class="btn btn-primary ms-auto" type="submit" id="up-send">Upload</button>
+    </div>
+    <p class="small text-body-secondary mb-0 mt-2">Files are copied into the exams folder under <code>&lt;level&gt;/uploaded/</code> and stay on this computer. Nothing is replaced: if that exam already exists, the upload is refused.</p>
+  </form>
+</details>
+
+<div class="panel mb-3" id="job" hidden>
+  <div class="panel-title">Import progress <small id="job-state"></small></div>
+  <pre class="import-log" id="job-log" aria-live="polite"></pre>
+</div>
+
+<form method="post" class="panel">{% csrf_token %}
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <button class="btn btn-primary" type="submit" name="all" value="1" {% if not ai_ready %}disabled{% endif %}>Import all not yet imported</button>
+    <button class="btn btn-outline-primary" type="submit" {% if not ai_ready %}disabled{% endif %}>Import selected</button>
+    <a class="btn btn-outline-secondary ms-auto" href="?level={{ level }}&reload=1">Reload exam files</a>
+  </div>
+  <p class="small text-body-secondary">Each paper takes about 3–6 minutes (4 Gemini requests). The free tier allows a limited number of requests per day; if it runs out, the import stops and resumes later from where it stopped. Found in <code>{{ exams_dir }}</code>; saved to <code>{{ mock_dir }}</code>.</p>
+  <div class="table-responsive">
+  <table class="table table-sm align-middle">
+    <thead><tr><th scope="col"><span class="visually-hidden">Select</span></th><th scope="col">Paper</th><th scope="col">Audio</th><th scope="col">Answer key</th><th scope="col">Script</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><input class="form-check-input" type="checkbox" name="slug" value="{{ r.p.slug }}" aria-label="Select {{ r.p.slug }}" {% if r.extracted %}title="Already extracted: re-imports only if you also delete the file"{% endif %}></td>
+        <td>{{ r.p.level }} {{ r.p.year }}年{{ r.p.month }}月 <span class="small text-body-secondary">{{ r.p.paper.name }}</span></td>
+        <td>{% if r.p.audio %}✓{% else %}—{% endif %}</td>
+        <td>{% if r.p.answers %}✓{% else %}<span class="text-danger">missing</span>{% endif %}</td>
+        <td>{% if r.p.scripts %}✓{% else %}—{% endif %}</td>
+        <td>{% if r.loaded %}<a href="{% url 'mock:detail' r.p.slug %}">ready</a>{% elif r.extracted %}extracted (reload){% else %}not imported{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6">No papers found. Put each session in a folder named like <code>2023.12</code> containing the paper PDF (and the MP3, answer key, script) under the exams folder.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+(function () {
+  var box = document.getElementById("job"), log = document.getElementById("job-log"), st = document.getElementById("job-state");
+  function poll() {
+    fetch("{% url 'mock:import_status' %}").then(function (r) { return r.json(); }).then(function (j) {
+      if (j.log.length || j.running) box.hidden = false;
+      log.textContent = j.log.join("\n");
+      st.textContent = j.running ? "working on " + j.current + (j.queue.length ? " · " + j.queue.length + " queued" : "") : "idle";
+      if (j.running) setTimeout(poll, 4000);
+    }).catch(function () {});
+  }
+  poll();
+  var up = document.getElementById("upload-form");
+  if (up) up.addEventListener("submit", function () {
+    var b = document.getElementById("up-send"); b.disabled = true; b.textContent = "Uploading… (large MP3s take a moment)";
+  });
+})();
+</script>{% endblock %}
